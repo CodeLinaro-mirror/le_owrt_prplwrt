@@ -3399,6 +3399,28 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.WiFi.AccessPoint.{i}.ProbeFiltering.addTempEntry() input:mac
   Device.WiFi.AccessPoint.{i}.ProbeFiltering.delTempEntry()                                            proto::wld
   Device.WiFi.AccessPoint.{i}.ProbeFiltering.delTempEntry() input:mac
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.                                                                 proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.MSCSEnable                                                       proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.                                                 proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.Alias                                            proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.Descriptor                                       proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.MACAddress                                       proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.qmid                                             proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtMSCSdisallowList.{i}.                                     proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtMSCSdisallowList.{i}.Alias                                proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtMSCSdisallowList.{i}.MACAddress                           proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtSCSdisallowList.{i}.                                      proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtSCSdisallowList.{i}.Alias                                 proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtSCSdisallowList.{i}.MACAddress                            proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SCSEnable                                                        proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetMscsDisallowStaList()                                         proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetMscsDisallowStaList() input:MACAddresses
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetScsDisallowStaList()                                          proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetScsDisallowStaList() input:MACAddresses
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc()                                              proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc() input:Descriptor
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc() input:MACAddress
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc() input:qmid
   Device.WiFi.AccessPoint.{i}.RadioReference                                                           proto::wld
   Device.WiFi.AccessPoint.{i}.ReferenceApRelay                                                         proto::wld
   Device.WiFi.AccessPoint.{i}.RetryLimit                                                               proto::wld
@@ -3667,6 +3689,8 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.WiFi.Radio.{i}.BasicDataTransmitRates                                                         proto::wld
   Device.WiFi.Radio.{i}.BeaconPeriod                                                                   proto::wld
   Device.WiFi.Radio.{i}.Capabilities.                                                                  proto::wld
+  Device.WiFi.Radio.{i}.Capabilities.MSCSSupport                                                       proto::wld
+  Device.WiFi.Radio.{i}.Capabilities.SCSSupport                                                        proto::wld
   Device.WiFi.Radio.{i}.Capabilities.WiFi7APRole.                                                      proto::wld
   Device.WiFi.Radio.{i}.Capabilities.WiFi7APRole.EMLMRSupport                                          proto::wld
   Device.WiFi.Radio.{i}.Capabilities.WiFi7APRole.EMLSRSupport                                          proto::wld
@@ -8056,6 +8080,28 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.WiFi.AccessPoint.{i}.ProbeFiltering.addTempEntry() input:mac
   Device.WiFi.AccessPoint.{i}.ProbeFiltering.delTempEntry()                                            proto::wld
   Device.WiFi.AccessPoint.{i}.ProbeFiltering.delTempEntry() input:mac
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.                                                                 proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.MSCSEnable                                                       proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.                                                 proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.Alias                                            proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.Descriptor                                       proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.MACAddress                                       proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtDesc.{i}.qmid                                             proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtMSCSdisallowList.{i}.                                     proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtMSCSdisallowList.{i}.Alias                                proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtMSCSdisallowList.{i}.MACAddress                           proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtSCSdisallowList.{i}.                                      proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtSCSdisallowList.{i}.Alias                                 proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.QosMgmtSCSdisallowList.{i}.MACAddress                            proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SCSEnable                                                        proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetMscsDisallowStaList()                                         proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetMscsDisallowStaList() input:MACAddresses
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetScsDisallowStaList()                                          proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.SetScsDisallowStaList() input:MACAddresses
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc()                                              proto::wld
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc() input:Descriptor
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc() input:MACAddress
+  Device.WiFi.AccessPoint.{i}.QoSMgmt.handleQosMgmtDesc() input:qmid
   Device.WiFi.AccessPoint.{i}.RadioReference                                                           proto::wld
   Device.WiFi.AccessPoint.{i}.ReferenceApRelay                                                         proto::wld
   Device.WiFi.AccessPoint.{i}.RetryLimit                                                               proto::wld
@@ -8324,6 +8370,8 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.WiFi.Radio.{i}.BasicDataTransmitRates                                                         proto::wld
   Device.WiFi.Radio.{i}.BeaconPeriod                                                                   proto::wld
   Device.WiFi.Radio.{i}.Capabilities.                                                                  proto::wld
+  Device.WiFi.Radio.{i}.Capabilities.MSCSSupport                                                       proto::wld
+  Device.WiFi.Radio.{i}.Capabilities.SCSSupport                                                        proto::wld
   Device.WiFi.Radio.{i}.Capabilities.WiFi7APRole.                                                      proto::wld
   Device.WiFi.Radio.{i}.Capabilities.WiFi7APRole.EMLMRSupport                                          proto::wld
   Device.WiFi.Radio.{i}.Capabilities.WiFi7APRole.EMLSRSupport                                          proto::wld
