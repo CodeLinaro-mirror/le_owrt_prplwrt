@@ -2,4 +2,4 @@
 feeds:
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: main@57352f39620a5dc83fafe590e25e4c2bd67684d4
+    revision: main@aacddbd08d6b6b1d9ac043bad90bec1c703ebd69
