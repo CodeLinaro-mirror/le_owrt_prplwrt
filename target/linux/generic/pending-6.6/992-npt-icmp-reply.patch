@@ -1,0 +1,105 @@
+Index: linux-6.6.144/net/ipv6/netfilter/ip6t_NPT.c
+===================================================================
+--- linux-6.6.144.orig/net/ipv6/netfilter/ip6t_NPT.c
++++ linux-6.6.144/net/ipv6/netfilter/ip6t_NPT.c
+@@ -40,7 +40,7 @@ static int ip6t_npt_checkentry(const str
+ 	return 0;
+ }
+ 
+-static bool ip6t_npt_map_pfx(const struct ip6t_npt_tginfo *npt,
++static u8 ip6t_npt_map_pfx(const struct ip6t_npt_tginfo *npt,
+ 			     struct in6_addr *addr)
+ {
+ 	unsigned int pfx_len;
+@@ -57,8 +57,14 @@ static bool ip6t_npt_map_pfx(const struc
+ 
+ 		idx = i / 32;
+ 		if ((addr->s6_addr32[idx] & ~mask) != (npt->src_pfx.in6.s6_addr32[idx])) 
+-			return false;
++		{
++			//addr can be partially translated here in s6_addr32[0]
++			//need to restore addr to untranslated state, as it would figure in ICMP reply
++			if (idx > 0)
++				addr->s6_addr32[0] = npt->src_pfx.in6.s6_addr32[0];
+ 
++			return ICMPV6_DEST_UNREACH;
++		}
+ 		addr->s6_addr32[idx] &= mask;
+ 		addr->s6_addr32[idx] |= ~mask & npt->dst_pfx.in6.s6_addr32[idx];
+ 	}
+@@ -66,7 +72,7 @@ static bool ip6t_npt_map_pfx(const struc
+ 	if (pfx_len <= 48) {
+ 		idx = 3;
+ 		if ((__force __sum16)addr->s6_addr16[idx] == CSUM_MANGLED_0)
+-			return false;
++			return ICMPV6_PARAMPROB;
+ 	} else {
+ 		for (idx = 4; idx < ARRAY_SIZE(addr->s6_addr16); idx++) {
+ 			if ((__force __sum16)addr->s6_addr16[idx] !=
+@@ -74,7 +80,7 @@ static bool ip6t_npt_map_pfx(const struc
+ 				break;
+ 		}
+ 		if (idx == ARRAY_SIZE(addr->s6_addr16))
+-			return false;
++			return ICMPV6_PARAMPROB;
+ 	}
+ 
+ 	sum = ~csum_fold(csum_add(csum_unfold((__force __sum16)addr->s6_addr16[idx]),
+@@ -83,7 +89,7 @@ static bool ip6t_npt_map_pfx(const struc
+ 		sum = 0;
+ 	*(__force __sum16 *)&addr->s6_addr16[idx] = sum;
+ 
+-	return true;
++	return 0;
+ }
+ 
+ static struct ipv6hdr *icmpv6_bounced_ipv6hdr(struct sk_buff *skb,
+@@ -133,10 +139,20 @@ ip6t_snpt_tg(struct sk_buff *skb, const
+ 	struct ipv6hdr *bounced_hdr;
+ 	struct in6_addr bounced_pfx;
+ 
+-	if (!ip6t_npt_map_pfx(npt, &ipv6_hdr(skb)->saddr)) {
+-		icmpv6_send(skb, ICMPV6_PARAMPROB, ICMPV6_HDR_FIELD,
+-			    offsetof(struct ipv6hdr, saddr));
+-		return NF_DROP;
++	switch (ip6t_npt_map_pfx(npt, &ipv6_hdr(skb)->saddr))
++	{
++		case ICMPV6_DEST_UNREACH:
++			icmpv6_send(skb, ICMPV6_DEST_UNREACH, ICMPV6_ADDR_UNREACH,0);
++			return NF_DROP;
++		break;
++		case ICMPV6_PARAMPROB:
++			printk(KERN_ERR "NPT6: ip6t_dnpt_tg: ICMPV6_PARAMPROB\n");
++			icmpv6_send(skb, ICMPV6_PARAMPROB, ICMPV6_HDR_FIELD,
++						offsetof(struct ipv6hdr, saddr));
++			return NF_DROP;
++		break;
++		default:
++		break;
+ 	}
+ 
+ 	/* rewrite dst addr of bounced packet which was sent to dst range */
+@@ -159,10 +175,19 @@ ip6t_dnpt_tg(struct sk_buff *skb, const
+ 	struct ipv6hdr *bounced_hdr;
+ 	struct in6_addr bounced_pfx;
+ 
+-	if (!ip6t_npt_map_pfx(npt, &ipv6_hdr(skb)->daddr)) {
+-		icmpv6_send(skb, ICMPV6_PARAMPROB, ICMPV6_HDR_FIELD,
+-			    offsetof(struct ipv6hdr, daddr));
+-		return NF_DROP;
++	switch (ip6t_npt_map_pfx(npt, &ipv6_hdr(skb)->daddr))
++	{
++		case ICMPV6_DEST_UNREACH:
++			icmpv6_send(skb, ICMPV6_DEST_UNREACH, ICMPV6_ADDR_UNREACH,0);
++			return NF_DROP;
++		break;
++		case ICMPV6_PARAMPROB:
++			icmpv6_send(skb, ICMPV6_PARAMPROB, ICMPV6_HDR_FIELD,
++						offsetof(struct ipv6hdr, daddr));
++			return NF_DROP;
++		break;
++		default:
++		break;
+ 	}
+ 
+ 	/* rewrite src addr of bounced packet which was sent from dst range */
