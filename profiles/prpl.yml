@@ -18,6 +18,7 @@ additional_packages:
       - usbids
       - usbutils
       - conntrack
+      - gpsd-clients
 
 packages:
   - dhcpv4-manager
@@ -95,6 +96,9 @@ packages:
   - tr181-zram
   - wan-manager
   - wifi-scheduler
+  - tr181-barometer
+  - gpsd
+  - tr181-gps
 
 diffconfig: |
           CONFIG_PACKAGE_ppp-prpl=y
