@@ -112,6 +112,10 @@ procd:
     gmap-server:
       id: tr181_app:tr181_app
       caps: none
+    gpsd:
+      id: nobody:dialout
+      caps: none
+      optional: true
     hosts-manager:
       id: tr181_app:tr181_app
       caps: dac_override
@@ -209,6 +213,10 @@ procd:
     timingila:
       id: root:root
       caps: none
+    tr181-barometer:
+      id: tr181_app:tr181_app
+      caps: none
+      optional: true
     tr181-bgp-ospf:
       id: tr181_app:tr181_app
       caps: dac_override,net_admin,net_bind_service,net_raw
@@ -290,6 +298,10 @@ procd:
     tr181-gnimanager:
       id: tr181_app:tr181_app
       caps: none
+    tr181-gps:
+      id: tr181_app:tr181_app
+      caps: none
+      optional: true
     tr181-gre:
       id: tr181_app:tr181_app
       caps: dac_override,dac_read_search,net_admin
