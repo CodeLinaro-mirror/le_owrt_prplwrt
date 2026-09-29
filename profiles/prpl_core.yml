@@ -41,6 +41,7 @@ packages:
   - ethernet-manager
   - ip-manager
   - ip6tables-zz-legacy
+  - ip6tables-mod-nat
   - iptables-mod-ipopt
   - iptables-zz-legacy
   - libdhcpoptions
