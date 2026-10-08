@@ -2,10 +2,10 @@ Create R alias:
 
   $ alias R="${CRAM_REMOTE_COMMAND:-}"
 
-DNS class A query
-  $ R "nslookup -timeout=1 -type=A www.google.fr"
-  Server:\t\t127.0.0.1 (esc)
-  Address:\t127.0.0.1:53 (esc)
+DNS class A query from runner (LAN client)
+  $ nslookup -timeout=1 -type=A www.google.fr ${TARGET_LAN_IP}
+  Server:\t\t192.168.1.1 (esc)
+  Address:\t192.168.1.1#53 (esc)
   
   Non-authoritative answer:
   Name:\twww.google.fr (esc)
@@ -13,9 +13,9 @@ DNS class A query
   
 
 DNS class AAAA query
-  $ R "nslookup -timeout=1 -type=AAAA www.google.fr"
-  Server:\t\t127.0.0.1 (esc)
-  Address:\t127.0.0.1:53 (esc)
+  $ nslookup -timeout=1 -type=AAAA www.google.fr ${TARGET_LAN_IP}
+  Server:\t\t192.168.1.1 (esc)
+  Address:\t192.168.1.1#53 (esc)
   
   Non-authoritative answer:
   Name:\twww.google.fr (esc)
@@ -23,18 +23,18 @@ DNS class AAAA query
   
 
 DNS class A query for a non-existing domain
-  $ R "nslookup -timeout=1 -type=A this-domain-does-not-exist.invalid"
-  Server:\t\t127.0.0.1 (esc)
-  Address:\t127.0.0.1:53 (esc)
+  $ nslookup -timeout=1 -type=A this-domain-does-not-exist.invalid ${TARGET_LAN_IP}
+  Server:\t\t192.168.1.1 (esc)
+  Address:\t192.168.1.1#53 (esc)
   
   ** server can't find this-domain-does-not-exist.invalid: NXDOMAIN
   
   [1]
 
 DNS class AAAA query for a non-existing domain
-  $ R "nslookup -timeout=1 -type=AAAA this-domain-does-not-exist.invalid"
-  Server:\t\t127.0.0.1 (esc)
-  Address:\t127.0.0.1:53 (esc)
+  $ nslookup -timeout=1 -type=AAAA this-domain-does-not-exist.invalid ${TARGET_LAN_IP}
+  Server:\t\t192.168.1.1 (esc)
+  Address:\t192.168.1.1#53 (esc)
   
   ** server can't find this-domain-does-not-exist.invalid: NXDOMAIN
   
@@ -94,10 +94,10 @@ Check default values of all DNS.Relay.Config
 
 Check that ForwardingMode = Parallel is rejected
 
-  $ R "ba-cli -l 'DNS.Relay.Config.lo.ForwardingMode=Parallel' | awk NF"
-  ERROR: set DNS.Relay.Config.lo.ForwardingMode failed (10 - invalid value)
+  $ R "ba-cli -l 'DNS.Relay.Config.lan.ForwardingMode=Parallel' | awk NF"
+  ERROR: set DNS.Relay.Config.lan.ForwardingMode failed (10 - invalid value)
 
 Check that Forwarders do not accept an invalid DNS.Relay.Forwarding reference
 
-  $ R "ba-cli -l DNS.Relay.Config.1.Forwarders='\"DNS.Relay.Forwarding.foo\"' | awk NF"
-  ERROR: set DNS.Relay.Config.1.Forwarders failed (21 - invalid path)
+  $ R "ba-cli -l DNS.Relay.Config.lan.Forwarders='\"DNS.Relay.Forwarding.foo\"' | awk NF"
+  ERROR: set DNS.Relay.Config.lan.Forwarders failed (21 - invalid path)
