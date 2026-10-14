@@ -74,6 +74,7 @@
       fi
     - setup_optional_step "Record that the device is accessible over SSH" 30 ssh root@$TARGET_LAN_IP 'logger -t CI -p local0.info "System accessible over SSH, $(uptime -p)"'
     - setup_optional_step "Read the device system log" 30 bash -ec 'exec ssh root@"$TARGET_LAN_IP" "cat /var/log/messages" > "syslog-$LABGRID_TARGET.txt" 2> /dev/null'
+    - setup_optional_step "Read the device audit log" 30 bash -ec 'exec ssh root@"$TARGET_LAN_IP" "cat /var/log/audit/audit.log" > "auditlog-$LABGRID_TARGET.txt" 2> /dev/null'
     - setup_step "Read the device board information" 30 bash -eo pipefail -c 'ssh root@"$TARGET_LAN_IP" "ubus call system board" | tee "system-$LABGRID_TARGET.json"'
     - setup_optional_step "Measure memory use after boot" 40 .gitlab/scripts/memory-footprint.sh boot
 
@@ -130,6 +131,7 @@
           # Copy regular files and valid file symlink targets, skipping special files.
           teardown_step "Copy device configuration" 20 bash -o pipefail -c 'ssh root@"$TARGET_LAN_IP" "cd / && find etc ! -type d -exec test -f {} \\; -print | tar -chf - -T -" | tar -xf -' || true
           teardown_step "Copy prplMesh logs" 20 scp -O -r "root@${TARGET_LAN_IP}:/var/log/prplmesh" prplmesh_beerocks_logs || true
+          teardown_step "Copy Audit logs" 20 scp -O -r "root@${TARGET_LAN_IP}:/var/log/audit/audit.log"  auditlog-$LABGRID_TARGET.txt|| true
         else
           TEARDOWN_STEPS_SKIPPED=$((TEARDOWN_STEPS_SKIPPED + 6))
         fi
