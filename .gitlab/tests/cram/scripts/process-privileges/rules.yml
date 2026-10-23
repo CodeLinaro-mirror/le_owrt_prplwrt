@@ -30,13 +30,13 @@ procd:
           caps: full
           optional: true
           ignore_child: true
-    "amxrt:wifi-scheduler":
-      id: root:root
-      caps: full
     askfirst:
       id: root:root
       caps: full
       optional: true
+    auditd:
+      id: root:root
+      caps: full
     beerocks_agent:
       id: root:root
       caps: full
@@ -451,6 +451,9 @@ procd:
     wan-manager:
       id: tr181_app:tr181_app
       caps: dac_override
+    wifi-scheduler:
+      id: root:root
+      caps: full
     wifi-sensing:
       id: root:root
       caps: full
