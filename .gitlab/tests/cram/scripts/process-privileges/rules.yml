@@ -397,6 +397,9 @@
   - cmd: tr181-usermanagement
     id: tr181_app:tr181_app
     caps: chown,dac_override,dac_read_search
+  - cmd: tr181-vrrp
+    id: tr181_vrrp:acl
+    caps: dac_override,kill,net_admin,net_raw,setfcap
   - cmd: tr181-wireguard
     id: tr181_app:tr181_app
     caps: dac_override,dac_read_search,net_admin
