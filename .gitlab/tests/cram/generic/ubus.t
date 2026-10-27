@@ -64,9 +64,11 @@ Check that aclmanager has expected setup:
   cpe-Role-3
   cpe-Role-4
   cpe-Role-5
+  cpe-Role-6
   cwmp
   cwmpd
   operator
+  tr181-vrrp
   untrusted
 
 Check that Users.Role component has expected setup:
@@ -80,6 +82,8 @@ Check that Users.Role component has expected setup:
   bus-access-role
   guest
   guest-role
+  tr181-vrrp
+  tr181-vrrp-role
   untrusted
   untrusted-role
 
