@@ -37,16 +37,7 @@ procd:
       id: root:root
       caps: full
       optional: true
-    beerocks_agent:
-      id: root:root
-      caps: full
-    beerocks_controller:
-      id: root:root
-      caps: full
     beerocks_fronthaul:
-      id: root:root
-      caps: full
-    beerocks_vendor_message:
       id: root:root
       caps: full
     blockd:
@@ -119,9 +110,6 @@ procd:
     hosts-manager:
       id: tr181_app:tr181_app
       caps: dac_override
-    ieee1905_transport:
-      id: root:root
-      caps: full
     ip-manager:
       id: tr181_app:tr181_app
       caps: dac_override,net_admin,net_raw
@@ -170,6 +158,29 @@ procd:
       id: root:root
       caps: full
       ignore_child: true
+    prplmesh-supervisor:
+      match:
+        name: sh
+        cmd: "~^\\S*sh \\S*/prplmesh_utils\\.sh start -f$"
+      id: root:root
+      caps: full
+      child:
+        beerocks_agent:
+          id: root:root
+          caps: full
+        beerocks_controller:
+          id: root:root
+          caps: full
+        beerocks_vendor_message:
+          id: root:root
+          caps: full
+        ieee1905_transport:
+          id: root:root
+          caps: full
+        sleep:
+          id: root:root
+          caps: full
+          optional: true
     rcvry_monitor:
       id: root:root
       caps: full
@@ -186,7 +197,11 @@ procd:
     rpcd:
       id: root:root
       caps: full
+    # Any shell except prplmesh-supervisor: a process may match one rule only.
     sh:
+      match:
+        name: sh
+        cmd: "~^(?!\\S*sh \\S*/prplmesh_utils\\.sh start -f$)"
       id: root:root
       caps: full
       optional: true
