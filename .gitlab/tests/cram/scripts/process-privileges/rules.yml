@@ -427,6 +427,9 @@ procd:
     tr181-xpon:
       id: tr181_app:tr181_app
       caps: dac_override,net_admin,sys_module
+    tr181-zram:
+      id: root:root
+      caps: full
     ubusd:
       id: ubus:ubus
       caps: none
