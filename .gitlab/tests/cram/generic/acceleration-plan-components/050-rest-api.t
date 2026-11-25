@@ -1,11 +1,57 @@
-Check that REST API is working on non-protected parameters:
+Check which DeviceInfo parameters are public:
 
-  $ curl --silent --max-time 3 "http://192.168.1.1/serviceElements/Device.DeviceInfo.FriendlyName"
-  [{"parameters":{"FriendlyName":"prplHGW"},"path":"Device.DeviceInfo."}] (no-eol)
+  $ ssh -y root@192.168.1.1 'cat /etc/acl/untrusted/deviceinfo-manager.json' > deviceinfo-acl.json
+  $ jq -r 'keys[]' deviceinfo-acl.json > public-paths
+  $ cat public-paths
+  Device.DeviceInfo.AdditionalSoftwareVersion
+  Device.DeviceInfo.BaseMACAddress
+  Device.DeviceInfo.Description
+  Device.DeviceInfo.DeviceStatus
+  Device.DeviceInfo.HardwareVersion
+  Device.DeviceInfo.Manufacturer
+  Device.DeviceInfo.ManufacturerOUI
+  Device.DeviceInfo.ModelName
+  Device.DeviceInfo.ProductClass
+  Device.DeviceInfo.SerialNumber
+  Device.DeviceInfo.SoftwareVersion
+  Device.DeviceInfo.UpTime
+
+Check that each non-protected public parameter can be read without signing in:
+
+  $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
+  $ for p in AdditionalSoftwareVersion Description HardwareVersion Manufacturer ManufacturerOUI ModelName ProductClass SerialNumber SoftwareVersion UpTime; do
+  >   curl -fsS --max-time 3 "$deviceinfo.$p" | jq -er '.[].parameters | keys[]' || echo "FAILED $p"
+  > done
+  AdditionalSoftwareVersion
+  Description
+  HardwareVersion
+  Manufacturer
+  ManufacturerOUI
+  ModelName
+  ProductClass
+  SerialNumber
+  SoftwareVersion
+  UpTime
+
+Check that protected parameters and non-public DeviceInfo parameters requires authentication:
+
+  $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
+  $ status() { curl -sS --max-time 3 -o /dev/null -w '%{http_code}\n' "$@"; }
+  $ status "$deviceinfo.BaseMACAddress"
+  401
+  $ status "$deviceinfo.DeviceStatus"
+  401
+  $ status "$deviceinfo.FriendlyName"
+  401
+  $ process_count="$deviceinfo.ProcessStatus.ProcessNumberOfEntries"
+  $ status "$process_count"
+  401
 
 Check we can get protected parameters:
 
   $ session_id=$(curl --silent -X POST "http://192.168.1.1/session" --data '{"username":"admin","password":"admin"}' --max-time 3 | jq -r .sessionID)
+  $ status -H "Authorization: bearer $session_id" "$process_count"
+  200
   $ curl -X GET "http://192.168.1.1/serviceElements/Device.Time.Client.1.Version" -H "Authorization: bearer $session_id" --silent --max-time 3
   [{"parameters":{"Version":4},"path":"Device.Time.Client.1."}] (no-eol)
 
