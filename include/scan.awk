@@ -2,7 +2,7 @@ BEGIN {
 	FS="/"
 	while ("for feed in $(./scripts/feeds list -n); do find -L feeds/${feed} -name Makefile.append | sort; done"  | getline APPEND) {
             nf=split(APPEND, parts)
-            APPENDS[parts[nf-1]]="$(TOPDIR)/" APPEND "\n" APPENDS[parts[nf-1]]
+            APPENDS[parts[nf-1]]=APPENDS[parts[nf-1]] "$(TOPDIR)/" APPEND "\n"
         }
 }
 $1 ~ /^feeds/ { FEEDS[$NF]=$0 }
