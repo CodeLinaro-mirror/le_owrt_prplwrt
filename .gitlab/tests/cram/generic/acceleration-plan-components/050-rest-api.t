@@ -1,11 +1,40 @@
-Check that REST API is working on non-protected parameters:
+Check that non-protected DeviceInfo parameters can be read without signing in:
 
-  $ curl --silent --max-time 3 "http://192.168.1.1/serviceElements/Device.DeviceInfo.FriendlyName"
-  [{"parameters":{"FriendlyName":"prplHGW"},"path":"Device.DeviceInfo."}] (no-eol)
+  $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
+  $ failed=0
+  $ for p in AdditionalSoftwareVersion Description HardwareVersion Manufacturer ManufacturerOUI ModelName ProductClass SerialNumber SoftwareVersion UpTime; do
+  >   curl -fsS --max-time 3 "$deviceinfo.$p" | jq -er '.[].parameters | keys[]' || { echo "FAILED $p"; failed=1; }
+  > done
+  AdditionalSoftwareVersion
+  Description
+  HardwareVersion
+  Manufacturer
+  ManufacturerOUI
+  ModelName
+  ProductClass
+  SerialNumber
+  SoftwareVersion
+  UpTime
+  $ test "$failed" -eq 0
+
+Check that protected DeviceInfo parameters require authentication:
+
+  $ status() { curl -sS --max-time 3 -o /dev/null -w '%{http_code}\n' "$@"; }
+  $ status "$deviceinfo.BaseMACAddress"
+  401
+  $ status "$deviceinfo.DeviceStatus"
+  401
+  $ status "$deviceinfo.FriendlyName"
+  401
+  $ process_count="$deviceinfo.ProcessStatus.ProcessNumberOfEntries"
+  $ status "$process_count"
+  401
 
 Check we can get protected parameters:
 
   $ session_id=$(curl --silent -X POST "http://192.168.1.1/session" --data '{"username":"admin","password":"admin"}' --max-time 3 | jq -r .sessionID)
+  $ status -H "Authorization: bearer $session_id" "$process_count"
+  200
   $ curl -X GET "http://192.168.1.1/serviceElements/Device.Time.Client.1.Version" -H "Authorization: bearer $session_id" --silent --max-time 3
   [{"parameters":{"Version":4},"path":"Device.Time.Client.1."}] (no-eol)
 
