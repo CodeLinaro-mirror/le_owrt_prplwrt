@@ -15,8 +15,7 @@ feeds:
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: stable-4.0@f867d7e63ff178fa55950b09375af541a1bd6174
-
+    revision: PCF-2868@c64ff070d59a671799960fafe01ab1a3cbc78c81
 additional_packages:
   - feed: packages
     packages:
@@ -201,6 +200,7 @@ packages:
   - tr181-usb
   - tr181-usermanagement
   - tr181-xpon
+  - tr181-zram
   - wan-manager
   - wifi-sensing
 
