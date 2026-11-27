@@ -462,6 +462,7 @@ Check that ubus has expected datamodels available:
   WiFi.AutoCommitMgr
   WiFi.AutoNeighbourAddition
   WiFi.Config
+  WiFi.DPPRelay
   WiFi.DaemonMgt
   WiFi.DaemonMgt.Daemon
   WiFi.EndPoint
@@ -506,6 +507,7 @@ Check that ubus has expected datamodels available:
   X_PRPLWARE-COM_WiFiController.Network.AccessPoint
   X_PRPLWARE-COM_WiFiController.Network.Device
   X_PRPLWARE-COM_WiFiController.Network.MultiAPSteeringSummaryStats
+  X_PRPLWARE-COM_WiFiController.Network.ProvisionedDPP
   X_PRPLWARE-COM_WiFiController.Network.X_PRPLWARE-COM_Group
   X_PRPLWARE-COM_WiFiMapped
   X_PRPLWARE-COM_WiFiMapped.WiFi
