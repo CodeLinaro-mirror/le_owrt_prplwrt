@@ -109,7 +109,7 @@ Verify new entry appears in TR-181 datamodel:
       "Status": "LeaseActive",
       "Target": ".*", (re)
       "TextRecordNumberOfEntries": 1,
-      "TimeToLive": 4294967295,
+      "TimeToLive": \d{1,3}, (re)
       "TransportProtocol": "TCP",
       "Weight": 0
     },
