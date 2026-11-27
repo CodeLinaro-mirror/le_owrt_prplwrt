@@ -30,6 +30,13 @@ PKG_CONFIG_DEPENDS += \
 	CONFIG_PER_FEED_REPO \
 	$(foreach feed,$(FEEDS_AVAILABLE),CONFIG_FEED_$(feed))
 
+# PROVISIONAL: feed_lcm 35b106ef stopped installing the timingila rc.d links
+# on procd images. This belongs in feed_lcm, drop it once fixed there.
+PKG_CONFIG_DEPENDS += \
+	CONFIG_PACKAGE_timingila \
+	CONFIG_SAH_SERVICES_TIMINGILA_INIT_START \
+	CONFIG_SAH_SERVICES_TIMINGILA_INIT_STOP
+
 include $(INCLUDE_DIR)/package.mk
 
 ifneq ($(DUMP),1)
@@ -243,6 +250,11 @@ endif
 		rm -f $(1)/etc/banner.failsafe,)
 	$(if $(CONFIG_PACKAGE_wifi-scripts), \
 		rm -f $(1)/sbin/wifi,)
+
+	# PROVISIONAL: timingila boot links, see PKG_CONFIG_DEPENDS above.
+	$(if $(and $(CONFIG_PACKAGE_timingila),$(CONFIG_PACKAGE_procd)), \
+		$(LN) ../init.d/timingila $(1)/etc/rc.d/S$(CONFIG_SAH_SERVICES_TIMINGILA_INIT_START)timingila; \
+		$(LN) ../init.d/timingila $(1)/etc/rc.d/K$(CONFIG_SAH_SERVICES_TIMINGILA_INIT_STOP)timingila,)
 endef
 
 ifneq ($(DUMP),1)
