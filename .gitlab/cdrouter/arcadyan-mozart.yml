@@ -181,3 +181,12 @@ prpl-Certification-Candidate-v1.4.0 Mozart initramfs:
     RUNNER_SCRIPT_TIMEOUT: 4200s  # need 61..78 min
     CDROUTER_CONFIG_USP_CONTROLLER_MTP: websocket
     CDROUTER_DUT_INIT_USP_MTP_SCRIPT: .gitlab/scripts/dut-init/cdrouter-dut-configure-usp-ws.sh
+
+prpl-Certification-Mandatory-v1.4.0-rerun-mozart Mozart initramfs:
+  <<: *arcadyan_mozart_certification
+  needs: []
+  timeout: 150 minutes  # CDRouter runner cap
+  variables:
+    <<: *arcadyan_mozart_certification_variables
+    TEST_STALL_TIMEOUT: 3450  # 2870 s historical maximum + 20%, rounded up
+    RUNNER_SCRIPT_TIMEOUT: 8400s  # runner cap minus 600 s for after_script and upload

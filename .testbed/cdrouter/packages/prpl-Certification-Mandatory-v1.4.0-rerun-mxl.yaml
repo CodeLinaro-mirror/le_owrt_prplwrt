@@ -1,0 +1,11 @@
+name: prpl-Certification-Mandatory-v1.4.0-rerun-mxl
+description: V3 targeted Mandatory rerun on MXL25641-HDK-6 eMMC
+tests:
+- prplos.1.3.19
+- prplos.1.5.13
+- prpl_hl-api-cert.1.1
+- prpl_hl-api-cert.1.2
+- prpl_hl-api-cert.1.3
+- prpl_hl-api-cert.1.4
+- prpl_hl-api-cert.1.5
+- prpl_hl-api-cert.2.5
