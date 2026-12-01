@@ -2,4 +2,4 @@
 feeds:
   - name: feed_prplmesh
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplmesh.git
-    revision: main@d6de64e827adb0058f8f5ceac928ce935ca665f2
+    revision: dev_PPM-4386_skip-cac-on-backhaul-channel@c2c875b374cc8c31cb2af9acd6c8c22150fb37b8
