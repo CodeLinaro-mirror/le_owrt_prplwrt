@@ -1,0 +1,32 @@
+%populate {
+    object 'PeriodicFileTransfer' {
+        parameter TypesSupported = "ProcessFaults,KernelFaults,SystemProbe";
+        object Profile {
+            instance add ("datacollect_test") {
+                parameter Name = "datacollect_test";
+                parameter Protocol = "HTTP";
+                object HTTP {
+                    parameter URL = "http://127.0.0.1/";
+                    parameter Method = "PUT";
+                }
+            }
+        }
+        object FileTypeConfig {
+            instance add () {
+                parameter FileTypeReference = "SystemProbe";
+                parameter FilePath = "/tmp/datacollect/datacollect_file.txt";
+                parameter PreHookScript = "";
+                parameter PostHookScript = "post_probe.sh";
+            }
+        }
+        object Transfer {
+            instance add (4,"SYSTEM_PROBE_PERIODIC") {
+                parameter Enable = 1;
+                parameter ProfileReference = "PeriodicFileTransfer.Profile.datacollect_test";
+                parameter Type = "SystemProbe";
+                parameter TimeReference = "2025-06-20T04:00:00Z";
+                parameter UploadInterval = 3600;
+            }
+        }
+    }
+}
