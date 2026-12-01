@@ -15,26 +15,12 @@ Pick the active and inactive bank:
 
 A failed Download() no longer sticks at DownloadFailed/Available=0 - it
 reconciles Status/Available from the controller, which on this board still
-has valid firmware in the inactive bank. So the unavailable-bank precondition
-below is forced directly in the data model instead of via a real Download():
+has valid firmware in the inactive bank. Status is read-only, so the
+unavailable-bank precondition is forced through Available only (activation
+of a bank with a non-Available Status is covered by the deviceinfo-manager
+unit tests):
 
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$INACTIVE.Status=\"DownloadFailed\"'" > /dev/null
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$INACTIVE.Available=0'" > /dev/null
-
-Activating an unavailable bank is rejected and does not activate it:
-
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$INACTIVE.Activate(Start=0,End=10,Mode=\"Immediately\")'" 2>&1
-  *DeviceInfo.FirmwareImage.*.Activate(Start=0,End=10,Mode="Immediately") (glob)
-  ERROR: call (null) failed with status 1 - unknown error
-  DeviceInfo.FirmwareImage.*.Activate() returned (glob)
-  [
-      ""
-  ]
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$INACTIVE.Status?'"
-  *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="DownloadFailed" (glob)
-  $ R "ba-cli 'DeviceInfo.ActiveFirmwareImage?'" | grep -oE "FirmwareImage.$ACTIVE\"" | wc -l | tr -d ' '
-  1
 
 Pointing BootFirmwareImage at an unavailable bank is rejected and unchanged:
 
@@ -46,13 +32,11 @@ Pointing BootFirmwareImage at an unavailable bank is rejected and unchanged:
   $ R "ba-cli 'DeviceInfo.ActiveFirmwareImage?'" | grep -oE "FirmwareImage.$ACTIVE\"" | wc -l | tr -d ' '
   1
 
-Restore the inactive bank to its real, reconciled state so the argument-
-validation checks below exercise a bank that could otherwise be legitimately
-activated, isolating the Mode/Start-End rejection from the unavailable-bank
-rejection above:
+Restore the inactive bank so the argument-validation checks below exercise
+a bank that could otherwise be legitimately activated, isolating the
+Mode/Start-End rejection from the unavailable-bank rejection above:
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$INACTIVE.Available=1'" > /dev/null
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$INACTIVE.Status=\"Available\"'" > /dev/null
 
 Activating with an unsupported Mode is rejected:
 
