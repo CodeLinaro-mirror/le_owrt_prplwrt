@@ -11,7 +11,7 @@ feeds:
   
   - name: feed_prplmesh
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplmesh.git
-    revision: stable-4.0@dad3eb07ea362fce4ad80c5e6afd7d6ec71ca97d
+    revision: stable-4.0@fc4aac7eb5be67fd81dba68562539fd9517f6753
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
