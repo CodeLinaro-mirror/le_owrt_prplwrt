@@ -67,7 +67,7 @@ Perform download via TLS
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
@@ -89,7 +89,7 @@ Verify that enabling a certificate in TLS mode doesn't fail
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
@@ -117,7 +117,7 @@ Perform download via TLS - will fail as server is in mTLS mode
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="DownloadFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
@@ -138,7 +138,7 @@ Perform download via mTLS
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
@@ -160,7 +160,7 @@ Provide just a CABundle via Download parameter, this will fail demonstrating tha
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="DownloadFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
@@ -185,7 +185,7 @@ Perform download via mTLS with non-PrivateKeyURI certificate on the Default to d
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)

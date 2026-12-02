@@ -32,6 +32,11 @@ Select the inactive firmware bank (the bank sysupgrade-prpl targets):
 
   $ IMG=$INACTIVE
 
+Expected Status after a failed download: reconciled back to Available, except
+on QEMU, which has no firmware banks to reconcile (Status stays DownloadFailed):
+
+  $ case "$CI_JOB_NAME" in *QEMU*) EXP_STATUS=DownloadFailed ;; *) EXP_STATUS=Available ;; esac
+
 sysupgrade-prpl accepts the URL and dispatches Download() on the inactive bank:
 
   $ R "sysupgrade-prpl http://$SERVER_IP:8189/nonexistent.swu" | grep -oE 'Download\(\) returned' | head -1
@@ -40,11 +45,10 @@ sysupgrade-prpl accepts the URL and dispatches Download() on the inactive bank:
   1
 
 The 404 fails the download - the inactive bank's state is reconciled from
-the controller (back to Available, BootFailureLog keeps the 404 error):
+the controller and BootFailureLog keeps the 404 error:
 
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
-  *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
+  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
+  1
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
   DeviceInfo.FirmwareImage.*.BootFailureLog="*404 Not Found*" (glob)
