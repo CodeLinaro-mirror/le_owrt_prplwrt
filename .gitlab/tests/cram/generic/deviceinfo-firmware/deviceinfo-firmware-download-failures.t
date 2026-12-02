@@ -29,6 +29,11 @@ Select the inactive firmware bank as test target:
 
   $ IMG=$INACTIVE
 
+Expected Status after a failed download: reconciled back to Available, except
+on QEMU, which has no firmware banks to reconcile (Status stays DownloadFailed):
+
+  $ case "$CI_JOB_NAME" in *QEMU*) EXP_STATUS=DownloadFailed ;; *) EXP_STATUS=Available ;; esac
+
 Check the servers answer 404 and 401:
 
   $ R "curl -s -o /dev/null -w '%{http_code}\n' http://$SERVER_IP:8189/nonexistent.swu"
@@ -47,9 +52,8 @@ not affect the previously flashed image) while BootFailureLog keeps the error:
   [
       ""
   ]
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
-  *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
+  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
+  1
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
   DeviceInfo.FirmwareImage.*.BootFailureLog="*\(7\) Error*" (glob)
@@ -65,9 +69,8 @@ DNS resolution failure is reported as curl error (6), then reconciled:
   [
       ""
   ]
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
-  *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
+  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
+  1
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
   DeviceInfo.FirmwareImage.*.BootFailureLog="*\(6\) Error*" (glob)
@@ -83,9 +86,8 @@ HTTP 401 (no credentials) is reported as 401 Unauthorized, then reconciled:
   [
       ""
   ]
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
-  *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
+  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
+  1
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
   DeviceInfo.FirmwareImage.*.BootFailureLog="*401 Unauthorized*" (glob)
@@ -101,9 +103,8 @@ HTTP 404 (missing file) is reported as 404 Not Found, then reconciled:
   [
       ""
   ]
-  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
-  *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
+  $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
+  1
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
   DeviceInfo.FirmwareImage.*.BootFailureLog="*404 Not Found*" (glob)
