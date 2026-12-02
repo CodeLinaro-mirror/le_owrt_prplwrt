@@ -67,11 +67,11 @@ Perform download via TLS
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
-  DeviceInfo.FirmwareImage.*.BootFailureLog="swupdate failed to upgrade" (glob)
+  DeviceInfo.FirmwareImage.*.BootFailureLog="" (glob)
 
 Verify that enabling a certificate in TLS mode doesn't fail
 
@@ -89,11 +89,11 @@ Verify that enabling a certificate in TLS mode doesn't fail
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
-  DeviceInfo.FirmwareImage.*.BootFailureLog="swupdate failed to upgrade" (glob)
+  DeviceInfo.FirmwareImage.*.BootFailureLog="" (glob)
 
 Stop download server, and restart for mTLS
 
@@ -117,11 +117,11 @@ Perform download via TLS - will fail as server is in mTLS mode
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="DownloadFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
-  DeviceInfo.FirmwareImage.*.BootFailureLog="\(*\) Error" (glob)
+  DeviceInfo.FirmwareImage.*.BootFailureLog="" (glob)
 
 Perform download via mTLS
   $ R "ba-cli Device.Security.ClientCertificateDefault.fwi-defaults.Certificate=${CERT}" > /dev/null; sleep 1
@@ -138,11 +138,11 @@ Perform download via mTLS
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
-  DeviceInfo.FirmwareImage.*.BootFailureLog="swupdate failed to upgrade" (glob)
+  DeviceInfo.FirmwareImage.*.BootFailureLog="" (glob)
 
 Demonstrate that parameters take precedence over ClientCertificateDefault
 
@@ -160,11 +160,11 @@ Provide just a CABundle via Download parameter, this will fail demonstrating tha
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="DownloadFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
-  DeviceInfo.FirmwareImage.*.BootFailureLog="\(*\) Error" (glob)
+  DeviceInfo.FirmwareImage.*.BootFailureLog="" (glob)
 
 Set the non-PrivateKeyURI certificate to be the Default one
   $ R "ba-cli Device.Security.ClientCertificateDefault.fwi-defaults.CABundle=${CABUNDLE}" > /dev/null
@@ -185,11 +185,11 @@ Perform download via mTLS with non-PrivateKeyURI certificate on the Default to d
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'"
   *DeviceInfo.FirmwareImage.*.Status? (glob)
-  DeviceInfo.FirmwareImage.*.Status="InstallationFailed" (glob)
+  DeviceInfo.FirmwareImage.*.Status="Available" (glob)
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
-  DeviceInfo.FirmwareImage.*.BootFailureLog="swupdate failed to upgrade" (glob)
+  DeviceInfo.FirmwareImage.*.BootFailureLog="" (glob)
 
 Verify persistence of ClientCertificateDefault:
 

@@ -1,8 +1,9 @@
 
 Skip on platforms without the swupdate firmware controller - without it
-Download() has no downloader and BootFailureLog is never populated:
+Download() has no downloader and BootFailureLog is never populated. Also skip
+on QEMU: it has no firmware banks, so a failed Download() is not reconciled:
 
-  $ if echo "$CI_JOB_NAME" | grep -q -E "(Valyrian|Mozart|Turris|Haze|HDK-3)"; then exit 80; fi
+  $ if echo "$CI_JOB_NAME" | grep -q -E "(Valyrian|Mozart|Turris|Haze|HDK-3|QEMU)"; then exit 80; fi
 
 Create R alias and find the host IP:
 
