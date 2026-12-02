@@ -1,0 +1,10 @@
+#!/bin/sh
+
+do_remount_tmp_security() {
+    # remount /tmp with nosuid,noexec,nodev to reduce attack surface
+    # all except noexec come by default
+    echo "Remounting /tmp with security options" > /dev/console
+    mount -o remount,rw,nosuid,noexec,nodev,noatime /tmp
+}
+
+boot_hook_add preinit_main do_remount_tmp_security
