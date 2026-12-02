@@ -15,9 +15,9 @@ include:
 
 feeds:
   - name: intel_x86
-    uri: https://github.com/maxlinear/feed_target_x86.git
+    uri: https://gitlab.com/prpl-foundation/mirrors/maxlinear/feed_target_x86.git
     tracking_branch: updk_9.2.12
-    revision: 5eb05883673704d828d64ff1a0327c2a5e94feb2
+    revision: f6dcf41139a4a502990fd00793f8a1570a550165
   - name: rootfs
     uri: https://github.com/maxlinear/rootfs.git
     tracking_branch: updk_9.2.12
