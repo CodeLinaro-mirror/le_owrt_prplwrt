@@ -195,6 +195,7 @@ Assure expected build configuration (PCF-1413):
   CONFIG_PACKAGE_kmod-lib-zlib-inflate=y
   CONFIG_PACKAGE_kmod-loop=y
   CONFIG_PACKAGE_kmod-mcastd-core=y
+  CONFIG_PACKAGE_kmod-mcastd-routing=y
   CONFIG_PACKAGE_kmod-nf-conncount=y
   CONFIG_PACKAGE_kmod-nf-conntrack-netlink=y
   CONFIG_PACKAGE_kmod-nf-ipt=y

@@ -237,6 +237,7 @@ Assure expected build configuration (PCF-1413):
   CONFIG_PACKAGE_kmod-mac80211=y
   CONFIG_PACKAGE_kmod-mac80211-hwsim=y
   CONFIG_PACKAGE_kmod-mcastd-core=y
+  CONFIG_PACKAGE_kmod-mcastd-routing=y
   CONFIG_PACKAGE_kmod-nf-conncount=y
   CONFIG_PACKAGE_kmod-nf-conntrack-netlink=y
   CONFIG_PACKAGE_kmod-nf-ipt=y

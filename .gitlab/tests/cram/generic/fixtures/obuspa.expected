@@ -6214,6 +6214,9 @@ Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.Family                                    
 Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.FastLeaveEnable                                                proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.ForceCompat                                                    proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.L2Snooping                                                     proto::tr181-mcastd
+Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.MRTIIFDeleteDelay                                              proto::tr181-mcastd
+Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.MRTIIFEnable                                                   proto::tr181-mcastd
+Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.MRTOIFEnable                                                   proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.MTU                                                            proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.MaxGroups                                                      proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.Intf.{i}.MulticastDown                                                  proto::tr181-mcastd
@@ -6245,6 +6248,10 @@ Device.X_PRPLWARE-COM_MCASTD.Tuner.RV                                           
 Device.X_PRPLWARE-COM_MCASTD.Tuner.SQC                                                               proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.Tuner.SQI                                                               proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.getMGroups()                                                            proto::tr181-mcastd
+Device.X_PRPLWARE-COM_MCASTD.mrtfeed()                                                               proto::tr181-mcastd
+Device.X_PRPLWARE-COM_MCASTD.mrtfeed() input:dst
+Device.X_PRPLWARE-COM_MCASTD.mrtfeed() input:iif
+Device.X_PRPLWARE-COM_MCASTD.mrtfeed() input:src
 Device.X_PRPLWARE-COM_MCASTD.reconfigure()                                                           proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.snoop()                                                                 proto::tr181-mcastd
 Device.X_PRPLWARE-COM_MCASTD.snoop() input:compat
