@@ -2,4 +2,4 @@
 feeds:
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: dev_feature_AFC@0a676c33221c06417a2026dcf7aee94668217776
+    revision: ynezz/ospv2-icp201xx-PCF-2328@a054e161e3fe869819ecb7aa58f15994dad8d024
