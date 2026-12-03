@@ -35,6 +35,8 @@ components:
       - "**/*dataelement*.t"
       - "**/*process-manager*.t"
       - "wifi/**/*.t"
+      - "**/010-network.t"
+      - "**/020-bridging-guest.t"
   # prplos is the implicit remainder; do not add it as a component.
 
 smoke:
