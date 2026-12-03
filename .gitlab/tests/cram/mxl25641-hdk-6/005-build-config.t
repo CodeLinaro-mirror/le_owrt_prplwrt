@@ -359,6 +359,10 @@ Assure expected build configuration (PCF-1413):
   CONFIG_PACKAGE_kmod-gre6=y
   CONFIG_PACKAGE_kmod-i2c-core=y
   CONFIG_PACKAGE_kmod-ifb=y
+  CONFIG_PACKAGE_kmod-iio-core=y
+  CONFIG_PACKAGE_kmod-iio-icp201xx=y
+  CONFIG_PACKAGE_kmod-iio-kfifo-buf=y
+  CONFIG_PACKAGE_kmod-industrialio-triggered-buffer=y
   CONFIG_PACKAGE_kmod-input-core=y
   CONFIG_PACKAGE_kmod-input-evdev=y
   CONFIG_PACKAGE_kmod-input-gpio-keys=y
@@ -394,6 +398,7 @@ Assure expected build configuration (PCF-1413):
   CONFIG_PACKAGE_kmod-l2tp=y
   CONFIG_PACKAGE_kmod-lib-crc-ccitt=y
   CONFIG_PACKAGE_kmod-lib-crc16=y
+  CONFIG_PACKAGE_kmod-lib-crc8=y
   CONFIG_PACKAGE_kmod-lib-textsearch=y
   CONFIG_PACKAGE_kmod-lib-zlib-deflate=y
   CONFIG_PACKAGE_kmod-lib-zlib-inflate=y
