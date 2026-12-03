@@ -35,6 +35,8 @@ packages:
   - ip6tables-zz-legacy
   - iptables-mod-ipopt
   - iptables-zz-legacy
+  - kmod-mcastd-core
+  - kmod-mcastd-routing
   - libdhcpoptions
   - libfwinterface
   - libfwrules
@@ -46,9 +48,7 @@ packages:
   - lighttpd-mod-fastcgi
   - lighttpd-mod-openssl
   - lua-amx
-  - mcastd-core
   - mcastd-noforward
-  - mcastd-routing
   - miniupnpd-prpl
   - mod-autosensing
   - mod-busstats
