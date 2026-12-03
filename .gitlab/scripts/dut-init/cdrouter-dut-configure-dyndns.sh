@@ -14,7 +14,9 @@ dns_server_path() {
 # that CDRouter receives the same dyndns.org update request.
 dnsServerPath="$(dns_server_path uci_dyndns.org)"
 case "$dnsServerPath" in
-DynamicDNS.Server.*) ;;
+DynamicDNS.Server.*)
+	ssh "root@$TARGET_LAN_IP" "ba-cli '${dnsServerPath}CheckInterval=60'"
+	;;
 *)
 	ssh "root@$TARGET_LAN_IP" "\
 		ba-cli 'DynamicDNS.Server.+{ \
@@ -22,13 +24,12 @@ DynamicDNS.Server.*) ;;
 			\"Name\"=\"cdrouter_dyndns.org\", \
 			\"ServiceName\"=\"dyndns.org\", \
 			\"Protocol\"=\"HTTP\", \
-			\"ServerAddress\"=\"members.dyndns.org\"}' \
+			\"ServerAddress\"=\"members.dyndns.org\", \
+			\"CheckInterval\"=60}' \
 	"
 	dnsServerPath="$(dns_server_path cdrouter_dyndns.org)"
 	;;
 esac
-
-ssh "root@$TARGET_LAN_IP" "ba-cli '${dnsServerPath}CheckInterval=60'"
 
 ssh "root@$TARGET_LAN_IP" "\
 	ba-cli 'DynamicDNS.Client.+{ \
