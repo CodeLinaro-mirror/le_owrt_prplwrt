@@ -1,11 +1,55 @@
-Check that REST API properly restricts Device.DeviceInfo access without authentication:
+Check which DeviceInfo parameters are public:
 
-  $ curl -i --silent --max-time 3 "http://192.168.1.1/serviceElements/Device.DeviceInfo.FriendlyName" | grep Unauthorized
-  HTTP/1.1 401 Unauthorized\r (esc)
+  $ ssh -y root@192.168.1.1 'cat /etc/acl/untrusted/deviceinfo-manager.json' > deviceinfo-acl.json
+  $ jq -r 'keys[]' deviceinfo-acl.json > public-paths
+  $ cat public-paths
+  Device.DeviceInfo.AdditionalSoftwareVersion
+  Device.DeviceInfo.BaseMACAddress
+  Device.DeviceInfo.Description
+  Device.DeviceInfo.DeviceStatus
+  Device.DeviceInfo.HardwareVersion
+  Device.DeviceInfo.Manufacturer
+  Device.DeviceInfo.ManufacturerOUI
+  Device.DeviceInfo.ModelName
+  Device.DeviceInfo.ProductClass
+  Device.DeviceInfo.SerialNumber
+  Device.DeviceInfo.SoftwareVersion
+  Device.DeviceInfo.UpTime
+
+Check that each public parameter can be read without signing in:
+
+  $ while read -r path; do
+  >   curl -fsS --max-time 3 "http://192.168.1.1/serviceElements/$path" |
+  >     jq -er '.[].parameters | keys[]' || break
+  > done < public-paths
+  AdditionalSoftwareVersion
+  BaseMACAddress
+  Description
+  DeviceStatus
+  HardwareVersion
+  Manufacturer
+  ManufacturerOUI
+  ModelName
+  ProductClass
+  SerialNumber
+  SoftwareVersion
+  UpTime
+
+Check that FriendlyName requires authentication:
+
+  $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
+  $ status() { curl -sS --max-time 3 -o /dev/null -w '%{http_code}\n' "$@"; }
+  $ status "$deviceinfo.FriendlyName"
+  401
+  $ process_count="$deviceinfo.ProcessStatus.ProcessNumberOfEntries"
+  $ status "$process_count"
+  401
 
 Check we can get protected parameters:
 
   $ session_id=$(curl --silent -X POST "http://192.168.1.1/session" --data '{"username":"admin","password":"admin"}' --max-time 3 | jq -r .sessionID)
+  $ status -H "Authorization: bearer $session_id" "$process_count"
+  200
   $ curl -X GET "http://192.168.1.1/serviceElements/Device.Time.Client.1.Version" -H "Authorization: bearer $session_id" --silent --max-time 3
   [{"parameters":{"Version":4},"path":"Device.Time.Client.1."}] (no-eol)
 
