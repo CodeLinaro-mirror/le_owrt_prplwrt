@@ -101,6 +101,7 @@ feeds:
 
 packages:
   - efr32-boot-config
+  - kmod-iio-icp201xx
   - kmod-mxl_eth_drv
   - kmod-mxl-xpcs
   - kmod-gwdpa-dpm
