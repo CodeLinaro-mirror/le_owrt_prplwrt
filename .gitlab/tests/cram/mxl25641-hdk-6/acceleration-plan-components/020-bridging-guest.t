@@ -6,10 +6,13 @@ Get initial state of bridges:
 
   $ R "bridge -json link" | jq -r 'sort_by(.master,.ifname) | reverse | .[] | "\(.master)@\(.ifname)"'
   br-lan@wlan5
+  br-lan@wlan4.3
   br-lan@wlan4.1
   br-lan@wlan3
+  br-lan@wlan2.3
   br-lan@wlan2.1
   br-lan@wlan1
+  br-lan@wlan0.3
   br-lan@wlan0.1
   br-lan@eth0_4
   br-lan@eth0_3
@@ -34,10 +37,13 @@ Check that eth0_1 is added to Guest bridge:
 
   $ R "bridge -json link" | jq -r 'sort_by(.master,.ifname) | reverse | .[] | "\(.master)@\(.ifname)"'
   br-lan@wlan5
+  br-lan@wlan4.3
   br-lan@wlan4.1
   br-lan@wlan3
+  br-lan@wlan2.3
   br-lan@wlan2.1
   br-lan@wlan1
+  br-lan@wlan0.3
   br-lan@wlan0.1
   br-lan@eth0_4
   br-lan@eth0_3
@@ -62,10 +68,13 @@ Check for initial state of bridges again:
 
   $ R "bridge -json link" | jq -r 'sort_by(.master,.ifname) | reverse | .[] | "\(.master)@\(.ifname)"'
   br-lan@wlan5
+  br-lan@wlan4.3
   br-lan@wlan4.1
   br-lan@wlan3
+  br-lan@wlan2.3
   br-lan@wlan2.1
   br-lan@wlan1
+  br-lan@wlan0.3
   br-lan@wlan0.1
   br-lan@eth0_4
   br-lan@eth0_3

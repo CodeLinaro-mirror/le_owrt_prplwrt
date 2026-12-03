@@ -5,10 +5,13 @@ Create R alias:
 Get initial state of bridges:
 
   $ R "bridge -json link" | jq -r 'sort_by(.master,.ifname) | reverse | .[] | "\(.master)@\(.ifname)"'
+  br-lan@wlan2.3
   br-lan@wlan2.1
   br-lan@wlan2
+  br-lan@wlan1.3
   br-lan@wlan1.1
   br-lan@wlan1
+  br-lan@wlan0.3
   br-lan@wlan0.1
   br-lan@wlan0
   br-lan@lan4
@@ -33,10 +36,13 @@ Remove lan4 from LAN bridge and add it to the Guest bridge:
 Check that lan4 is added to Guest bridge:
 
   $ R "bridge -json link" | jq -r 'sort_by(.master,.ifname) | reverse | .[] | "\(.master)@\(.ifname)"'
+  br-lan@wlan2.3
   br-lan@wlan2.1
   br-lan@wlan2
+  br-lan@wlan1.3
   br-lan@wlan1.1
   br-lan@wlan1
+  br-lan@wlan0.3
   br-lan@wlan0.1
   br-lan@wlan0
   br-lan@lan3
@@ -61,10 +67,13 @@ Remove lan4 from the Guest bridge and add it back to the LAN bridge:
 Check for initial state of bridges again:
 
   $ R "bridge -json link" | jq -r 'sort_by(.master,.ifname) | reverse | .[] | "\(.master)@\(.ifname)"'
+  br-lan@wlan2.3
   br-lan@wlan2.1
   br-lan@wlan2
+  br-lan@wlan1.3
   br-lan@wlan1.1
   br-lan@wlan1
+  br-lan@wlan0.3
   br-lan@wlan0.1
   br-lan@wlan0
   br-lan@lan4

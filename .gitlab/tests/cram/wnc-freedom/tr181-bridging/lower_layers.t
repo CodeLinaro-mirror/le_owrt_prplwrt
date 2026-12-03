@@ -11,10 +11,13 @@ Check lan bridge ports:
    lan4
    wlan0
    wlan0.1
+   wlan0.3
    wlan1
    wlan1.1
+   wlan1.3
    wlan2
    wlan2.1
+   wlan2.3
 
 Replace a port with WAN interface:
 
@@ -29,11 +32,14 @@ Check lan bridge ports:
    lan1
    lan2
    lan3
+   lan4
    wan
    wlan0
    wlan0.1
+   wlan0.3
    wlan1
    wlan1.1
+   wlan1.3
    wlan2
    wlan2.1
 
