@@ -280,9 +280,9 @@ Set Input for AddExecEnv command:
   X_PRPLWARE-COM_SoftwareModules.AddExecEnvCmd.Input.Vendor="test_vendor"
   X_PRPLWARE-COM_SoftwareModules.AddExecEnvCmd.Input.Version="1"
 
-Run AddExecEnv command:
+Run AddExecEnv command and wait:
 
-  $ R "ba-cli X_PRPLWARE-COM_SoftwareModules.AddExecEnvCmd.State='Requested'" | grep -Ev '^(>|$)'
+  $ R "ba-cli X_PRPLWARE-COM_SoftwareModules.AddExecEnvCmd.State='Requested'" | grep -Ev '^(>|$)'; sleep 10
   X_PRPLWARE-COM_SoftwareModules.AddExecEnvCmd.
   X_PRPLWARE-COM_SoftwareModules.AddExecEnvCmd.State="Requested"
 
