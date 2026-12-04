@@ -8,7 +8,7 @@ description: Build image for prpl Foundation Freedom board
 feeds:
   - name: feed_qca
     uri: https://gitlab.com/prpl-foundation/prplOS/feed-qca.git
-    revision: latest-24.10/ath14.0@bed50e2aefdbb09efd6dc1b9fd6ab85d82a67503
+    revision: latest-24.10/ath14.0@eb9b08f753fcdb081a2f03bf181cbae3ee67ad71
 
 include:
   - secure_boot_emmc

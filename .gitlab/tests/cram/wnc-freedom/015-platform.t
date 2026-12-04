@@ -42,8 +42,60 @@ Check that we've WPS gpio key available:
 
 Check that we've Reset gpio key available:
 
-  $ R "cat /sys/firmware/devicetree/base/soc@0/gpio_keys/button@2/label"
+  $ R "cat /sys/firmware/devicetree/base/soc@0/gpio_keys_polled/button@2/label"
   reset\x00 (no-eol) (esc)
 
-  $ R "hexdump -s2 -n2 -e '1/1 \"0x%02x \"' /sys/firmware/devicetree/base/soc@0/gpio_keys/button@2/linux,code"
+  $ R "hexdump -s2 -n2 -e '1/1 \"0x%02x \"' /sys/firmware/devicetree/base/soc@0/gpio_keys_polled/button@2/linux,code"
   0x01 0x98  (no-eol)
+
+Check that the polled device is the only input device with keys:
+
+  $ R 'lua - <<"EOF"
+  > local name
+  > for line in io.lines("/proc/bus/input/devices") do
+  >   if line:match("^I: ") then
+  >     name = nil
+  >   elseif line:match("^N: Name=") then
+  >     name = line:match([[^N: Name="([^"]*)"$]])
+  >   elseif line:match("^B: KEY=") then
+  >     print(name or "Unknown key device")
+  >   end
+  > end
+  > EOF'
+  ([^"]*:)?gpio_keys_polled (re)
+
+Check that neither button requests an interrupt:
+
+  $ R "grep -iwE 'wps|reset' /proc/interrupts"
+  [1]
+
+Check that TLMM pins 12 and 56 are configured as GPIO inputs when GPIO debugfs is readable:
+
+  $ R 'if [ -r /sys/kernel/debug/gpio ]; then
+  >   lua - <<"EOF"
+  > local tlmm
+  > local gpio_inputs = {}
+  > for line in io.lines("/sys/kernel/debug/gpio") do
+  >   if line:match("^gpiochip%d+:") then
+  >     tlmm = line:match("1000000%.pinctrl")
+  >   elseif tlmm then
+  >     local pin = line:match("^%s*(%S+)")
+  >     if pin == "gpio12" or pin == "gpio56" then
+  >       local direction, mux = line:match("^%s*%S+%s+%S+%s+(%S+)%s+%S+%s+(%S+)")
+  >       if direction == "in" and mux == "func0" then
+  >         gpio_inputs[pin] = true
+  >       else
+  >         print(line)
+  >       end
+  >     end
+  >   end
+  > end
+  > if not (gpio_inputs.gpio12 and gpio_inputs.gpio56) then
+  >   os.exit(1)
+  > end
+  > print("Button GPIOs present")
+  > EOF
+  > else
+  >   echo "GPIO debugfs unavailable"
+  > fi'
+  (Button GPIOs present|GPIO debugfs unavailable) (re)
