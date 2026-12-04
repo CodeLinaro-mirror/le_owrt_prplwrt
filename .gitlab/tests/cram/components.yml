@@ -54,6 +54,7 @@ hw_only:
     - "generic/acceleration-plan-components/040-usb-filter.t"
     - "generic/acceleration-plan-components/105-temperature.t"
     - "generic/acceleration-plan-components/120-buttons.t"
+    - "generic/acceleration-plan-components/121-button-key-injection.t"
     - "generic/acceleration-plan-components/122-routing-*.t"
     - "generic/acceleration-plan-components/131-power-management-usb.t"
     - "generic/acceleration-plan-components/154-reboot-service.t"
