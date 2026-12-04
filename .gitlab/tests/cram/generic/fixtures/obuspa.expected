@@ -4142,6 +4142,8 @@ Device.UPnP.X_PRPLWARE-COM_IGDConfig.AutoCleanupEnable                          
 Device.UPnP.X_PRPLWARE-COM_IGDConfig.CleanupInterval                                                 proto::tr181-upnp
 Device.UPnP.X_PRPLWARE-COM_IGDConfig.EnableIPv6                                                      proto::tr181-upnp
 Device.UPnP.X_PRPLWARE-COM_IGDConfig.MaxLifetime                                                     proto::tr181-upnp
+Device.UPnP.X_PRPLWARE-COM_IGDConfig.PresentationURL                                                 proto::tr181-upnp
+Device.UPnP.X_PRPLWARE-COM_IGDConfig.UPC                                                             proto::tr181-upnp
 Device.UPnP.X_PRPLWARE-COM_IGDConfig.UPnPInterface                                                   proto::tr181-upnp
 Device.UPnP.X_PRPLWARE-COM_IGDConfig.WANAccessProvider                                               proto::tr181-upnp
 Device.USB.                                                                                          proto::tr181-usb
