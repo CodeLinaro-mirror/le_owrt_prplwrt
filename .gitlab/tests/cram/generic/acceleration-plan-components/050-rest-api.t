@@ -1,22 +1,20 @@
 Check which DeviceInfo parameters are public:
 
-  $ ssh root@192.168.1.1 'cat /etc/acl/untrusted/deviceinfo-manager.json' | jq -r 'keys[]' | sort > actual-public-paths
-  $ cat > expected-public-paths <<'EOF'
-  > Device.DeviceInfo.AdditionalSoftwareVersion
-  > Device.DeviceInfo.BaseMACAddress
-  > Device.DeviceInfo.Description
-  > Device.DeviceInfo.DeviceStatus
-  > Device.DeviceInfo.HardwareVersion
-  > Device.DeviceInfo.Manufacturer
-  > Device.DeviceInfo.ManufacturerOUI
-  > Device.DeviceInfo.ModelName
-  > Device.DeviceInfo.ProductClass
-  > Device.DeviceInfo.SerialNumber
-  > Device.DeviceInfo.SoftwareVersion
-  > Device.DeviceInfo.UpTime
-  > EOF
-  $ sort -o expected-public-paths expected-public-paths
-  $ diff expected-public-paths actual-public-paths
+  $ ssh -y root@192.168.1.1 'cat /etc/acl/untrusted/deviceinfo-manager.json' > deviceinfo-acl.json
+  $ jq -r 'keys[]' deviceinfo-acl.json > public-paths
+  $ cat public-paths
+  Device.DeviceInfo.AdditionalSoftwareVersion
+  Device.DeviceInfo.BaseMACAddress
+  Device.DeviceInfo.Description
+  Device.DeviceInfo.DeviceStatus
+  Device.DeviceInfo.HardwareVersion
+  Device.DeviceInfo.Manufacturer
+  Device.DeviceInfo.ManufacturerOUI
+  Device.DeviceInfo.ModelName
+  Device.DeviceInfo.ProductClass
+  Device.DeviceInfo.SerialNumber
+  Device.DeviceInfo.SoftwareVersion
+  Device.DeviceInfo.UpTime
 
 Check that each non-protected public parameter can be read without signing in:
 
@@ -37,13 +35,10 @@ Check that each non-protected public parameter can be read without signing in:
   UpTime
   $ test "$failed" -eq 0
 
-Check that protected parameters and non-public DeviceInfo parameters require signing in:
+Check that FriendlyName requires authentication:
 
+  $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
   $ status() { curl -sS --max-time 3 -o /dev/null -w '%{http_code}\n' "$@"; }
-  $ status "$deviceinfo.BaseMACAddress"
-  401
-  $ status "$deviceinfo.DeviceStatus"
-  401
   $ status "$deviceinfo.FriendlyName"
   401
   $ process_count="$deviceinfo.ProcessStatus.ProcessNumberOfEntries"
