@@ -138,6 +138,8 @@ selection:
     - {glob: profiles/extender_minimal.yml, component: noop}
     - {glob: profiles/x86_64.yml, boards: [qemu-x86-64], component: full}
     - {glob: profiles/ipq40xx.yml, component: noop}
+    - {glob: profiles/qca_ipq52xx.yml, component: noop}
+    - {glob: profiles/qca_ipq96xx.yml, component: noop}
     - {glob: profiles/mxl_x86.yml, component: noop}
     - {glob: profiles/mxl_x86_sec.yml, component: noop}
     - {glob: profiles/mxl_x86_osp_tb341.yml, component: noop}
