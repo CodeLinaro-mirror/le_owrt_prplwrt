@@ -185,8 +185,8 @@ Check after enabling the configured profile:
 
 Check traces:
 
-  $ R "ubus -t 15 subscribe BulkData.Profile" > notifications.json
-  $ jq -es --arg serial "$serial_number" '[.[] | .["Push!"].data | select(.Data != null) | .Data | fromjson | .Report[] | select(.SerialNumber == $serial)] | length > 0' notifications.json
+  $ R "(echo '!amx variable raw-event = true'; echo 'BulkData.?&'; sleep 15; echo '!amx exit') | ba-cli -l -j 2>/dev/null | grep '^{'" > notifications.json
+  $ jq -es --arg serial "$serial_number" '[.[] | select(.notification == "Push!") | .data | select(.Data != null) | .Data | fromjson | .Report[] | select(.SerialNumber == $serial)] | length > 0' notifications.json
   true
 
 Restore default settings:
