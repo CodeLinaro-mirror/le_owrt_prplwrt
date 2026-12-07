@@ -6,10 +6,10 @@ Verify the Freedom barometer after the generic fixture test restores the service
 
   $ . "$TESTDIR/../lib/barometer.sh"
 
-The I2C bus number can vary. Use the IIO child of the BMP580 bound at 0x46.
+Find the BMP580 at I2C address 0x46 under the bmp390 driver.
 
-  $ iio=$(barometer_find bmp280 0046 processed) && printf '%s\n' "$iio"
-  /sys/bus/i2c/drivers/bmp280/[0-9]+-0046/iio:device[0-9]+ (re)
+  $ iio=$(barometer_find bmp390 0046 processed) && printf '%s\n' "$iio"
+  /sys/bus/i2c/drivers/bmp390/[0-9]+-0046/iio:device[0-9]+ (re)
 
 Require plausible readings and a change in at least one channel. Allow several
 samples because successive readings can quantize to the same value.
