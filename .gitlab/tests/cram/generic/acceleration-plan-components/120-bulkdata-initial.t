@@ -57,7 +57,7 @@ Check adding Reference information:
 
 Check push notification:
 
-  $ R "ubus -t 15 subscribe "BulkData.Profile" | grep '$alias'" | jq -c '.["Push!"].data.Data | fromjson | { SerialNumber: .Report[0].Device.DeviceInfo.SerialNumber, CollectionTime: .Report[0].CollectionTime }' | LC_ALL=C sort
+  $ R "(echo '!amx variable raw-event = true'; echo 'BulkData.?&'; sleep 15; echo '!amx exit') | ba-cli -l -j 2>/dev/null | grep '^{' | grep '$alias'" | jq -c 'select(.notification == "Push!") | .data.Data | fromjson | { SerialNumber: .Report[0].Device.DeviceInfo.SerialNumber, CollectionTime: .Report[0].CollectionTime }' | LC_ALL=C sort
   {"SerialNumber":".*","CollectionTime":"[0-9]+"} (re)
 
 Restore default settings:
