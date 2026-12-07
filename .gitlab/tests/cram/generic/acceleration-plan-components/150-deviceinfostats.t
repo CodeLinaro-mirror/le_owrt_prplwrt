@@ -109,7 +109,7 @@ Check stats after doing an action:
   $ echo "$init_cnt"
   [0-9]+ (re)
 
-  $ R "ubus-cli 'DeviceInfo._get()' | grep -v '>' | grep 'DeviceInfo._get()'"
+  $ R "ba-cli 'DeviceInfo._get()' | grep -v '>' | grep 'DeviceInfo._get()'"
   DeviceInfo._get() returned
 
   $ final_cnt=$(R "ba-cli 'DeviceInfo.GetBusStats()' | grep -A 10 'ubus:/var/run/ubus/ubus.sock' | grep 'rx' -A 5 | grep 'invoke' | awk -F'= ' '{print \$2}'")
