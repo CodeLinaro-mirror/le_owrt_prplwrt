@@ -34,7 +34,7 @@ Restart prplmesh:
   $ R "ba-cli -l X_PRPLWARE-COM_ProcessManager.PrplMesh.Enable=1" | tr -d '\n'
   1 (no-eol)
 
-  $ R "ubus -t 60 wait_for X_PRPLWARE-COM_WiFiController.Network.Device.1"
+  $ R "i=60; while ! ba-cli 'X_PRPLWARE-COM_WiFiController.Network.Device.1.?0' 2>/dev/null | grep -q '^X_PRPLWARE-COM_WiFiController\.Network\.Device\.1\.'; do i=\$((i - 1)); [ \"\$i\" -gt 0 ] || exit 1; sleep 1; done"
 
   $ sleep 5
 
@@ -42,10 +42,11 @@ First call of AccessPointCommit, controller should push empty config to agents:
 
   $ R logger -t cram "first call of AccessPointCommit pushes empty config, global teardown"
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network AccessPointCommit"
-  {"retval":""}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli \"X_PRPLWARE-COM_WiFiController.Network.AccessPointCommit()\"" | grep -Ev '^(>|$)'
+  X_PRPLWARE-COM_WiFiController.Network.AccessPointCommit() returned
+  [
+      ""
+  ]
 
   $ R sleep 15
 
@@ -78,75 +79,52 @@ Create instances of Network.AccessPoint and push them to the agent:
 
   $ R logger -t cram "create instances of Network.AccessPoint and push them to the agent"
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint _add"
-  {"object":"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.","index":1,"name":"1","parameters":{},"path":"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1."}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.+'" | sed '/^$/d'
+  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{}}
 
 Since no persistent storage of NbAPI Network subsection, always index:1 after controller restart:
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1 _set '{\"parameters\":{\"Band2_4G\":1,\"Band5GH\":1,\"Band5GL\":1,\"Band6G\":1}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"Band5GH":true,"Band6G":true,"Band2_4G":true,"Band5GL":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.{Band2_4G=1,Band5GH=1,Band5GL=1,Band6G=1}'" | sed '/^$/d' | jq -cS '.'
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"Band2_4G":1,"Band5GH":1,"Band5GL":1,"Band6G":1}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1 _set '{\"parameters\":{\"MultiApMode\":\"Fronthaul+Backhaul\",\"X_PRPLWARE-COM_VapType\":\"home\"}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"MultiApMode":"Fronthaul+Backhaul","X_PRPLWARE-COM_VapType":"home"}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.{MultiApMode=\"Fronthaul+Backhaul\",X_PRPLWARE-COM_VapType=\"home\"}'" | sed '/^$/d' | jq -cS '.'
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"MultiApMode":"Fronthaul+Backhaul","X_PRPLWARE-COM_VapType":"home"}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.Security _set '{\"parameters\":{\"ModeEnabled\":\"WPA3-Personal\",\"KeyPassphrase\":\"password\"}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.Security.":{"KeyPassphrase":"password","ModeEnabled":"WPA3-Personal"}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.Security.{ModeEnabled=\"WPA3-Personal\",KeyPassphrase=\"password\"}'" | sed '/^$/d' | jq -cS '.'
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.Security.":{"KeyPassphrase":"password","ModeEnabled":"WPA3-Personal"}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1 _set '{\"parameters\":{\"SSID\":\"prplOSpriv\"}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"SSID":"prplOSpriv"}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.SSID=\"prplOSpriv\"' | sed '/^$/d'"
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"SSID":"prplOSpriv"}}]
 
 In case the controller does not yet have this parameter, catch error here isof later during teardown test:
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1 _set '{\"parameters\":{\"Enable\":1}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"Enable":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.Enable=1' | sed '/^$/d'"
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"Enable":1}}]
 
 Create second instance of Network.AccessPoint for guest VAPs:
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint _add"
-  {"object":"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.","index":2,"name":"2","parameters":{},"path":"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2."}
-  {}
-  {"amxd-error-code":0}
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2 _set '{\"parameters\":{\"Band2_4G\":1,\"Band5GH\":1,\"Band5GL\":1,\"Band6G\":1}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"Band5GH":true,"Band6G":true,"Band2_4G":true,"Band5GL":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.+'" | sed '/^$/d'
+  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{}}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.{Band2_4G=1,Band5GH=1,Band5GL=1,Band6G=1}'" | sed '/^$/d' | jq -cS '.'
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"Band2_4G":1,"Band5GH":1,"Band5GL":1,"Band6G":1}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2 _set '{\"parameters\":{\"MultiApMode\":\"Fronthaul\",\"X_PRPLWARE-COM_VapType\":\"guest\"}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"MultiApMode":"Fronthaul","X_PRPLWARE-COM_VapType":"guest"}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.{MultiApMode=\"Fronthaul\",X_PRPLWARE-COM_VapType=\"guest\"}'" | sed '/^$/d' | jq -cS '.'
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"MultiApMode":"Fronthaul","X_PRPLWARE-COM_VapType":"guest"}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.Security _set '{\"parameters\":{\"ModeEnabled\":\"WPA3-Personal\",\"KeyPassphrase\":\"passwordGUEST\"}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.Security.":{"KeyPassphrase":"passwordGUEST","ModeEnabled":"WPA3-Personal"}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.Security.{ModeEnabled=\"WPA3-Personal\",KeyPassphrase=\"passwordGUEST\"}'" | sed '/^$/d' | jq -cS '.'
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.Security.":{"KeyPassphrase":"passwordGUEST","ModeEnabled":"WPA3-Personal"}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2 _set '{\"parameters\":{\"SSID\":\"prplOSguest\"}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"SSID":"prplOSguest"}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.SSID=\"prplOSguest\"' | sed '/^$/d'"
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"SSID":"prplOSguest"}}]
 
 In case the controller does not yet have this parameter, catch error here isof later during teardown test:
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2 _set '{\"parameters\":{\"Enable\":1}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"Enable":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.Enable=1' | sed '/^$/d'"
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"Enable":1}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network AccessPointCommit"
-  {"retval":""}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli \"X_PRPLWARE-COM_WiFiController.Network.AccessPointCommit()\"" | grep -Ev '^(>|$)'
+  X_PRPLWARE-COM_WiFiController.Network.AccessPointCommit() returned
+  [
+      ""
+  ]
 
 
   $ sleep 60
@@ -240,20 +218,17 @@ To disable wireless, disable instances of Network.AccessPoint{i} and call Access
 
   $ R logger -t cram "Stop wireless"
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1 _set '{\"parameters\":{\"Enable\":0}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"Enable":false}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.Enable=0' | sed '/^$/d'"
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.1.":{"Enable":0}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2 _set '{\"parameters\":{\"Enable\":0}}'"
-  {"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"Enable":false}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.Enable=0' | sed '/^$/d'"
+  [{"X_PRPLWARE-COM_WiFiController.Network.AccessPoint.2.":{"Enable":0}}]
 
-  $ R "ubus -S call X_PRPLWARE-COM_WiFiController.Network AccessPointCommit"
-  {"retval":""}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli \"X_PRPLWARE-COM_WiFiController.Network.AccessPointCommit()\"" | grep -Ev '^(>|$)'
+  X_PRPLWARE-COM_WiFiController.Network.AccessPointCommit() returned
+  [
+      ""
+  ]
 
   $ sleep 10
 
