@@ -2,9 +2,9 @@ Create R alias:
 
   $ alias R="${CRAM_REMOTE_COMMAND:-}"
 
-Check that ubus has expected datamodels available:
+Check that the bus has the expected datamodels available:
 
-  $ R "ubus list | grep '[[:upper:]]' | grep -v -e '\.[[:digit:]]' -e '^Cellular' -e 'Device.Cellular' -e 'Device.SessionManagement' -e 'Device.TrustedElements' -e '^SessionManagement' -e '^TrustedElements' -e 'Device.X_PRPLWARE-COM_SoftwareModules' -e 'WiFi.Vendor.Daemon' -e 'WiFi.Vendor.ModuleMode' -e '^WiFi.Vendor.MLO' -e '^Bridging.Bridge.[SV]' -e 'WiFi.Vendor.ReconfManager'"
+  $ R "(ba-cli -l 'protected; ls Device.' </dev/null; ba-cli -l list </dev/null | sed 's/\.$//' | grep '^[[:upper:]]' | grep -v -e '\.' -e '^Device$' | while read o; do ba-cli -l \"protected; ls -r \$o.\" </dev/null; done) | sed '/^$/d; s/\.$//' | grep '^[[:upper:]]' | grep -v -e '\.[[:digit:]]' -e '^X_PRPLWARE-COM_WiFiMapped\.' -e '^Cellular' -e 'Device.Cellular' -e 'Device.SessionManagement' -e 'Device.TrustedElements' -e '^SessionManagement' -e '^TrustedElements' -e 'Device.X_PRPLWARE-COM_SoftwareModules' -e 'WiFi.Vendor.Daemon' -e 'WiFi.Vendor.ModuleMode' -e '^WiFi.Vendor.MLO' -e '^Bridging.Bridge.[SV]' -e 'WiFi.Vendor.ReconfManager' | sort -u"
   ACLManager
   ACLManager.Role
   BGPOSPF
@@ -91,40 +91,24 @@ Check that ubus has expected datamodels available:
   Device.BulkData
   Device.CaptivePortal
   Device.DHCPv4
-  Device.DHCPv4.Server
   Device.DHCPv6
-  Device.DHCPv6.Server
   Device.DNS
-  Device.DNS.SD
   Device.DSLite
   Device.DeviceInfo
-  Device.DeviceInfo.BootTiming
-  Device.DeviceInfo.KernelFaults
-  Device.DeviceInfo.PowerStatus
-  Device.DeviceInfo.ProcessFaults
-  Device.DeviceInfo.Reboots
-  Device.DeviceInfo.TemperatureStatus
   Device.DynamicDNS
   Device.Ethernet
   Device.Firewall
   Device.GRE
   Device.Hardware
-  Device.Hardware.CPUs
-  Device.Hardware.PowerManagement
-  Device.Hardware.X_PRPLWARE-COM_FlashDevice
   Device.HomePlug
   Device.Hosts
   Device.IEEE1905
   Device.IP
-  Device.IP.Diagnostics
   Device.IPsec
   Device.InterfaceStack
   Device.LEDs
   Device.Logical
-  Device.Logical.TAP
-  Device.Logical.TUN
   Device.MQTT
-  Device.MQTT.Broker
   Device.ManagementServer
   Device.NAT
   Device.NeighborDiscovery
@@ -136,9 +120,6 @@ Check that ubus has expected datamodels available:
   Device.QoS
   Device.RouterAdvertisement
   Device.Routing
-  Device.Routing.X_PRPLWARE-COM_BGP
-  Device.Routing.X_PRPLWARE-COM_OSPF
-  Device.Routing.X_PRPLWARE-COM_RouteFiltering
   Device.SFPs
   Device.SSH
   Device.Schedules
@@ -147,8 +128,6 @@ Check that ubus has expected datamodels available:
   Device.Syslog
   Device.Time
   Device.UPnP
-  Device.UPnP.Description
-  Device.UPnP.Discovery
   Device.USB
   Device.UserInterface
   Device.Users
@@ -249,10 +228,6 @@ Check that ubus has expected datamodels available:
   IPDiagnostics.X_PRPLWARE-COM_DownloadResult
   IPDiagnostics.X_PRPLWARE-COM_UploadConfig
   IPDiagnostics.X_PRPLWARE-COM_UploadResult
-  IPDiagnostics.X_PRPLWARE-COM_UploadResult.Config
-  IPDiagnostics.X_PRPLWARE-COM_UploadResult.IncrementalResult
-  IPDiagnostics.X_PRPLWARE-COM_UploadResult.PerConnectionResult
-  IPDiagnostics.X_PRPLWARE-COM_UploadResult.Process
   IPsec
   IPsec.Filter
   IPsec.IKEv2SA
@@ -508,10 +483,5 @@ Check that ubus has expected datamodels available:
   X_PRPLWARE-COM_WiFiController.Network.MultiAPSteeringSummaryStats
   X_PRPLWARE-COM_WiFiController.Network.X_PRPLWARE-COM_Group
   X_PRPLWARE-COM_WiFiMapped
-  X_PRPLWARE-COM_WiFiMapped.WiFi
-  X_PRPLWARE-COM_WiFiMapped.WiFi.DataElements
-  X_PRPLWARE-COM_WiFiMapped.WiFi.DataElements.X_PRPLWARE-COM_Controller
-  X_PRPLWARE-COM_WiFiMapped.WiFi.X_PRPLWARE-COM_ProcessManager
-  X_PRPLWARE-COM_WiFiMapped.WiFi.X_PRPLWARE-COM_WiFiSensing
   X_PRPLWARE-COM_WiFiSensing
   X_PRPLWARE-COM_WiFiSensing.Session

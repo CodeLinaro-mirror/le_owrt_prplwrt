@@ -7,7 +7,7 @@ Skip when the firmware has no cellular support:
 
 Check that ubus has expected Cellular datamodels available:
 
-  $ R "ubus list | grep -e '^Cellular' -e 'Device.Cellular' -e 'Device.SessionManagement' -e 'Device.TrustedElements' -e '^SessionManagement' -e '^TrustedElements' |  grep -v -e '\.[[:digit:]]'"
+  $ R "(for o in Cellular SessionManagement TrustedElements; do ba-cli -l \"protected; ls -r \$o.\" </dev/null; done; ba-cli -l 'protected; ls Device.' </dev/null) | sed '/^$/d; s/\.$//' | grep -e '^Cellular' -e '^Device.Cellular$' -e '^Device.SessionManagement$' -e '^Device.TrustedElements$' -e '^SessionManagement' -e '^TrustedElements' | grep -v -e '\.[[:digit:]]' | sort"
   Cellular
   Cellular.AccessPoint
   Cellular.Interface
