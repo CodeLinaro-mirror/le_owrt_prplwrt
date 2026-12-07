@@ -9,7 +9,6 @@
 # Prerequisites:
 #   - Mosquitto broker running on 127.0.0.1:1883
 #   - ba-cli available on the device
-#   - ubus available on the device
 #   - mosquitto-clients installed on the test host
 # 
 # Test cases:
@@ -50,14 +49,14 @@ Check MQTT client connection status:
   > echo $?'
   0
 
-Start a ubus subscriber in background to listen for MQTT messages received by the MQTT client and check for the published message:
+Start a ba-cli subscriber in background to listen for MQTT messages received by the MQTT client and check for the published message:
 
-  $ R 'ubus -t 5 subscribe "MQTT" ' | \
-  >   jq -c 'select(has("OnMessage!")) | {"Topic": .["OnMessage!"].Topic, "Payload": .["OnMessage!"].Payload}' | \
+  $ R "(echo '!amx variable raw-event = true'; echo 'MQTT.?&'; sleep 5; echo '!amx exit') | ba-cli -l -j 2>/dev/null | grep '^{'" | \
+  >   jq -c 'select(.notification == "OnMessage!") | {"Topic": .Topic, "Payload": .Payload}' | \
   >   head -1 \
-  >   > /tmp/ubus_output 2>&1 &
-  $ echo $! > /tmp/ubus_sub.pid
-  $ sleep 1
+  >   > /tmp/ba_cli_output 2>&1 &
+  $ echo $! > /tmp/ba_cli_sub.pid
+  $ sleep 2
 
 Publish message using MQTT Publish RPC and check syslog for publish callback message:
 
@@ -65,11 +64,11 @@ Publish message using MQTT Publish RPC and check syslog for publish callback mes
 
 Wait for the subscription to take effect and the message to be received by the subscriber, then check the output:
 
-  $ wait $(cat /tmp/ubus_sub.pid)
-  $ cat /tmp/ubus_output
+  $ wait $(cat /tmp/ba_cli_sub.pid)
+  $ cat /tmp/ba_cli_output
   {"Topic":"SAH_CRAM_tests","Payload":"testMessage"}
 
-  $ rm -f /tmp/ubus_output /tmp/ubus_sub.pid  > /dev/null  2>&1
+  $ rm -f /tmp/ba_cli_output /tmp/ba_cli_sub.pid  > /dev/null  2>&1
 
   $ R '# Check message received by subscriber:
   > cat /tmp/mqtt_subscriber
