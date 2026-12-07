@@ -19,9 +19,8 @@ Check which DeviceInfo parameters are public:
 Check that each non-protected public parameter can be read without signing in:
 
   $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
-  $ failed=0
   $ for p in AdditionalSoftwareVersion Description HardwareVersion Manufacturer ManufacturerOUI ModelName ProductClass SerialNumber SoftwareVersion UpTime; do
-  >   curl -fsS --max-time 3 "$deviceinfo.$p" | jq -er '.[].parameters | keys[]' || { echo "FAILED $p"; failed=1; }
+  >   curl -fsS --max-time 3 "$deviceinfo.$p" | jq -er '.[].parameters | keys[]' || echo "FAILED $p"
   > done
   AdditionalSoftwareVersion
   Description
@@ -33,12 +32,15 @@ Check that each non-protected public parameter can be read without signing in:
   SerialNumber
   SoftwareVersion
   UpTime
-  $ test "$failed" -eq 0
 
-Check that FriendlyName requires authentication:
+Check that protected parameters and non-public DeviceInfo parameters require signing in:
 
   $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
   $ status() { curl -sS --max-time 3 -o /dev/null -w '%{http_code}\n' "$@"; }
+  $ status "$deviceinfo.BaseMACAddress"
+  401
+  $ status "$deviceinfo.DeviceStatus"
+  401
   $ status "$deviceinfo.FriendlyName"
   401
   $ process_count="$deviceinfo.ProcessStatus.ProcessNumberOfEntries"
