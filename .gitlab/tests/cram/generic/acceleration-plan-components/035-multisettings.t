@@ -21,21 +21,21 @@ silently leaves it as root, which would make the escalation below vacuous:
 Add testing profiles and triggers:
 
   $ printf "\
-  > ubus-cli MultiSettings.DetectionAtBoot=1
-  > ubus-cli MultiSettings.Profile.+{Alias='france-profile'}
-  > ubus-cli MultiSettings.Profile.france-profile.Name='france'
-  > ubus-cli MultiSettings.Profile.france-profile.ImpactedModules='testing-receiver'
-  > ubus-cli MultiSettings.Profile.france-profile.Trigger.+{Alias='country-france'}
-  > ubus-cli MultiSettings.Profile.france-profile.Trigger.country-france.LeftMember='TestingEmitter.CountryCode'
-  > ubus-cli MultiSettings.Profile.france-profile.Trigger.country-france.RelationalOperator='Equal'
-  > ubus-cli MultiSettings.Profile.france-profile.Trigger.country-france.RightMember='FR'
-  > ubus-cli MultiSettings.Profile.+{Alias='usa-profile'}
-  > ubus-cli MultiSettings.Profile.usa-profile.Name='usa'
-  > ubus-cli MultiSettings.Profile.usa-profile.ImpactedModules='testing-receiver'
-  > ubus-cli MultiSettings.Profile.usa-profile.Trigger.+{Alias='country-usa'}
-  > ubus-cli MultiSettings.Profile.usa-profile.Trigger.country-usa.LeftMember='TestingEmitter.CountryCode'
-  > ubus-cli MultiSettings.Profile.usa-profile.Trigger.country-usa.RelationalOperator='Equal'
-  > ubus-cli MultiSettings.Profile.usa-profile.Trigger.country-usa.RightMember='US'
+  > ba-cli MultiSettings.DetectionAtBoot=1
+  > ba-cli MultiSettings.Profile.+{Alias='france-profile'}
+  > ba-cli MultiSettings.Profile.france-profile.Name='france'
+  > ba-cli MultiSettings.Profile.france-profile.ImpactedModules='testing-receiver'
+  > ba-cli MultiSettings.Profile.france-profile.Trigger.+{Alias='country-france'}
+  > ba-cli MultiSettings.Profile.france-profile.Trigger.country-france.LeftMember='TestingEmitter.CountryCode'
+  > ba-cli MultiSettings.Profile.france-profile.Trigger.country-france.RelationalOperator='Equal'
+  > ba-cli MultiSettings.Profile.france-profile.Trigger.country-france.RightMember='FR'
+  > ba-cli MultiSettings.Profile.+{Alias='usa-profile'}
+  > ba-cli MultiSettings.Profile.usa-profile.Name='usa'
+  > ba-cli MultiSettings.Profile.usa-profile.ImpactedModules='testing-receiver'
+  > ba-cli MultiSettings.Profile.usa-profile.Trigger.+{Alias='country-usa'}
+  > ba-cli MultiSettings.Profile.usa-profile.Trigger.country-usa.LeftMember='TestingEmitter.CountryCode'
+  > ba-cli MultiSettings.Profile.usa-profile.Trigger.country-usa.RelationalOperator='Equal'
+  > ba-cli MultiSettings.Profile.usa-profile.Trigger.country-usa.RightMember='US'
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null
 
@@ -47,23 +47,23 @@ Check that there is no profile currently selected:
 
 Check that TestingReceiver and TestingEmitter have correct default settings:
 
-  $ R "ubus call TestingReceiver _get \"{'rel_path':''}\" | jsonfilter -e @[*].NTPServer1 -e @[*].NTPServer2 | sort"
+  $ R "ba-cli -j -l 'TestingReceiver.?0' | jsonfilter -e '@[0][*].NTPServer1' -e '@[0][*].NTPServer2' | sort"
   0.eu.pool.ntp.org
   1.eu.pool.ntp.org
 
-  $ R "ubus call TestingEmitter _get \"{'rel_path':''}\" | jsonfilter -e @[*].CountryCode"
+  $ R "ba-cli -l TestingEmitter.CountryCode?" | awk NF
   EU
 
 Change profile to France:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP ubus-cli TestingEmitter.CountryCode='FR'" > /dev/null; sleep 5
+  $ script --command "ssh -t root@$TARGET_LAN_IP ba-cli TestingEmitter.CountryCode='FR'" > /dev/null; sleep 5
 
 Check that french profile is correctly applied:
 
-  $ R "ubus list | grep TestingReceiver"
+  $ R "ba-cli 'TestingReceiver.?0' | grep -q '^TestingReceiver\.' && echo TestingReceiver"
   TestingReceiver
 
-  $ R "ubus call TestingReceiver _get \"{'rel_path':''}\" | jsonfilter -e @[*].NTPServer1 -e @[*].NTPServer2 | sort"
+  $ R "ba-cli -j -l 'TestingReceiver.?0' | jsonfilter -e '@[0][*].NTPServer1' -e '@[0][*].NTPServer2' | sort"
   0.fr.pool.ntp.org
   1.fr.pool.ntp.org
 
@@ -72,12 +72,12 @@ multisettings stops and starts its impacted modules with
 drive an init.d script through that grant, using the fixture installed above:
 
   $ R "sudo -n -u tr181_app -g tr181_app sudo -n /etc/init.d/testing-receiver stop"
-  $ R "i=0; while [ \$i -lt 30 ] && ubus list | grep -qx TestingReceiver; do i=\$((i+1)); sleep 1; done; ubus list | grep -cx TestingReceiver"
+  $ R "i=0; while [ \$i -lt 30 ] && ba-cli 'TestingReceiver.?0' 2>/dev/null | grep -q '^TestingReceiver\.'; do i=\$((i+1)); sleep 1; done; ba-cli 'TestingReceiver.?0' 2>/dev/null | grep '^TestingReceiver\.' | head -n 1 | grep -c ."
   0
   [1]
 
   $ R "sudo -n -u tr181_app -g tr181_app sudo -n /etc/init.d/testing-receiver start"
-  $ R "i=0; while [ \$i -lt 30 ] && ! ubus list | grep -qx TestingReceiver; do i=\$((i+1)); sleep 1; done; ubus list | grep -cx TestingReceiver"
+  $ R "i=0; while [ \$i -lt 30 ] && ! ba-cli 'TestingReceiver.?0' 2>/dev/null | grep -q '^TestingReceiver\.'; do i=\$((i+1)); sleep 1; done; ba-cli 'TestingReceiver.?0' 2>/dev/null | grep '^TestingReceiver\.' | head -n 1 | grep -c ."
   1
 
 The grant covers only start, stop and restart, and the wildcard does not cross a

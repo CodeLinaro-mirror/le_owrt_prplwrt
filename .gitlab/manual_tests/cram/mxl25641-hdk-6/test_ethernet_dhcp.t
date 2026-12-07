@@ -18,7 +18,7 @@
 
 # Check if we're on the right board
 
-  $ R "ubus call system board | jsonfilter -e @.model"
+  $ R "ba-cli -j -l 'system.board()' | grep '^\[' | jsonfilter -e '@[0].model'"
   mxl,osp-tb341-v2
 
   $ R ba-cli 'WANManager.WANMode?' | grep -Ev '^>|^$'

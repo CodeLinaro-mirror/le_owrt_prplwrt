@@ -133,7 +133,7 @@ cleanup_security() {
 	service timingila start
 }
 
-# Applies a named data model configuration command via usp-test-cli or ubus.
+# Applies a named data model configuration command via usp-test-cli or ba-cli.
 # Accepts a single command name and maps it to the appropriate data model
 # parameter, value, and CLI interface. Supported commands:
 #   set_http             - Set DU signature protocol to HTTP
@@ -183,7 +183,7 @@ configure_datamodel() {
         set_useragent)
             param='Rlyeh.UserAgent'
             value='my custom User-Agent value'
-            cli='ubus'
+            cli='ba-cli'
             ;;
         docker_repo_root_ca1)
             param='Device.SoftwareModules.Config.Repository.[Name == "docker_repo"].CABundle'
@@ -232,8 +232,8 @@ configure_datamodel() {
     # Execute based on cli and type
     if [ "$cli" = "usp" ] && [ "$type" = "set" ]; then
 		usp-test-cli -lj "$param='$value'" | sed '/^$/d'
-    elif [ "$cli" = "ubus" ] && [ "$type" = "set" ]; then
-		ubus-cli -lj "$param='$value'" | sed '/^$/d'
+    elif [ "$cli" = "ba-cli" ] && [ "$type" = "set" ]; then
+		ba-cli -lj "$param='$value'" | sed '/^$/d'
     elif [ "$cli" = "usp" ] && [ "$type" = "sub" ]; then
         usp-test-cli "$sub"
     fi

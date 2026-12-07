@@ -27,15 +27,15 @@ Restart tr181-security service:
 
 Check that certs are in place as expected:
 
-  $ R "ubus -S call Security.Certificate _get | jsonfilter -e @[*].Enable -e @[*].Subject -e @[*].SignatureAlgorithm -e @[*].NotBefore | LC_ALL=C sort"
+  $ R "ba-cli -j -l 'Security.Certificate.?0' | jsonfilter -e '@[0][*].Enable' -e '@[0][*].Subject' -e '@[0][*].SignatureAlgorithm' -e '@[0][*].NotBefore' | LC_ALL=C sort"
   /C=US/O=PrplFoundation/OU=prplOS/CN=prplOS.lan
   /C=US/O=PrplFoundation/OU=prplOS/CN=prplOS.lan
+  1
+  1
   2023-12-04T17:41:08.* (re)
   2023-12-04T17:41:08.* (re)
   ecdsa-with-SHA512
   sha512WithRSAEncryption
-  true
-  true
 
 Check that certificate can be disabled (PCF-1054):
 
@@ -83,11 +83,11 @@ Restart tr181-security service:
 
 Check that the first certificate is not present anymore:
 
-  $ R "ubus -S call Security.Certificate _get | jsonfilter -e @[*].Enable -e @[*].Subject -e @[*].SignatureAlgorithm -e @[*].NotBefore | LC_ALL=C sort"
+  $ R "ba-cli -j -l 'Security.Certificate.?0' | jsonfilter -e '@[0][*].Enable' -e '@[0][*].Subject' -e '@[0][*].SignatureAlgorithm' -e '@[0][*].NotBefore' | LC_ALL=C sort"
   /C=US/O=PrplFoundation/OU=prplOS/CN=prplOS.lan
+  1
   2023-12-04T17:41:08.* (re)
   ecdsa-with-SHA512
-  true
 
 Check that CABundle are presents:
 

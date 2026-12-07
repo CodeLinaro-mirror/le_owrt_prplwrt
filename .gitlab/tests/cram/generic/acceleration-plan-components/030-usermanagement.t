@@ -5,8 +5,8 @@ Create R alias:
 Create testing user:
 
   $ printf "\
-  > ubus-cli Users.Group.+{GroupID=999,Groupname='testgroup',Alias='testgroup'}
-  > ubus-cli Users.User.+{UserID=666,Username='testvaliduser',Alias='testvaliduser',GroupParticipation='Users.Group.testgroup.',Password='password',Shell='Users.SupportedShell.ash-shell.',Enable=1}
+  > ba-cli Users.Group.+{GroupID=999,Groupname='testgroup',Alias='testgroup'}
+  > ba-cli Users.User.+{UserID=666,Username='testvaliduser',Alias='testvaliduser',GroupParticipation='Users.Group.testgroup.',Password='password',Shell='Users.SupportedShell.ash-shell.',Enable=1}
   > sleep 5; passwd -d root
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null
@@ -31,7 +31,7 @@ Check that we are able to login:
 Change password to unsecure word:
 
   $ printf "\
-  > ubus-cli Users.User.testvaliduser.Password="unsecure"
+  > ba-cli Users.User.testvaliduser.Password="unsecure"
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null
   $ sleep 1
@@ -44,8 +44,8 @@ Check that we are able to login with unsecure password:
 Delete group and user:
 
   $ printf "\
-  > ubus-cli Users.User.testvaliduser.-
-  > ubus-cli Users.Group.testgroup.-
+  > ba-cli Users.User.testvaliduser.-
+  > ba-cli Users.Group.testgroup.-
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null
   $ sleep 1

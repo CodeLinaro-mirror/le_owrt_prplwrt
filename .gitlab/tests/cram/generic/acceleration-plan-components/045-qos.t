@@ -4,18 +4,16 @@ Create R alias:
 
 Check QoS root datamodel:
 
-  $ R "ubus -S call QoS _get"
-  {"QoS.":{"SupportedControllers":"mod-qos-tc","ShaperNumberOfEntries":1,"QueueNumberOfEntries":5,"MaxSchedulerEntries":20,"SchedulerNumberOfEntries":1,"QueueStatsNumberOfEntries":4,"ClassificationNumberOfEntries":4,"MaxClassificationEntries":40,"BrokenQDiscPrioMap":false,"MarkMask":31,"MaxQueueEntries":20,"MaxShaperEntries":20}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'protected; QoS.?0' | grep '^\[{'" | jq -cS '.'
+  [{"QoS.":{"BrokenQDiscPrioMap":0,"ClassificationNumberOfEntries":4,"MarkMask":31,"MaxClassificationEntries":40,"MaxQueueEntries":20,"MaxSchedulerEntries":20,"MaxShaperEntries":20,"QueueNumberOfEntries":5,"QueueStatsNumberOfEntries":4,"SchedulerNumberOfEntries":1,"ShaperNumberOfEntries":1,"SupportedControllers":"mod-qos-tc"}}]
 
 Check Qos.Node.7 datamodel:
 
-  $ R "ubus call QoS.Node.7 _get | jsonfilter -e @[*].TrafficClasses -e @[*].DropAlgorithm -e @[*].Controller -e @[*].AllInterfaces -e @[*].SchedulerAlgorithm -e @[*].Alias " | sort
+  $ R "ba-cli -j -l 'protected; QoS.Node.7.?0' | grep '^\[{' | jsonfilter -e '@[0][*].TrafficClasses' -e '@[0][*].DropAlgorithm' -e '@[0][*].Controller' -e '@[0][*].AllInterfaces' -e '@[0][*].SchedulerAlgorithm' -e '@[0][*].Alias'" | sort
+  0
   3
   DT
   HTB
-  false
   mod-qos-tc
   node-queue-home-iptv
 
@@ -33,7 +31,7 @@ Enable QoS.Queue datamodel for stats-home-iptv configurations:
 
 Check QoS.Queue datamodel for stats-home-iptv:
 
-  $ R "ubus call QoS.Queue.5 _get | jsonfilter -e @[*].Alias -e @[*].SchedulerAlgorithm -e @[*].Status -e @[*].Controller -e @[*].TrafficClasses" | sort
+  $ R "ba-cli -j -l 'protected; QoS.Queue.5.?0' | grep '^\[{' | jsonfilter -e '@[0][*].Alias' -e '@[0][*].SchedulerAlgorithm' -e '@[0][*].Status' -e '@[0][*].Controller' -e '@[0][*].TrafficClasses'" | sort
   3
   Enabled
   HTB
@@ -42,7 +40,7 @@ Check QoS.Queue datamodel for stats-home-iptv:
 
 Check QoS.QueueStats datamodel for stats-home-iptv:
 
-  $ R "ubus -S call QoS.QueueStats.4 _get | jsonfilter -e @[*].Status -e @[*].QueueOccupancyPercentage -e @[*].Alias -e @[*].Queue" | sort
+  $ R "ba-cli -j -l 'protected; QoS.QueueStats.4.?0' | grep '^\[{' | jsonfilter -e '@[0][*].Status' -e '@[0][*].QueueOccupancyPercentage' -e '@[0][*].Alias' -e '@[0][*].Queue'" | sort
   0
   Enabled
   QoS.Queue.queue-home-iptv
@@ -50,7 +48,7 @@ Check QoS.QueueStats datamodel for stats-home-iptv:
 
 Check QoS.Scheduler datamodel:
 
-  $ R "ubus call QoS.Scheduler _get | jsonfilter -e @[*].DefaultQueue -e @[*].SchedulerAlgorithm -e @[*].Status -e @[*].Controller" | sort
+  $ R "ba-cli -j -l 'protected; QoS.Scheduler.?0' | grep '^\[{' | jsonfilter -e '@[0][*].DefaultQueue' -e '@[0][*].SchedulerAlgorithm' -e '@[0][*].Status' -e '@[0][*].Controller'" | sort
   Enabled
   HTB
   QoS.Queue.queue-home-data.
@@ -67,10 +65,10 @@ Enable QoS.Shaper.1 configurations:
 
 Check QoS.Shaper.1 datamodel:
 
-  $ R "ubus call QoS.Shaper.1 _get | jsonfilter -e @[*].Controller -e @[*].Enable -e @[*].Status" | sort
+  $ R "ba-cli -j -l 'protected; QoS.Shaper.1.?0' | grep '^\[{' | jsonfilter -e '@[0][*].Controller' -e '@[0][*].Enable' -e '@[0][*].Status'" | sort
+  1
   Enabled
   mod-qos-tc
-  true
 
 Check DSCP value for IPv4 ICMP packets with icmp_dscp_cs6 classification configuration:
 
@@ -79,7 +77,7 @@ Check DSCP value for IPv4 ICMP packets with icmp_dscp_cs6 classification configu
   [{"QoS.Classification.1.":{"Enable":1}}]
 
   $ sleep 1
-  $ R "ubus call QoS.Classification.1 _get | jsonfilter -e @[*].Status -e @[*].DSCPMark -e @[*].Alias -e @[*].Protocol -e @[*].IPVersion" | sort
+  $ R "ba-cli -j -l 'QoS.Classification.1.?0' | jsonfilter -e '@[0][*].Status' -e '@[0][*].DSCPMark' -e '@[0][*].Alias' -e '@[0][*].Protocol' -e '@[0][*].IPVersion'" | sort
   1
   4
   48
@@ -91,11 +89,11 @@ Check DSCP value for IPv4 ICMP packets with icmp_dscp_cs6 classification configu
 
 Alter the previous classification and set the DSCP marking to 52:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ubus-cli QoS.Classification.icmp_dscp_cs6.DSCPMark=52'" > /dev/null;  sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli QoS.Classification.icmp_dscp_cs6.DSCPMark=52'" > /dev/null;  sleep 2
 
 Check altered classification instance configuration:
 
-  $ R "ubus call QoS.Classification.1 _get | jsonfilter -e @[*].Status -e @[*].DSCPMark -e @[*].Alias -e @[*].Protocol -e @[*].IPVersion" | sort
+  $ R "ba-cli -j -l 'QoS.Classification.1.?0' | jsonfilter -e '@[0][*].Status' -e '@[0][*].DSCPMark' -e '@[0][*].Alias' -e '@[0][*].Protocol' -e '@[0][*].IPVersion'" | sort
   1
   4
   52
@@ -124,7 +122,7 @@ Add a new classification instance 5. Mark ICMP packets to network 192.168.25.0/2
 
 The firewall rule to set a DSCP value for ICMP packets to network 192.168.25.0/24 must be the first one, so change the order:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ubus-cli QoS.Classification.icmp_dscp_cs1.Order=1'" > /dev/null;  sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli QoS.Classification.icmp_dscp_cs1.Order=1'" > /dev/null;  sleep 2
 
 Check correct change of packet classification ordering:
 

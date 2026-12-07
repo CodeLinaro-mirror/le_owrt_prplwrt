@@ -41,13 +41,13 @@ Execute commands to collect debug information for Cellular-Manager:
   $ R "echo mmcli -m 0 --signal-get >> /etc/cellular-manager.log"
   $ R "mmcli -m 0 --signal-get >> /etc/cellular-manager.log 2>&1 || true"
 
-  $ R "echo ubus-cli TrustedElements.? >> /etc/cellular-manager.log"
-  $ R "ubus-cli TrustedElements.? >> /etc/cellular-manager.log 2>&1 || true"
+  $ R "echo ba-cli TrustedElements.? >> /etc/cellular-manager.log"
+  $ R "ba-cli TrustedElements.? >> /etc/cellular-manager.log 2>&1 || true"
 
-  $ R "echo ubus-cli Cellular.? >> /etc/cellular-manager.log"
-  $ R "ubus-cli Cellular.? >> /etc/cellular-manager.log 2>&1 || true"
+  $ R "echo ba-cli Cellular.? >> /etc/cellular-manager.log"
+  $ R "ba-cli Cellular.? >> /etc/cellular-manager.log 2>&1 || true"
 
-  $ R "echo ubus-cli Device.SessionManagement.? >> /etc/cellular-manager.log"
-  $ R "ubus-cli Device.SessionManagement.? >> /etc/cellular-manager.log 2>&1 || true"
+  $ R "echo ba-cli Device.SessionManagement.? >> /etc/cellular-manager.log"
+  $ R "ba-cli Device.SessionManagement.? >> /etc/cellular-manager.log 2>&1 || true"
 
   $ R logger -t cram "Completed with 003-temp-cellular.t testcase"

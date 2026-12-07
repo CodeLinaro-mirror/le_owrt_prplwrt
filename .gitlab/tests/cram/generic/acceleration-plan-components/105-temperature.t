@@ -6,19 +6,17 @@ Create R alias:
 
 Check TemperatureStatus root datamodel:
 
-  $ R "ubus -S call TemperatureStatus _get"
-  {"TemperatureStatus.":{"TemperatureSensorNumberOfEntries":[1-9][0-9]*,"PollingMaxRetry":-1}} (re)
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'protected; TemperatureStatus.?0' | grep '^\[{'" | jq -cS '.'
+  \[{"TemperatureStatus.":{"PollingMaxRetry":-1,"TemperatureSensorNumberOfEntries":[1-9][0-9]*}}\] (re)
 
 Check TemperatureSensorNumberOfEntries:
 
-  $ R "ubus-cli 'TemperatureStatus.TemperatureSensorNumberOfEntries?' | grep '=' | sed 's/.*=//'"
+  $ R "ba-cli 'TemperatureStatus.TemperatureSensorNumberOfEntries?' | grep '=' | sed 's/.*=//'"
   [1-9][0-9]* (re)
 
 Check if directories or symbolic links exist for each TemperatureSensor object:
 
-  $ directories=$(R "ubus-cli 'TemperatureStatus.TemperatureSensor.*.Name?' | grep 'TemperatureStatus.TemperatureSensor.[0-9]*.Name=' | sort | sed 's/.*=//' | tr -d '\"'")
+  $ directories=$(R "ba-cli 'TemperatureStatus.TemperatureSensor.*.Name?' | grep 'TemperatureStatus.TemperatureSensor.[0-9]*.Name=' | sort | sed 's/.*=//' | tr -d '\"'")
 
   $ all_exist=true
   $ for directory in $directories; do
@@ -38,15 +36,15 @@ If test is running on an MXL board, skip the next part because of PPW-423
 
 Check that the value is actually synchronized with the system value:
 
-  $ obj_indexes=$(R "ubus-cli 'TemperatureStatus.TemperatureSensor.*.Value?' | grep '=' | sort | sed -E 's/[^.]*\.[^.]*\.([^.]*).*/\1/'")
+  $ obj_indexes=$(R "ba-cli 'TemperatureStatus.TemperatureSensor.*.Value?' | grep '=' | sort | sed -E 's/[^.]*\.[^.]*\.([^.]*).*/\1/'")
 
   $ all_values_match=true
 
   $ for obj_index in $obj_indexes; do
-  >   zone=$(R "ubus-cli "TemperatureStatus.TemperatureSensor.$obj_index.Name?" | grep 'TemperatureStatus.TemperatureSensor.[0-9]*.Name=' | sort | sed 's/.*=//' | tr -d '\"'")
+  >   zone=$(R "ba-cli "TemperatureStatus.TemperatureSensor.$obj_index.Name?" | grep 'TemperatureStatus.TemperatureSensor.[0-9]*.Name=' | sort | sed 's/.*=//' | tr -d '\"'")
   >   get_temp=$(R "cat $zone/temp")
   >   temp_temperature=$(($(($get_temp+500)) / 1000))
-  >   value=$(R "ubus-cli "TemperatureStatus.TemperatureSensor.$obj_index.Value?" | grep '=' | sort | sed 's/.*=//'")
+  >   value=$(R "ba-cli "TemperatureStatus.TemperatureSensor.$obj_index.Value?" | grep '=' | sort | sed 's/.*=//'")
   >   diff_abs="$(echo "$((temp_temperature - value))" | tr -d '-')"
   >   if [ "$diff_abs" -gt 5 ]; then
   >     echo "value $value, average $temp_temperature, objindex $obj_index"

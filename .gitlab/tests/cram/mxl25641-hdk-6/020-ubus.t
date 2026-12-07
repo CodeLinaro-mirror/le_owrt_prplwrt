@@ -4,7 +4,7 @@ Create R alias:
 
 Check that we've correct system info:
 
-  $ R "ubus call system board | jsonfilter -e @.system -e @.model -e @.board_name"
+  $ R "ba-cli -j -l 'system.board()' | grep '^\[' | jsonfilter -e '@[0].system' -e '@[0].model' -e '@[0].board_name'"
   Intel(R) Atom(TM) Quad IA CPU  @ 2.49GHz
   mxl,osp-tb341-v2
   mxl,lgm

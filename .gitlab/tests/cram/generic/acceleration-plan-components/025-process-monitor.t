@@ -112,7 +112,7 @@ Calculate a timeout with tr181-led current test interval:
 
 Check that ProcessMonitor have restarted the LED manager properly:
 
-  $ R "ubus -t $reactivation_timeout wait_for LEDs"
+  $ R "i=$reactivation_timeout; while ! ba-cli 'LEDs.?0' 2>/dev/null | grep -q '^LEDs\.'; do i=\$((i - 1)); [ \"\$i\" -gt 0 ] || exit 1; sleep 1; done"
 
 Wait for the tr181-led instances to settle:
 

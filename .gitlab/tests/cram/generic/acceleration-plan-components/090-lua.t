@@ -31,8 +31,10 @@ Check that mod-lua-amx is behaving as expected:
   >     }
   > }
   > EOF
-  > luatest -D ; ubus -t2 wait_for X_LuaTest ; ubus -S call X_LuaTest greet '{\"who\":\"World\"}' ;
+  > luatest -D ; i=3; while ! ba-cli -j -l 'X_LuaTest.?0' 2>/dev/null | grep -q '\"X_LuaTest\.\"'; do i=\$((i - 1)); [ \"\$i\" -gt 0 ] || break; sleep 1; done ;
+  > ba-cli 'X_LuaTest.greet(who=\"World\")' | grep -Ev '^(>|\$)' ;
   > pkill -9 luatest; rm -fr /etc/amx/luatest /usr/bin/luatest"
-  {"retval":"Hello World"}
-  {}
-  {"amxd-error-code":0}
+  X_LuaTest.greet() returned
+  [
+      "Hello World"
+  ]

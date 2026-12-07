@@ -5,11 +5,11 @@ Create R alias:
 Add testing SSH server instance on LAN interface and port 1922:
 
   $ printf "\
-  > ubus-cli SSH.Server.+{Alias='ci-testing',Port=1922,AllowPasswordLogin='False',AllowRootLogin='False',AllowRootPasswordLogin='False'}
-  > ubus-cli SSH.Server.ci-testing.Interface=Device.IP.Interface.3.
-  > ubus-cli SSH.Server.ci-testing.IPv4AllowedSourcePrefix="192.168.1.0/24"
-  > ubus-cli SSH.Server.ci-testing.Enable=1
-  > ubus-cli SSH.AuthorizedKey.+{Alias='ci-testing',User='Users.User.1.'}
+  > ba-cli SSH.Server.+{Alias='ci-testing',Port=1922,AllowPasswordLogin='False',AllowRootLogin='False',AllowRootPasswordLogin='False'}
+  > ba-cli SSH.Server.ci-testing.Interface=Device.IP.Interface.3.
+  > ba-cli SSH.Server.ci-testing.IPv4AllowedSourcePrefix="192.168.1.0/24"
+  > ba-cli SSH.Server.ci-testing.Enable=1
+  > ba-cli SSH.AuthorizedKey.+{Alias='ci-testing',User='Users.User.1.'}
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 5
 
@@ -51,18 +51,18 @@ Check that root is not able to login with password:
 Enable password login:
 
   $ printf "\
-  > ubus-cli SSH.Server.ci-testing.AllowPasswordLogin='True'
-  > ubus-cli SSH.Server.ci-testing.AllowRootPasswordLogin='True'
-  > ubus-cli SSH.Server.ci-testing.AllowRootLogin='True'
+  > ba-cli SSH.Server.ci-testing.AllowPasswordLogin='True'
+  > ba-cli SSH.Server.ci-testing.AllowRootPasswordLogin='True'
+  > ba-cli SSH.Server.ci-testing.AllowRootLogin='True'
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 5
 
 Check datamodel:
 
-  $ R "ubus call SSH.Server.3 _get | jsonfilter -e @[*].Status -e @[*].AllowPasswordLogin -e @[*].AllowRootLogin" | sort
+  $ R "ba-cli -j -l 'SSH.Server.3.?0' | jsonfilter -e '@[0][*].Status' -e '@[0][*].AllowPasswordLogin' -e '@[0][*].AllowRootLogin'" | sort
+  1
+  1
   Enabled
-  true
-  true
 
 Check that root is able to login with no password:
 
@@ -70,17 +70,13 @@ Check that root is able to login with no password:
 
 Disable password login:
 
-  $ R "ubus -S call SSH.Server.3 _set '{\"parameters\":{\"AllowRootPasswordLogin\":False}}'" ; sleep 2
-  {"SSH.Server.3.":{"AllowRootPasswordLogin":false}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'SSH.Server.3.AllowRootPasswordLogin=false' | sed '/^$/d'" ; sleep 2
+  [{"SSH.Server.3.":{"AllowRootPasswordLogin":0}}]
 
 Add public key:
 
-  $ R "ubus -S call SSH.AuthorizedKey.1 _set '{\"parameters\":{\"Key\":\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHiusVUeBdR2CY8vcBY5MjKBs8zfIoyZ4kfrJfSM13PS\"}}'" ; sleep 2
-  {"SSH.AuthorizedKey.1.":{"Key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHiusVUeBdR2CY8vcBY5MjKBs8zfIoyZ4kfrJfSM13PS"}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'SSH.AuthorizedKey.1.Key=\"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHiusVUeBdR2CY8vcBY5MjKBs8zfIoyZ4kfrJfSM13PS\"' | sed '/^$/d'" ; sleep 2
+  [{"SSH.AuthorizedKey.1.":{"Key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHiusVUeBdR2CY8vcBY5MjKBs8zfIoyZ4kfrJfSM13PS"}}]
 
 Git does not keep track of read and write permissions, and the key in the checkout
 may be accessible by other users. ssh refuses to use such a key, and the chmod on
@@ -110,7 +106,7 @@ strict checking: this is the assertion an unwanted host key change has to break.
 
 Remove the testing SSH server:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ubus-cli SSH.Server.ci-testing-'" > /dev/null 2>&1 ; sleep 3
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli SSH.Server.ci-testing-'" > /dev/null 2>&1 ; sleep 3
 
 Check that the testing SSH server is not running:
 

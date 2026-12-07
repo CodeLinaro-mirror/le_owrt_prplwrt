@@ -17,10 +17,8 @@ Check that miniupnpd is enabled and running by default:
   $ R "pgrep --count miniupnpd"
   1
 
-  $ R "ubus -S call UPnP.Device _get '{\"rel_path\":\"UPnPIGD\"}'"
-  {"UPnP.Device.":{"UPnPIGD":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'UPnP.Device.UPnPIGD?' | sed '/^$/d'"
+  [{"UPnP.Device.":{"UPnPIGD":1}}]
 
   $ R "netstat -tulpn 2>&1 | grep miniupnpd | grep tcp"
   tcp        0      0 :::5000                 :::\*                    LISTEN      .*\/miniupnpd (re)
@@ -35,10 +33,8 @@ Check that miniupnpd is enabled and running by default:
 
 Disable miniupnpd:
 
-  $ R "ubus -S call UPnP.Device _set '{\"parameters\":{\"UPnPIGD\":False}}'" ; sleep 2
-  {"UPnP.Device.":{"UPnPIGD":false}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'UPnP.Device.UPnPIGD=false' | sed '/^$/d'" ; sleep 2
+  [{"UPnP.Device.":{"UPnPIGD":0}}]
 
 Check that miniupnpd is disabled and not running:
 
@@ -46,30 +42,24 @@ Check that miniupnpd is disabled and not running:
   0
   [1]
 
-  $ R "ubus -S call UPnP.Device _get '{\"rel_path\":\"UPnPIGD\"}'"
-  {"UPnP.Device.":{"UPnPIGD":false}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'UPnP.Device.UPnPIGD?' | sed '/^$/d'"
+  [{"UPnP.Device.":{"UPnPIGD":0}}]
 
   $ R "netstat -tulpn 2>&1 | grep miniupnpd"
   [1]
 
 Enable miniupnpd:
 
-  $ R "ubus -S call UPnP.Device _set '{\"parameters\":{\"UPnPIGD\":True}}'" ; sleep 3
-  {"UPnP.Device.":{"UPnPIGD":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'UPnP.Device.UPnPIGD=true' | sed '/^$/d'" ; sleep 3
+  [{"UPnP.Device.":{"UPnPIGD":1}}]
 
 Check that miniupnpd is enabled and running again:
 
   $ R "pgrep --count miniupnpd"
   1
 
-  $ R "ubus -S call UPnP.Device _get '{\"rel_path\":\"UPnPIGD\"}'"
-  {"UPnP.Device.":{"UPnPIGD":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'UPnP.Device.UPnPIGD?' | sed '/^$/d'"
+  [{"UPnP.Device.":{"UPnPIGD":1}}]
 
   $ R "netstat -tulpn 2>&1 | grep miniupnpd | grep tcp"
   tcp        0      0 :::5000                 :::\*                    LISTEN      .*\/miniupnpd (re)

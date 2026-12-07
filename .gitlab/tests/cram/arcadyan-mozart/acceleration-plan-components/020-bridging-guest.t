@@ -20,10 +20,10 @@ Get initial state of bridges:
 Remove eth1 from LAN bridge and add it to the Guest bridge:
 
   $ printf ' \
-  > ubus-cli Bridging.Bridge.lan.Port.ETH1-\n
-  > ubus-cli Bridging.Bridge.guest.Port.+{Name="eth1", Alias="ETH1", LowerLayers="Device.Ethernet.Interface.3."}\n
+  > ba-cli Bridging.Bridge.lan.Port.ETH1-\n
+  > ba-cli Bridging.Bridge.guest.Port.+{Name="eth1", Alias="ETH1", LowerLayers="Device.Ethernet.Interface.3."}\n
   > sleep 1\n
-  > ubus-cli Bridging.Bridge.guest.Port.ETH1.Enable=1\n
+  > ba-cli Bridging.Bridge.guest.Port.ETH1.Enable=1\n
   > ' > /tmp/run
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/run)'" > /dev/null
   $ sleep 2
@@ -46,10 +46,10 @@ Check that ETH1 is added to Guest bridge:
 Remove eth1 from the Guest bridge and add it back to the LAN bridge:
 
   $ printf '\
-  > ubus-cli Bridging.Bridge.guest.Port.ETH1-\n
-  > ubus-cli Bridging.Bridge.lan.Port.+{Name="eth1", Alias="ETH1", LowerLayers="Device.Ethernet.Interface.3."}\n
+  > ba-cli Bridging.Bridge.guest.Port.ETH1-\n
+  > ba-cli Bridging.Bridge.lan.Port.+{Name="eth1", Alias="ETH1", LowerLayers="Device.Ethernet.Interface.3."}\n
   > sleep 1\n
-  > ubus-cli Bridging.Bridge.lan.Port.ETH1.Enable=1\n
+  > ba-cli Bridging.Bridge.lan.Port.ETH1.Enable=1\n
   > ' > /tmp/run
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/run)'" > /dev/null
   $ sleep 2
