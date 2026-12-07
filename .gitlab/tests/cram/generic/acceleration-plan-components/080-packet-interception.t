@@ -23,24 +23,18 @@ Enable interception of packets and check Status:
 
 Add a new CommunicationConfig
 
-  $ R "ubus -S call PacketInterception.CommunicationConfig.Socket _add '{\"parameters\":{\"Alias\":\"test_socket\",\"Enable\":True,\"URI\":\"/var/run/packetinterception/test_sock\"}}'" ; sleep 2
-  {"object":"PacketInterception.CommunicationConfig.Socket.test_socket.","index":1,"name":"test_socket","parameters":{"Alias":"test_socket"},"path":"PacketInterception.CommunicationConfig.Socket.1."}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'PacketInterception.CommunicationConfig.Socket.+{Alias=\"test_socket\",Enable=true,URI=\"/var/run/packetinterception/test_sock\"}'" | sed '/^$/d' ; sleep 2
+  {"PacketInterception.CommunicationConfig.Socket.1.":{"Alias":"test_socket"}}
 
 Add a new Intercept
 
-  $ R "ubus -S call PacketInterception.Interception.3.Intercept _add '{\"parameters\":{\"Alias\":\"test\",\"Enable\":True,\"Condition\":\"DNS\", \"NumberOfPackets\":1, \"PacketHandler\":\"default_handler\"}}'" ; sleep 2
-  {"object":"PacketInterception.Interception.Output.Intercept.test.","index":2,"name":"test","parameters":{"Alias":"test"},"path":"PacketInterception.Interception.3.Intercept.2."}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'PacketInterception.Interception.3.Intercept.+{Alias=\"test\",Enable=true,Condition=\"DNS\",NumberOfPackets=1,PacketHandler=\"default_handler\"}'" | sed '/^$/d' ; sleep 2
+  {"PacketInterception.Interception.3.Intercept.2.":{"Alias":"test"}}
 
 Add the new CommunicationConfig to the Intercept
 
-  $ R "ubus -S call PacketInterception.Interception.3.Intercept.2.CommunicationConfig _add '{\"parameters\":{\"Alias\":\"test_socket\",\"Priority\":1,\"CommunicationConfig\":\"test_socket\"}}'" ; sleep 2
-  {"object":"PacketInterception.Interception.Output.Intercept.test.CommunicationConfig.test_socket.","index":1,"name":"test_socket","parameters":{"Alias":"test_socket"},"path":"PacketInterception.Interception.3.Intercept.2.CommunicationConfig.1."}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'PacketInterception.Interception.3.Intercept.2.CommunicationConfig.+{Alias=\"test_socket\",Priority=1,CommunicationConfig=\"test_socket\"}'" | sed '/^$/d' ; sleep 2
+  {"PacketInterception.Interception.3.Intercept.2.CommunicationConfig.1.":{"Alias":"test_socket"}}
 
 Check that iptables rule are correct
 

@@ -5,13 +5,13 @@ Create R alias:
 Create portmapping:
 
   $ printf "\
-  > ubus-cli NAT.PortMapping+{Alias='testing'}
-  > ubus-cli NAT.PortMapping.testing.ExternalPort=5000
-  > ubus-cli NAT.PortMapping.testing.Interface=Device.IP.Interface.2.
-  > ubus-cli NAT.PortMapping.testing.InternalClient=$TARGET_LAN_TEST_HOST
-  > ubus-cli NAT.PortMapping.testing.InternalPort=12345
-  > ubus-cli NAT.PortMapping.testing.Protocol=TCP
-  > ubus-cli NAT.PortMapping.testing.Enable=1
+  > ba-cli NAT.PortMapping+{Alias='testing'}
+  > ba-cli NAT.PortMapping.testing.ExternalPort=5000
+  > ba-cli NAT.PortMapping.testing.Interface=Device.IP.Interface.2.
+  > ba-cli NAT.PortMapping.testing.InternalClient=$TARGET_LAN_TEST_HOST
+  > ba-cli NAT.PortMapping.testing.InternalPort=12345
+  > ba-cli NAT.PortMapping.testing.Protocol=TCP
+  > ba-cli NAT.PortMapping.testing.Enable=1
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null
 
@@ -28,7 +28,7 @@ Check that portmapping works:
 
 Remove portmapping:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP ubus-cli NAT.PortMapping.testing-" > /dev/null; sleep .5
+  $ script --command "ssh -t root@$TARGET_LAN_IP ba-cli NAT.PortMapping.testing-" > /dev/null; sleep .5
 
 Check that portmapping doesnt work:
 

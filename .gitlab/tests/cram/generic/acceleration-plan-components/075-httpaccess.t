@@ -4,7 +4,7 @@ Create R alias:
 
 Check that we've expected datamodel:
 
-  $ R "ubus list | grep UserInterface. | grep -vE '^UserInterface\.HTTPAccess\.[0-9]+\.Session\.[0-9]+$' | sort"
+  $ R "ba-cli -l 'ls -r UserInterface.' | sed 's/\.$//' | grep UserInterface. | grep -vE '^UserInterface\.HTTPAccess\.[0-9]+\.Session\.[0-9]+$' | sort"
   UserInterface.HTTPAccess
   UserInterface.HTTPAccess.1
   UserInterface.HTTPAccess.1.Session
@@ -13,7 +13,7 @@ Check that we've expected datamodel:
   UserInterface.HTTPAccess.2.Session
   UserInterface.HTTPAccess.2.X_PRPLWARE-COM_HTTPConfig
 
-  $ R "ubus call UserInterface.HTTPAccess _get | jsonfilter -e @[*].Port -e @[*].Status -e @[*].AccessType -e @[*].Alias | sort"
+  $ R "ba-cli -j -l 'UserInterface.HTTPAccess.?0' | jsonfilter -e '@[0][*].Port' -e '@[0][*].Status' -e '@[0][*].AccessType' -e '@[0][*].Alias' | sort"
   80
   8090
   Down
@@ -30,10 +30,8 @@ Check that prpl-webui is available from LAN by default:
 
 Disable prpl-webui access from LAN:
 
-  $ R "ubus -S call UserInterface.HTTPAccess.1 _set '{\"parameters\":{\"Enable\":False}}'" ; sleep 2
-  {"UserInterface.HTTPAccess.1.":{"Enable":false}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'UserInterface.HTTPAccess.1.Enable=false'" | sed '/^$/d' ; sleep 2
+  [{"UserInterface.HTTPAccess.1.":{"Enable":0}}]
 Check that prpl-webui is not available from LAN:
 
   $ curl --silent --max-time 1 "http://${TARGET_LAN_IP}" | grep -c prpl-webui/config/environment
@@ -42,10 +40,8 @@ Check that prpl-webui is not available from LAN:
 
 Enable prpl-webui access from LAN:
 
-  $ R "ubus -S call UserInterface.HTTPAccess.1 _set '{\"parameters\":{\"Enable\":True}}'"
-  {"UserInterface.HTTPAccess.1.":{"Enable":true}}
-  {}
-  {"amxd-error-code":0}
+  $ R "ba-cli -j -l 'UserInterface.HTTPAccess.1.Enable=true'" | sed '/^$/d'
+  [{"UserInterface.HTTPAccess.1.":{"Enable":1}}]
 
 Check that prpl-webui is available from LAN again:
 

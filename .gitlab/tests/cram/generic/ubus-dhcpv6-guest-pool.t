@@ -12,5 +12,5 @@ Create R alias:
 
 Check that the guest DHCPv6 pool is enabled:
 
-  $ R "ubus call DHCPv6Server.Pool _get \"{'rel_path':''}\"" | jq -r '.[] | objects | select(.Alias == "guest") | "\(.Alias) \(.Status)"'
+  $ R "ba-cli -j -l 'DHCPv6Server.Pool.?0'" | jq -r '.[0][] | select(.Alias == "guest") | "\(.Alias) \(.Status)"'
   guest Enabled

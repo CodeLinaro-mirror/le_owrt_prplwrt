@@ -18,10 +18,10 @@ Make sure a Modem is found:
 
 Check datamodel parameters that should be set when no SIM is detected:
 
-  $ R "ubus-cli -al Cellular.AccessPoint.1.Interface? | awk NF"
+  $ R "ba-cli -al Cellular.AccessPoint.1.Interface? | awk NF"
   Device.Cellular.Interface.1.
 
-  $ R "ubus-cli -al Cellular.Interface.1.LowerLayers? | awk NF"
+  $ R "ba-cli -al Cellular.Interface.1.LowerLayers? | awk NF"
 
   $ R "echo protected\; Cellular.Interface.1.InternalName? | xargs ba-cli -al | grep -v '> ' | awk NF"
   .*\/org\/freedesktop\/ModemManager[0-9]\/Modem\/[0-9]+ (re)

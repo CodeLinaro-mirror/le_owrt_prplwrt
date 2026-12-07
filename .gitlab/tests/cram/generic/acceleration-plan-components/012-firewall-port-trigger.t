@@ -6,16 +6,16 @@ Configure port trigger rule:
 
   $ printf "\
   > ba-cli Firewall.Log+{Alias='test-pt-log', Prefix='PTLOG', Severity='Notice', Enable=1}
-  > ubus-cli NAT.PortTrigger+{Alias='test'}
-  > ubus-cli NAT.PortTrigger.test.Port=6000
-  > ubus-cli NAT.PortTrigger.test.Protocol="TCP"
-  > ubus-cli NAT.PortTrigger.test.AutoDisableDuration=7
-  > ubus-cli NAT.PortTrigger.test.Rule+{Alias='test-rule'}
-  > ubus-cli NAT.PortTrigger.test.Rule.test-rule.Port=8000
-  > ubus-cli NAT.PortTrigger.test.Rule.test-rule.Protocol="UDP"
+  > ba-cli NAT.PortTrigger+{Alias='test'}
+  > ba-cli NAT.PortTrigger.test.Port=6000
+  > ba-cli NAT.PortTrigger.test.Protocol="TCP"
+  > ba-cli NAT.PortTrigger.test.AutoDisableDuration=7
+  > ba-cli NAT.PortTrigger.test.Rule+{Alias='test-rule'}
+  > ba-cli NAT.PortTrigger.test.Rule.test-rule.Port=8000
+  > ba-cli NAT.PortTrigger.test.Rule.test-rule.Protocol="UDP"
   > ba-cli NAT.PortTrigger.test.Log=1
   > ba-cli NAT.PortTrigger.test.LogRef='Firewall.Log.test-pt-log'
-  > ubus-cli NAT.PortTrigger.test.Enable=1
+  > ba-cli NAT.PortTrigger.test.Enable=1
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
 
@@ -26,7 +26,7 @@ Check that there is NFQUEUE rule:
 
 Disable port trigger rule:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP ubus-cli NAT.PortTrigger.test.Enable=0" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP ba-cli NAT.PortTrigger.test.Enable=0" > /dev/null; sleep 1
 
 Check that there is no NFQUEUE rule:
 
@@ -35,7 +35,7 @@ Check that there is no NFQUEUE rule:
 
 Enable port trigger rule:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP ubus-cli NAT.PortTrigger.test.Enable=1" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP ba-cli NAT.PortTrigger.test.Enable=1" > /dev/null; sleep 1
 
 Add route to 10.10.10.10 via TARGET_LAN_IP:
 
@@ -61,7 +61,7 @@ Check that the LOG rule configured via the PortTrigger-level Log/LogRef is prese
 
 Check that the owner IPAddress was correctly set:
 
-  $ R "ubus call NAT.PortTrigger _get '{\"rel_path\":\"test.Stats.IPAddress\"}' | jsonfilter -e @[*].IPAddress"
+  $ R "ba-cli -j -l 'protected; NAT.PortTrigger.test.Stats.IPAddress?' | grep '^\[{' | jsonfilter -e '@[0][*].IPAddress'"
   192.168.1.2
 
 Wait for expiration of port trigger and check that everything is disabled:
@@ -72,6 +72,6 @@ Wait for expiration of port trigger and check that everything is disabled:
 
 Remove port trigger rule, log entry and route:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP ubus-cli NAT.PortTrigger.test-" > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP ba-cli NAT.PortTrigger.test-" > /dev/null
   $ script --command "ssh -t root@$TARGET_LAN_IP ba-cli Firewall.Log.test-pt-log-" > /dev/null
   $ sudo ip route del 10.10.10.10/32 via $TARGET_LAN_IP dev $TESTBED_LAN_INTERFACE 2> /dev/null
