@@ -26,7 +26,7 @@ rm -f /etc/rc.d/S*tr181-firewall
 # Disable restarting failing serivces by default
 sh /etc/init.d/amx-processmonitor stop || true
 
-ubus wait_for IP.Interface
+i=30; while ! ba-cli 'IP.Interface.?0' 2>/dev/null | grep -q '^IP\.Interface\.'; do i=$((i - 1)); [ "$i" -gt 0 ] || exit 1; sleep 1; done
 
 # Stop and disable the DHCP clients and servers:
 ba-cli DHCPv4Client.Client.wan.Enable=0
@@ -61,7 +61,7 @@ fi
 # all pwhm default configuration can be found in /etc/amx/wld/wld_defaults.odl.uc
 
 # Enable when hostapd on this target supports it
-# ubus-cli "WiFi.AccessPoint.*.MBOEnable=1"
+# ba-cli "WiFi.AccessPoint.*.MBOEnable=1"
 
 # Make sure specific channels are configured. If channel is set to 0,
 # ACS will be configured. If ACS is configured hostapd will refuse to
@@ -70,8 +70,8 @@ fi
 # allows to verify that the device actually switches channel as part
 # of the test).
 # See also PPM-1928.
-ubus call "WiFi.Radio" _set '{ "rel_path": ".[OperatingFrequencyBand == \"2.4GHz\"].", "parameters": { "Channel": "1" } }'
-ubus call "WiFi.Radio" _set '{ "rel_path": ".[OperatingFrequencyBand == \"5GHz\"].", "parameters": { "Channel": "48" } }'
+ba-cli "WiFi.Radio.[OperatingFrequencyBand == \"2.4GHz\"].Channel=1"
+ba-cli "WiFi.Radio.[OperatingFrequencyBand == \"5GHz\"].Channel=48"
 
 # Restrict channel bandwidth or the certification test could miss beacons
 # (see PPM-258)

@@ -36,10 +36,10 @@ class OpenWrtConsoleShell:
 
         return result
 
-    def ubus_call(self, cmd):
+    def ba_call(self, call):
         result = None
 
-        cmd = f"ubus call {cmd}"
+        cmd = f"ba-cli -j -l '{call}'"
         try:
             logging.info(f"executing: {cmd}")
             result = self.shell.run_check(cmd)
@@ -47,45 +47,17 @@ class OpenWrtConsoleShell:
             stdout = " ".join(e.stdout).replace("\t", "")
             stderr = " ".join(e.stderr)
             logging.error(f"failed: {e.msg} stdout='{stdout}' stderr='{stderr}'")
-            return None, e.stdout[-1], (e.msg, e.stdout, e.stderr)
+            return None
 
-        result = json.loads(" ".join(result))
+        # ba-cli prints "<call> returned", then the returned values as one JSON list.
+        values = [line for line in result if line.startswith("[")]
+        if not values:
+            logging.error(f"no result: {result}")
+            return None
+
+        result = json.loads(values[-1])[0]
         logging.info(f"result: {result}")
         return result
-
-
-class UbusTR181:
-    def __init__(self, args, shell):
-        self.args = args
-        self.shell = shell
-
-    def api_call(self, method, path, parameters=None):
-        cmd = f"{path} {method}"
-        if parameters:
-            p = json.dumps({"parameters": parameters})
-            cmd += f" '{p}'"
-
-        return self.shell.ubus_call(cmd)
-
-    def get(self, path, parameters=None):
-        return self.api_call("_get", path, parameters)
-
-    def set(self, path, parameters):
-        return self.api_call("_set", path, parameters)
-
-    def add(self, path, parameters):
-        return self.api_call("_add", path, parameters)
-
-    def remove(self, path, parameters=None):
-        return self.api_call("_del", path, parameters)
-
-    def call(self, path, method, parameters):
-        cmd = f"{path} {method}"
-        if parameters:
-            p = json.dumps(parameters)
-            cmd += f" '{p}'"
-
-        return self.shell.ubus_call(cmd)
 
 
 class TestbedDevice:
@@ -104,11 +76,16 @@ class TestbedDevice:
         self.shell = OpenWrtConsoleShell(self.args, self.shell_driver)
 
     def _init_wan_vlan(self):
-        self.shell.run("ubus -t 60 wait_for WANManager.WAN")
-        self.shell.run("ubus-cli WANManager.WAN.2.Intf.1.VlanID=101")
-        self.shell.run("ubus-cli WANManager.WAN.2.Intf.2.VlanID=100")
         self.shell.run(
-            'ubus call WANManager setWANMode \'{ "WANMode": "Ethernet_DHCP" }\''
+            "i=60; while [ \"$i\" -gt 0 ] && "
+            "! ba-cli 'WANManager.WAN.?0' 2>/dev/null | grep -q '^WANManager\\.WAN\\.'; "
+            "do i=$((i - 1)); sleep 1; done",
+            timeout=90,
+        )
+        self.shell.run("ba-cli WANManager.WAN.2.Intf.1.VlanID=101")
+        self.shell.run("ba-cli WANManager.WAN.2.Intf.2.VlanID=100")
+        self.shell.run(
+            "ba-cli 'WANManager.setWANMode(WANMode=\"Ethernet_DHCP\")'"
         )
 
     def _init_lan_vlan(self):
@@ -126,25 +103,25 @@ class TestbedDevice:
             bridge_lan_ports.get(self.model, "Bridging.Bridge.1.Port.2"),
         )
 
-        self.shell.run('ubus-cli Bridging.Bridge.1.Standard="802.1Q-2005"')
+        self.shell.run('ba-cli Bridging.Bridge.1.Standard="802.1Q-2005"')
         self.shell.run(
-            "ubus-cli Bridging.Bridge.1.VLAN.+{Alias='vlan201', Name='vlan201', VLANID=201, Enable=1}"
+            "ba-cli Bridging.Bridge.1.VLAN.+{Alias='vlan201', Name='vlan201', VLANID=201, Enable=1}"
         )
         self.shell.run(
-            f'ubus-cli {bridge_vlan_port}.AcceptableFrameTypes="AdmitOnlyVLANTagged"'
+            f'ba-cli {bridge_vlan_port}.AcceptableFrameTypes="AdmitOnlyVLANTagged"'
         )
-        self.shell.run(f'ubus-cli {bridge_vlan_port}.PVID="201"')
-        self.shell.run(f'ubus-cli {bridge_vlan_port}.Type="CustomerVLANPort"')
-        self.shell.run(f"ubus-cli {bridge_vlan_port}.Enable=1")
+        self.shell.run(f'ba-cli {bridge_vlan_port}.PVID="201"')
+        self.shell.run(f'ba-cli {bridge_vlan_port}.Type="CustomerVLANPort"')
+        self.shell.run(f"ba-cli {bridge_vlan_port}.Enable=1")
 
         self.shell.run(
-            f"ubus-cli Bridging.Bridge.1.VLANPort+{{Alias='LAN', Name='vlan201', Port='Device.{bridge_vlan_port}', VLAN='Device.Bridging.Bridge.1.VLAN.1', Enable=1}}"
+            f"ba-cli Bridging.Bridge.1.VLANPort+{{Alias='LAN', Name='vlan201', Port='Device.{bridge_vlan_port}', VLAN='Device.Bridging.Bridge.1.VLAN.1', Enable=1}}"
         )
 
     def init_vlans(self):
         self.init_shell()
 
-        system_info = self.shell.ubus_call("system board")
+        system_info = self.shell.ba_call("system.board()")
         if not system_info:
             logging.error("Unable to determine running DUT board!")
             return
@@ -153,7 +130,6 @@ class TestbedDevice:
         self.board_name = system_info["board_name"]
         logging.info(f"Running on `{self.board_name}` board, model is `{self.model}`.")
 
-        self.ubus_tr181 = UbusTR181(self.args, self.shell)
         self._init_wan_vlan()
         self._init_lan_vlan()
 
@@ -162,7 +138,7 @@ class TestbedDevice:
         )
         time.sleep(15)
 
-        self.shell.run("ubus-cli Ethernet.VLANTermination.?")
+        self.shell.run("ba-cli Ethernet.VLANTermination.?")
         self.shell.run("(cat /proc/vlan101 || cat /proc/net/vlan/vlan101) 2> /dev/null")
         self.shell.run("(cat /proc/vlan201 || cat /proc/net/vlan/vlan201) 2> /dev/null")
         self.shell.run("ip address show vlan101")
@@ -172,7 +148,7 @@ class TestbedDevice:
 
     def console_dump_system_state(self):
         self.init_shell()
-        self.shell.ubus_call("system board")
+        self.shell.ba_call("system.board()")
         self.shell.run("getDebugInformation -a -o /dev/console", timeout=360)
 
     def console_recover_ssh_access(self):
@@ -205,7 +181,7 @@ class TestbedDevice:
     def check_network(self):
         host = self.args.remote_host
         shell = self.target.get_driver("ShellDriver")
-        shell.wait_for("ubus-cli 'IP.Interface.[Alias==\"lan\"].Status?0'", "Up", 60.0)
+        shell.wait_for("ba-cli 'IP.Interface.[Alias==\"lan\"].Status?0'", "Up", 60.0)
 
         shell.wait_for("ping -c1 {} || true".format(host), ", 0% packet loss", 180.0)
 
