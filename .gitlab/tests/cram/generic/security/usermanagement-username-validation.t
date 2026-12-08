@@ -86,9 +86,10 @@ characters. Each name states the property under test:
   $ ALIAS_TOO_LONG=$(repeat $((MAXLEN+1)) z)
   $ ALIAS_FOR_UUID_INSTANCE=sec16uuid
 
-ba-cli turns the argument Username="root\ " into the account name "rootr"
-(a stray byte). The test does not send that argument, but the cleanup
-removes such a leftover of an older run:
+Before libamxt!21 and libamxc!44, ba-cli turned the argument
+Username="root\ " into the account name "rootr" (a stray byte). The test
+does not send that argument, but the cleanup removes such a leftover of an
+older run:
 
   $ NAME_STRAY_BYTE_LEFTOVER=rootr
 
@@ -115,16 +116,14 @@ users_rpc prints the Status of one Users RPC, and the error code if the
 call failed. user_add adds an instance directly and prints 0 or the error
 of the add.
 
-ba-cli trims a Name="value" argument and cannot pass a trailing space, so
-a name with a leading or trailing space goes over "ubus call" as JSON:
+Since libamxt!21 ("cmd: amxt_cmd_build_parts(): keep spaces in quoted
+text"), ba-cli keeps the text between quotes as typed, so a name with a
+leading or trailing space goes over ba-cli like the others:
 
   $ RC="${CRAM_REMOTE_COMMAND:-}"
   $ users_rpc() {
-  >   case "$2" in
-  >     " "*|*" ") $RC "ubus call Users $1 '{\"Username\":\"$2\",\"Password\":\"$PASSWORD\"}' 2>&1; echo rc=\$?";;
-  >     *) $RC "ba-cli 'Users.$1(Username=\"$2\",Password=\"$PASSWORD\")' 2>&1; echo rc=\$?";;
-  >   esac 2>/dev/null |
-  >     awk '/^ *Status = /{s=$3} /"Status":/{s=$2} /"amxd-error-code": *[1-9]/{e=$2}
+  >   $RC "ba-cli 'Users.$1(Username=\"$2\",Password=\"$PASSWORD\")' 2>&1; echo rc=\$?" 2>/dev/null |
+  >     awk '/^ *Status = /{s=$3}
   >       /^ERROR/{e=$0; sub(/.*failed with status /, "", e); sub(/ .*/, "", e)} /^rc=/{r=1}
   >       END{gsub(/[",]/, "", s); if(!r) print "NO-TRANSPORT"; else print (s=="" ? "NO-STATUS" : s) (e=="" ? "" : " error " e)}'
   > }
@@ -134,8 +133,8 @@ a name with a leading or trailing space goes over "ubus call" as JSON:
   >       END{if(!r) print "NO-TRANSPORT"; else if(e!="") print "error " e; else print (ok ? 0 : "NO-OUTPUT")}'
   > }
 
-The helpers never put a test name into a datamodel filter: the filter
-Username==" root" trims the spaces and matches the root account.
+The helpers never put a test name into a datamodel filter: a filter such
+as Username==" root" may trim the spaces and match the root account.
 user_indexes lists all instances and compares the value exactly on the
 host. user_delete deletes only those instance numbers:
 
