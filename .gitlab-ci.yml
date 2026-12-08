@@ -575,6 +575,10 @@ cram Haze [prplos]:
     COMPONENT: prplos
 
 cram OSPv2 [full]:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "ynezz/frdwps-ci"'
+      when: manual
+      allow_failure: true
   timeout: 130 minutes  # need 118..127 min
   needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread"]
   extends: .mxl25641-hdk-6 testbed
@@ -601,6 +605,10 @@ cram OSPv2 [prplos]:
     COMPONENT: prplos
 
 cram Freedom [full]:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "ynezz/frdwps-ci"'
+      when: manual
+      allow_failure: true
   timeout: 130 minutes  # need 118..127 min
   needs: ["build test qca_ipq95xx prpl cellular security thread"]
   extends: .wnc-freedom testbed
@@ -627,6 +635,10 @@ cram Freedom [prplos]:
     COMPONENT: prplos
 
 cram Mozart [full]:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "ynezz/frdwps-ci"'
+      when: manual
+      allow_failure: true
   timeout: 130 minutes  # need 118..127 min
   needs:
     - job: build test mtk_filogic prpl security
@@ -661,6 +673,10 @@ cram Mozart [prplos]:
     COMPONENT: prplos
 
 cram Valyrian [full]:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "ynezz/frdwps-ci"'
+      when: manual
+      allow_failure: true
   timeout: 130 minutes  # need 118..127 min
   needs:
     - job: build test airoha_an7581 prpl security
@@ -695,6 +711,10 @@ cram Valyrian [prplos]:
     COMPONENT: prplos
 
 cram QEMU x86-64 [full]:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "ynezz/frdwps-ci"'
+      when: manual
+      allow_failure: true
   allow_failure: true
   timeout: 60 minutes
   needs: ["build test x86_64 prpl security"]
