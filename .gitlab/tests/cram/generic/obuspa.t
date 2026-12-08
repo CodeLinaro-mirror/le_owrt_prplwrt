@@ -3900,6 +3900,7 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.WiFi.Radio.{i}.ScanComplete!                                                                  proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.                                                                    proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.ActiveChannelTime                                                   proto::wld
+  Device.WiFi.Radio.{i}.ScanConfig.EnableScanResultsDm                                                 proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.FastScanReasons                                                     proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.HomeTime                                                            proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.MaxChannelsPerScan                                                  proto::wld
@@ -8581,6 +8582,7 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.WiFi.Radio.{i}.ScanComplete!                                                                  proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.                                                                    proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.ActiveChannelTime                                                   proto::wld
+  Device.WiFi.Radio.{i}.ScanConfig.EnableScanResultsDm                                                 proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.FastScanReasons                                                     proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.HomeTime                                                            proto::wld
   Device.WiFi.Radio.{i}.ScanConfig.MaxChannelsPerScan                                                  proto::wld
