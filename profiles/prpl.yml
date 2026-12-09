@@ -19,6 +19,7 @@ additional_packages:
       - usbutils
 
 packages:
+  - datacollect-agent
   - dhcpv4-manager
   - dhcpv6s-manager
   - dmtui
@@ -94,7 +95,6 @@ packages:
   - tr181-zram
   - wan-manager
   - wifi-scheduler
-  - datacollect-agent 
 
 diffconfig: |
           CONFIG_PACKAGE_ppp-prpl=y
