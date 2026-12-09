@@ -48,6 +48,7 @@ Check that certificate can be disabled (PCF-1054):
       "Alias": "cpe-Certificate-\d+", (re)
       "Enable": 0,
       "Issuer": "/C=US/O=PrplFoundation/OU=prplOS/CN=prplOS.lan",
+      "Name": "testing_cert2",
       "SerialNumber": "2022A6A3FDECA910242A18EFFB214776206F2ED8",
       "SignatureAlgorithm": "ecdsa-with-SHA512",
       "Subject": "/C=US/O=PrplFoundation/OU=prplOS/CN=prplOS.lan",
@@ -66,6 +67,7 @@ Check that certificate can be enabled (PCF-1054):
       "Alias": "cpe-Certificate-\d+", (re)
       "Enable": 1,
       "Issuer": "/C=US/O=PrplFoundation/OU=prplOS/CN=prplOS.lan",
+      "Name": "testing_cert2",
       "SerialNumber": "2022A6A3FDECA910242A18EFFB214776206F2ED8",
       "SignatureAlgorithm": "ecdsa-with-SHA512",
       "Subject": "/C=US/O=PrplFoundation/OU=prplOS/CN=prplOS.lan",

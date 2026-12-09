@@ -387,8 +387,10 @@ Check that ubus has expected datamodels available:
   Schedules.Schedule
   Security
   Security.CABundle
+  Security.CSR
   Security.Certificate
   Security.ClientCertificateDefault
+  Security.Storage
   SoftwareModules
   SoftwareModules.Config
   SoftwareModules.Config.Repository
