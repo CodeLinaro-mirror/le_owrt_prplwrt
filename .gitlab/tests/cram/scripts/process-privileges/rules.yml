@@ -77,7 +77,6 @@ procd:
     datacollect-agent:
       id: tr181_app:tr181_app
       caps: dac_override
-      optional: true
     dbus-daemon:
       id: root:root
       caps: full
