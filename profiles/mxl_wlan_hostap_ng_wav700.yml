@@ -4,7 +4,7 @@ feeds:
   - name: wlan_6x
     uri: https://github.com/maxlinear/feed_wlan.git
     tracking_branch:  updk_9.2.12
-    revision: 19cc71aa98efff243a39a022917cf7fd0853326e
+    revision: 00ad5dee522223d47961a9440284ea5816b4b9a7
 
 packages:
   - dwpal_6x-uci-osp
