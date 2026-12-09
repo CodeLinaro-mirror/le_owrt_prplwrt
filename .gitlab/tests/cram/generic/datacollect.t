@@ -570,10 +570,11 @@ ubus call which has no access level at all:
 The source given to registerAhDSource() is the name of an LCM container, its
 collector config is read from /lcm/cthulhu/rootfs/<source>/. A source that is
 not a plain container name, or a config that resolves outside the container
-root filesystem, is rejected and no AhDSource is created. rejected checks no
-AhDSource was created from the cram-rejected config:
+root filesystem, is rejected and no AhDSource is created. It checks no
+AhDSource was created from the cram-rejected config. sources_from_cfg counts
+the AhDSources created from that config (0: rejected, 1: accepted):
 
-  $ rejected() { ${CRAM_REMOTE_COMMAND:-} "ba-cli -l 'DataCollect.AhDSource.*.Name?'" | grep -c cram-rejected; }
+  $ sources_from_cfg() { ${CRAM_REMOTE_COMMAND:-} "ba-cli -l 'DataCollect.AhDSource.*.Name?'" | grep -c cram-rejected; }
 
   $ cfg=usr/lib/datacollect/config/datacollect-config.cfg
 
@@ -588,44 +589,57 @@ Place the config where each invalid source would read it from:
 A source going up the directory tree is rejected:
 
   $ R "ba-cli 'DataCollect.registerAhDSource(source=\"../../..\")'" > /dev/null
-  $ rejected
+  $ sources_from_cfg
   0
   [1]
 
   $ R "ba-cli 'DataCollect.registerAhDSource(source=\"../../../tmp/cram-traversal\")'" > /dev/null
-  $ rejected
+  $ sources_from_cfg
   0
   [1]
 
 A source with a '.' or a '/' is rejected:
 
   $ R "ba-cli 'DataCollect.registerAhDSource(source=\"cram.rejected\")'" > /dev/null
-  $ rejected
+  $ sources_from_cfg
   0
   [1]
 
   $ R "ba-cli 'DataCollect.registerAhDSource(source=\"cram/rejected\")'" > /dev/null
-  $ rejected
+  $ sources_from_cfg
   0
   [1]
 
 A container whose config is a link to the config of another container is rejected:
 
   $ R "ba-cli 'DataCollect.registerAhDSource(source=cram-thief)'" > /dev/null
-  $ rejected
+  $ sources_from_cfg
   0
   [1]
 
-The same config is accepted from the container that owns it:
+The same config is accepted from the container that owns it, one AhDSource
+is created from it:
 
   $ R "ba-cli 'DataCollect.registerAhDSource(source=cram-victim)'" > /dev/null
-  $ rejected
+  $ sources_from_cfg
   1
 
 Cleanup source name tests:
 
   $ R "ba-cli 'DataCollect.AhDSource.cram-rejected.-'" > /dev/null
 
-  $ R "rm -rf /tmp/cram-traversal /lcm/cthulhu/rootfs/cram.rejected /lcm/cthulhu/rootfs/cram /lcm/cthulhu/rootfs/cram-victim /lcm/cthulhu/rootfs/cram-thief"
+  $ R "rm -rf /tmp/cram-traversal \
+  >   /lcm/cthulhu/rootfs/cram.rejected \
+  >   /lcm/cthulhu/rootfs/cram \
+  >   /lcm/cthulhu/rootfs/cram-victim \
+  >   /lcm/cthulhu/rootfs/cram-thief"
+
+Check nothing of the source name tests is left on the device:
+
+  $ sources_from_cfg
+  0
+  [1]
+
+  $ R "for d in /tmp/cram-traversal /lcm/cthulhu/rootfs/cram.rejected /lcm/cthulhu/rootfs/cram /lcm/cthulhu/rootfs/cram-victim /lcm/cthulhu/rootfs/cram-thief; do [ -e \$d ] && echo \$d; done; true"
 
   $ R logger -t cram "Finished datacollect tests ..."
