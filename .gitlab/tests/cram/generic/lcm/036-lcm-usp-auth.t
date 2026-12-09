@@ -92,6 +92,7 @@ Check that the container has the expected EndpointID, AutoMountIPC and RegisterT
 Check that untrusted UDS sockets are mounted in the container:
 
   $ R "${S} && execute_in_container --uuid --cmd 'mount | grep usp'"
+  tmpfs on /run/usp type tmpfs* (glob)
   tmpfs on /run/usp/sockets/authenticated/broker_controller* (glob)
   tmpfs on /run/usp/sockets/authenticated/broker_agent* (glob)
 
@@ -174,6 +175,7 @@ Check that EndpointID remains the same after update:
 Check that untrusted UDS sockets are mounted in the container after update:
 
   $ R "${S} && execute_in_container --uuid --cmd 'mount | grep usp'"
+  tmpfs on /run/usp type tmpfs* (glob)
   tmpfs on /run/usp/sockets/authenticated/broker_controller* (glob)
   tmpfs on /run/usp/sockets/authenticated/broker_agent* (glob)
 

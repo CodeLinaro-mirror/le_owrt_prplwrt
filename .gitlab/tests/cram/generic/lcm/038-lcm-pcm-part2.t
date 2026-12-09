@@ -69,6 +69,7 @@ Check that UDS sockets and the random USP_ENDPOINT_ID with USP_PASSWORD are shar
   $ R "${S} && execute_in_container --uuid --cmd \"env\" | grep USP_PASSWORD"
   USP_PASSWORD=* (glob)
   $ R "${S} && execute_in_container --uuid --cmd 'mount | grep usp'"
+  tmpfs on /run/usp type tmpfs* (glob)
   tmpfs on /run/usp/sockets/authenticated/broker_controller* (glob)
   tmpfs on /run/usp/sockets/authenticated/broker_agent* (glob)
 
