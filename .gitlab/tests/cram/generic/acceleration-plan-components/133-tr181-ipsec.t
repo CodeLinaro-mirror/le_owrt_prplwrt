@@ -9,7 +9,7 @@ Check the IPsec datamodel starts empty:
   IPsec.FilterNumberOfEntries=0
   $ R "ba-cli 'IPsec.IKEv2SANumberOfEntries?'" | grep -v '>' | grep -F 'NumberOfEntries='
   IPsec.IKEv2SANumberOfEntries=0
-  $ R "ba-cli 'IPsec.InterfaceNumberOfEntries?'" | grep -v '>' | grep -F 'NumberOfEntries='
+  $ R "ba-cli 'protected;IPsec.InterfaceNumberOfEntries?'" | grep -v '>' | grep -F 'NumberOfEntries='
   IPsec.InterfaceNumberOfEntries=0
   $ R "ba-cli 'IPsec.ProfileNumberOfEntries?'" | grep -v '>' | grep -F 'NumberOfEntries='
   IPsec.ProfileNumberOfEntries=0
