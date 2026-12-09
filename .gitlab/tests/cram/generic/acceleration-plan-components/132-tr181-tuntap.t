@@ -74,7 +74,7 @@ Capture created TAP interface alias:
 Verify NetModel interface status:
 
   $ R "ba-cli 'NetModel.Intf.[Alias ~= \"tap-"$TAPALIAS"\"].Status_ext?'" | grep -v '>' | grep -F 'Status_ext='
-  NetModel.Intf.[0-9]+.Status_ext="Unknown" (re)
+  NetModel.Intf.[0-9]+.Status_ext="Up" (re)
 
 Verify TUN and TAP DM entries are in sync:
 
@@ -85,7 +85,7 @@ Verify TUN and TAP DM entries are in sync:
   $ R "ba-cli 'Device.Logical.TUN.Interface.[Alias ~= \"'$TUNALIAS'\"].Status?'" | grep -v '>' | grep -F 'Status='
   Device.Logical.TUN.Interface.[0-9]+.Status="Up" (re)
   $ R "ba-cli 'Device.Logical.TAP.Interface.[Alias ~= \"'$TAPALIAS'\"].Status?'" | grep -v '>' | grep -F 'Status='
-  Device.Logical.TAP.Interface.[0-9]+.Status="Unknown" (re)
+  Device.Logical.TAP.Interface.[0-9]+.Status="Up" (re)
 
 Delete TUN interface:
 

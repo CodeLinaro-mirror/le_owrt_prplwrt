@@ -35,7 +35,7 @@ Create underlying traffic flow:
 
   $ R "ba-cli 'GRE.Tunnel.test_tunnel.Interface.+{Alias=\"test_interface\", Enable=1}'" > /dev/null 2>&1
   $ R "ba-cli 'GRE.Tunnel.test_tunnel.Interface.test_interface.Status?'" | grep -v '>' | grep -F 'Status='
-  GRE.Tunnel.[0-9]+.Interface.[0-9]+.Status="Unknown" (re)
+  GRE.Tunnel.[0-9]+.Interface.[0-9]+.Status="Up" (re)
 
 Ensure GRE device is created:
 
@@ -45,7 +45,7 @@ Ensure GRE device is created:
 Verify NetModel interface status:
 
   $ R "ba-cli 'NetModel.Intf.[Alias == \"gre-test_interface\"].Status_ext?'" | grep -v '>' | grep -F 'Status_ext='
-  NetModel.Intf.[0-9]+.Status_ext="Unknown" (re)
+  NetModel.Intf.[0-9]+.Status_ext="Up" (re)
 
 Create a second interface:
 
@@ -59,14 +59,14 @@ Provide a unique key identifier:
   $ R "ba-cli 'GRE.Tunnel.test_tunnel.Interface.test_interface2.KeyIdentifier=1'" > /dev/null 2>&1
 
   $ R "ba-cli 'GRE.Tunnel.test_tunnel.Interface.test_interface2.Status?'" | grep -v '>' | grep -F 'Status='
-  GRE.Tunnel.[0-9]+.Interface.[0-9]+.Status="Unknown" (re)
+  GRE.Tunnel.[0-9]+.Interface.[0-9]+.Status="Up" (re)
 
 Verify NetModel interface status:
 
   $ R "ba-cli 'NetModel.Intf.[Alias == \"gre-test_interface\"].Status_ext?'" | grep -v '>' | grep -F 'Status_ext='
-  NetModel.Intf.[0-9]+.Status_ext="Unknown" (re)
+  NetModel.Intf.[0-9]+.Status_ext="Up" (re)
   $ R "ba-cli 'NetModel.Intf.[Alias == \"gre-test_interface2\"].Status_ext?'" | grep -v '>' | grep -F 'Status_ext='
-  NetModel.Intf.[0-9]+.Status_ext="Unknown" (re)
+  NetModel.Intf.[0-9]+.Status_ext="Up" (re)
 
 Ensure GRE device is created
 
