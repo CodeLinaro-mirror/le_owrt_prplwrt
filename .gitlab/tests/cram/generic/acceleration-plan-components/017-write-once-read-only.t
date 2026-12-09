@@ -59,9 +59,3 @@ Cleanup - remove only the instance created in this test:
 
   $ R "usp-cli 'Device.DHCPv6.Client.[Alias==\"WriteOnceTestV6\"].-' | grep -Ev '^>|^$'"
   Device.DHCPv6.Client.*. (re)
-  Device.DHCPv6.Client.*.Server. (re)
-  Device.DHCPv6.Client.*.SentOption. (re)
-  Device.DHCPv6.Client.*.Retransmission. (re)
-  Device.DHCPv6.Client.*.ReceivedOption. (re)
-  Device.DHCPv6.Client.*.Stats. (re)
-  Device.DHCPv6.Client.*.X_PRPLWARE-COM_Config. (re)
