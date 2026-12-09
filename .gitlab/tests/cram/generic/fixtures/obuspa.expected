@@ -193,7 +193,6 @@ Device.DHCPv4.Server.Enable                                                     
 Device.DHCPv4.Server.Pool.{i}.                                                                       proto::dhcpv4-manager
 Device.DHCPv4.Server.Pool.{i}.Alias                                                                  proto::dhcpv4-manager
 Device.DHCPv4.Server.Pool.{i}.AllowedDevices                                                         proto::dhcpv4-manager
-Device.DHCPv4.Server.Pool.{i}.AssignedLeasesNumberOfEntries                                          proto::dhcpv4-manager
 Device.DHCPv4.Server.Pool.{i}.Chaddr                                                                 proto::dhcpv4-manager
 Device.DHCPv4.Server.Pool.{i}.ChaddrExclude                                                          proto::dhcpv4-manager
 Device.DHCPv4.Server.Pool.{i}.ChaddrMask                                                             proto::dhcpv4-manager
@@ -2036,7 +2035,6 @@ Device.IPsec.IKEv2SANumberOfEntries                                             
 Device.IPsec.IKEv2SupportedEncryptionAlgorithms                                                      proto::tr181-ipsec
 Device.IPsec.IKEv2SupportedIDTypes                                                                   proto::tr181-ipsec
 Device.IPsec.IKEv2SupportedPseudoRandomFunctions                                                     proto::tr181-ipsec
-Device.IPsec.InterfaceNumberOfEntries                                                                proto::tr181-ipsec
 Device.IPsec.MaxFilterEntries                                                                        proto::tr181-ipsec
 Device.IPsec.MaxProfileEntries                                                                       proto::tr181-ipsec
 Device.IPsec.Profile.{i}.                                                                            proto::tr181-ipsec
