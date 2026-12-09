@@ -7,7 +7,7 @@ Create R alias and restart datacollect-agent:
 
   $ R "/etc/init.d/datacollect-agent stop > /dev/null 2>&1; while pidof datacollect-agent > /dev/null; do sleep 1; done; /etc/init.d/datacollect-agent start"
 
-  $ R "for i in \$(seq 1 30); do ba-cli -l 'DataCollect.Status?' 2>/dev/null | grep -q Enabled && break; sleep 1; done"
+  $ R "for i in \$(seq 1 30); do ba-cli -l 'DataCollect.Status?' 2>/dev/null | grep -q Enabled && exit 0; sleep 1; done; exit 1"
 
 Check initial data model:
 
