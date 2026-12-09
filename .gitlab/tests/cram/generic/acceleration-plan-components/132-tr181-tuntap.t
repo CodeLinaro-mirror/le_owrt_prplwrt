@@ -27,10 +27,8 @@ Create TUN interface:
   [
       0,
       {
-          args = {
-              FileDescriptor = "[0-9]+", (re)
-              Interface = "Device.Logical.TUN.Interface.[0-9]+." (re)
-          }
+          FileDescriptor = "[0-9]+", (re)
+          Interface = "Device.Logical.TUN.Interface.[0-9]+." (re)
       }
   ]
 
@@ -55,10 +53,8 @@ Create TAP interface:
   [
       0,
       {
-          args = {
-              FileDescriptor = "[0-9]+", (re)
-              Interface = "Device.Logical.TAP.Interface.[0-9]+." (re)
-          }
+          FileDescriptor = "[0-9]+", (re)
+          Interface = "Device.Logical.TAP.Interface.[0-9]+." (re)
       }
   ]
 
