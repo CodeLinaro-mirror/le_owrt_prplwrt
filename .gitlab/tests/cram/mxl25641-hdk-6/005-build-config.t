@@ -619,7 +619,6 @@ Assure expected build configuration (PCF-1413):
   CONFIG_PACKAGE_liburing=y
   CONFIG_PACKAGE_libusb-1.0=y
   CONFIG_PACKAGE_libusp=y
-  CONFIG_PACKAGE_libuspi=y
   CONFIG_PACKAGE_libuspprotobuf=y
   CONFIG_PACKAGE_libuuid=y
   CONFIG_PACKAGE_libuv=y
@@ -1365,6 +1364,7 @@ Assure expected build configuration (PCF-1413):
   CONFIG_SAH_LUA_AMX_LUA_VERSION_OVERRIDE=y
   CONFIG_SAH_MOD-LUA-AMX=y
   CONFIG_SAH_MOD_AMXB_USP=y
+  CONFIG_SAH_MOD_AMXB_USP_GLOBAL_VARS=y
   CONFIG_SAH_MOD_AMXB_USP_INSTALL_DIR="/usr/bin/mods/usp"
   CONFIG_SAH_MOD_AMXB_USP_REQUIRES_DEVICE_PREFIX=y
   CONFIG_SAH_MOD_BA_CLI=y
