@@ -10,7 +10,17 @@ Create R alias:
 
   $ alias R="${CRAM_REMOTE_COMMAND:-}"
 
-Check that the guest DHCPv6 pool is enabled:
+Query the link-local address of the guest interface.
 
-  $ R "ubus call DHCPv6Server.Pool _get \"{'rel_path':''}\"" | jq -r '.[] | objects | select(.Alias == "guest") | "\(.Alias) \(.Status)"'
-  guest Enabled
+  $ LLA_OUT=$(R "ba-cli 'Device.IP.Interface.guest.IPv6Address.LLA.IPAddress?' 2>&1")
+
+Get the status of the guest DHCPv6 pool:
+
+  $ POOL_STATUS=$(R "ubus call DHCPv6Server.Pool _get \"{'rel_path':''}\"" | jq -r '.[] | objects | select(.Alias == "guest") | .Status')
+
+The pool must be Enabled with a link-local address and Error_Misconfigured
+without:
+
+  $ if echo "$LLA_OUT" | grep -q 'fe80:'; then EXPECTED=Enabled; else EXPECTED=Error_Misconfigured; fi
+  $ if [ "$POOL_STATUS" = "$EXPECTED" ]; then echo "guest pool status OK"; else echo "guest pool status $POOL_STATUS, expected $EXPECTED"; fi
+  guest pool status OK
