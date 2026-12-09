@@ -62,7 +62,7 @@ Register some data Change event on the native path with ba-cli:
 
   $ sleep 8
 
-  $ R "cat /tmp/ba_cli_events" | jq -cS 'select(.notification == "dm:object-changed" and .parameters.Enable != null)'
+  $ R "cat /tmp/ba_cli_events" | jq -cS 'select(.notification == "dm:object-changed" and .parameters.Enable != null) | {eobject, notification, object, parameters, path}'
   {"eobject":"WiFi.AccessPoint.[DEFAULT_RADIO0].","notification":"dm:object-changed","object":"WiFi.AccessPoint.DEFAULT_RADIO0.","parameters":{"Enable":{"from":0,"to":1}},"path":"WiFi.AccessPoint.1."}
 
   $ R "cat /tmp/pwhm_usp_events"
