@@ -6,6 +6,9 @@ _barometer_attributes() {
         linear)
             echo 'in_pressure_raw in_pressure_offset in_pressure_scale in_temp_raw in_temp_offset in_temp_scale'
             ;;
+        processed)
+            echo 'in_pressure_input in_temp_input'
+            ;;
         *)
             return 1
             ;;
@@ -35,12 +38,18 @@ barometer_sample() (
     done
     readings=$(R "cat$files") || return 1
     printf '%s\n' "$readings" |
-        awk '
+        awk -v mode="$2" '
             /^-?[0-9]+([.][0-9]+)?$/ { count++; value[NR] = $1 }
             END {
-                if (NR != 6 || count != 6) exit 1
-                pressure = (value[1] + value[2]) * value[3]
-                temperature = (value[4] + value[5]) * value[6]
+                expected = mode == "linear" ? 6 : 2
+                if (NR != expected || count != expected) exit 1
+                if (mode == "linear") {
+                    pressure = (value[1] + value[2]) * value[3]
+                    temperature = (value[4] + value[5]) * value[6]
+                } else {
+                    pressure = value[1]
+                    temperature = value[2]
+                }
                 if (pressure < 85 || pressure > 108 ||
                     temperature < 15000 || temperature > 70000) exit 1
                 printf "%.9f %.9f\n", pressure, temperature
