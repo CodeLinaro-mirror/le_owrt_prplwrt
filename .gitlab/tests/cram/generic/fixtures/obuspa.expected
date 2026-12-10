@@ -3794,7 +3794,6 @@ Device.Security.ClientCertificateDefault.{i}.CABundle                           
 Device.Security.ClientCertificateDefault.{i}.Certificate                                             proto::tr181-security
 Device.Security.ClientCertificateDefault.{i}.Type                                                    proto::tr181-security
 Device.Security.ClientCertificateDefaultNumberOfEntries                                              proto::tr181-security
-Device.Security.StorageNumberOfEntries                                                               proto::tr181-security
 Device.Security.X_PRPLWARE-COM_Storage.{i}.                                                          proto::tr181-security
 Device.Security.X_PRPLWARE-COM_Storage.{i}.Alias                                                     proto::tr181-security
 Device.Security.X_PRPLWARE-COM_Storage.{i}.CertificateStorage                                        proto::tr181-security
@@ -3806,6 +3805,7 @@ Device.Security.X_PRPLWARE-COM_Storage.{i}.PKCS11Slot                           
 Device.Security.X_PRPLWARE-COM_Storage.{i}.PKCS11Token                                               proto::tr181-security
 Device.Security.X_PRPLWARE-COM_Storage.{i}.PKCS11UserPINSource                                       proto::tr181-security
 Device.Security.X_PRPLWARE-COM_Storage.{i}.Transient                                                 proto::tr181-security
+Device.Security.X_PRPLWARE-COM_StorageNumberOfEntries                                                proto::tr181-security
 Device.SelfTestDiagnostics()                                                                         proto::tr181-device
 Device.SelfTestDiagnostics() output:Results
 Device.SelfTestDiagnostics() output:Status
