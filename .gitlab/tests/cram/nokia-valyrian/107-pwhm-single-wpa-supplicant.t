@@ -16,9 +16,9 @@ Enable all EndPoints
   $ R logger -t cram "Enable all EndPoints"
 
   $ wifi_dm "EndPoint.*.Enable=1"
-  Device.WiFi.EndPoint.1.Enable=1
-  Device.WiFi.EndPoint.2.Enable=1
-  Device.WiFi.EndPoint.3.Enable=1
+  Device.WiFi.EndPoint.1.Enable="true"
+  Device.WiFi.EndPoint.2.Enable="true"
+  Device.WiFi.EndPoint.3.Enable="true"
 
   $ sleep 2
 
@@ -62,9 +62,9 @@ Disable all EndPoints:
   $ R logger -t cram "Disable all EndPoints"
 
   $ wifi_dm "EndPoint.*.Enable=0"
-  Device.WiFi.EndPoint.1.Enable=0
-  Device.WiFi.EndPoint.2.Enable=0
-  Device.WiFi.EndPoint.3.Enable=0
+  Device.WiFi.EndPoint.1.Enable="false"
+  Device.WiFi.EndPoint.2.Enable="false"
+  Device.WiFi.EndPoint.3.Enable="false"
 
   $ sleep 2
 
@@ -84,7 +84,7 @@ Enable 2.4GHz endpoint:
   $ R logger -t cram "Enable 2.4GHz endpoint"
 
   $ wifi_dm "EndPoint.1.Enable=1"
-  Device.WiFi.EndPoint.1.Enable=1
+  Device.WiFi.EndPoint.1.Enable="true"
 
   $ sleep 2
 
@@ -123,7 +123,7 @@ Enable 5GHz endpoint:
   $ R logger -t cram "Enable 5GHz endpoint"
 
   $ wifi_dm "EndPoint.2.Enable=1"
-  Device.WiFi.EndPoint.2.Enable=1
+  Device.WiFi.EndPoint.2.Enable="true"
 
   $ sleep 2
 
@@ -147,7 +147,7 @@ Enable 6GHz endpoint:
   $ R logger -t cram "Enable 6GHz endpoint"
 
   $ wifi_dm "EndPoint.3.Enable=1"
-  Device.WiFi.EndPoint.3.Enable=1
+  Device.WiFi.EndPoint.3.Enable="true"
 
   $ sleep 2
 
@@ -176,7 +176,7 @@ Disable 2.4GHz endpoint:
   $ R logger -t cram "Disable 2.4GHz endpoint"
 
   $ wifi_dm "EndPoint.1.Enable=0"
-  Device.WiFi.EndPoint.1.Enable=0
+  Device.WiFi.EndPoint.1.Enable="false"
 
   $ sleep 2
 
@@ -200,7 +200,7 @@ Disable 5GHz endpoint:
   $ R logger -t cram "Disable 5GHz endpoint"
 
   $ wifi_dm "EndPoint.2.Enable=0"
-  Device.WiFi.EndPoint.2.Enable=0
+  Device.WiFi.EndPoint.2.Enable="false"
 
   $ sleep 2
 
@@ -223,7 +223,7 @@ Disable 6GHz endpoint:
   $ R logger -t cram "Disable 6GHz endpoint"
 
   $ wifi_dm "EndPoint.3.Enable=0"
-  Device.WiFi.EndPoint.3.Enable=0
+  Device.WiFi.EndPoint.3.Enable="false"
 
   $ sleep 2
 

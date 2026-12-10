@@ -141,15 +141,15 @@ Disable all vaps:
 
   $ R logger -t cram "Disable all vaps"
   $ wifi_dm "AccessPoint.*.Enable=0"
-  Device.WiFi.AccessPoint.1.Enable=0
-  Device.WiFi.AccessPoint.2.Enable=0
-  Device.WiFi.AccessPoint.3.Enable=0
-  Device.WiFi.AccessPoint.4.Enable=0
-  Device.WiFi.AccessPoint.5.Enable=0
-  Device.WiFi.AccessPoint.6.Enable=0
-  Device.WiFi.AccessPoint.7.Enable=0
-  Device.WiFi.AccessPoint.8.Enable=0
-  Device.WiFi.AccessPoint.9.Enable=0
+  Device.WiFi.AccessPoint.1.Enable="false"
+  Device.WiFi.AccessPoint.2.Enable="false"
+  Device.WiFi.AccessPoint.3.Enable="false"
+  Device.WiFi.AccessPoint.4.Enable="false"
+  Device.WiFi.AccessPoint.5.Enable="false"
+  Device.WiFi.AccessPoint.6.Enable="false"
+  Device.WiFi.AccessPoint.7.Enable="false"
+  Device.WiFi.AccessPoint.8.Enable="false"
+  Device.WiFi.AccessPoint.9.Enable="false"
 
   $ sleep 10
 

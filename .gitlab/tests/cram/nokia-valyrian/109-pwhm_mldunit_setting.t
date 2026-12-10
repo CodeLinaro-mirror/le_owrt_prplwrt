@@ -13,18 +13,18 @@ Create R alias:
 Disable MLDUnit for all SSIDs:
 
   $ wifi_dm "SSID.*.MLDUnit=-1"
-  Device.WiFi.SSID.1.MLDUnit=-1
-  Device.WiFi.SSID.15.MLDUnit=-1
-  Device.WiFi.SSID.16.MLDUnit=-1
-  Device.WiFi.SSID.17.MLDUnit=-1
-  Device.WiFi.SSID.2.MLDUnit=-1
-  Device.WiFi.SSID.3.MLDUnit=-1
-  Device.WiFi.SSID.4.MLDUnit=-1
-  Device.WiFi.SSID.5.MLDUnit=-1
-  Device.WiFi.SSID.6.MLDUnit=-1
-  Device.WiFi.SSID.7.MLDUnit=-1
-  Device.WiFi.SSID.8.MLDUnit=-1
-  Device.WiFi.SSID.9.MLDUnit=-1
+  Device.WiFi.SSID.1.MLDUnit="-1"
+  Device.WiFi.SSID.15.MLDUnit="-1"
+  Device.WiFi.SSID.16.MLDUnit="-1"
+  Device.WiFi.SSID.17.MLDUnit="-1"
+  Device.WiFi.SSID.2.MLDUnit="-1"
+  Device.WiFi.SSID.3.MLDUnit="-1"
+  Device.WiFi.SSID.4.MLDUnit="-1"
+  Device.WiFi.SSID.5.MLDUnit="-1"
+  Device.WiFi.SSID.6.MLDUnit="-1"
+  Device.WiFi.SSID.7.MLDUnit="-1"
+  Device.WiFi.SSID.8.MLDUnit="-1"
+  Device.WiFi.SSID.9.MLDUnit="-1"
 
   $ sleep 2
 
