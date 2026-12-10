@@ -27,25 +27,25 @@ Test 1 - basic client options (option 12 hostname):
 
 Verify client A appears in DHCPv4.Server.Pool.Client:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Chaddr?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Chaddr?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Chaddr=.* (re)
 
 Verify option 12 (hostname) is recorded under client A:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Option.[Tag==12].Tag?'" | grep -Ev '^(>|$)'
-  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Tag=12 (re)
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Option.[Tag==12].Tag?'" | grep -Ev '^(>|$)'
+  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Tag=(12|"12") (re)
 
 Verify option 12 value matches hostname A hex encoding:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Option.[Tag==12].Value?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Option.[Tag==12].Value?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Value="6372616d686f737441" (re)
 
 Verify option 53 (DHCP Message Type) is recorded under client A:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Option.[Tag==53].Tag?'" | grep -Ev '^(>|$)'
-  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Tag=53 (re)
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Option.[Tag==53].Tag?'" | grep -Ev '^(>|$)'
+  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Tag=(53|"53") (re)
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Option.[Tag==53].Value?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Option.[Tag==53].Value?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Value="03" (re)
 
 Test 2 - multiple clients each with their own options (C-2 per FEAT-13 spec):
@@ -59,37 +59,37 @@ Test 2 - multiple clients each with their own options (C-2 per FEAT-13 spec):
 
 Verify client B appears in DHCPv4.Server.Pool.Client:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_B\"].Chaddr?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_B\"].Chaddr?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Chaddr=.* (re)
 
 Both clients must appear simultaneously:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Chaddr?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Chaddr?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Chaddr=.* (re)
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_B\"].Chaddr?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_B\"].Chaddr?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Chaddr=.* (re)
 
 Client A must carry hostname A hex (option 12), not hostname B hex:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Option.[Tag==12].Value?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Option.[Tag==12].Value?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Value="6372616d686f737441" (re)
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Option.[Value==\"${HOSTNAME_B_HEX}\"].Value?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Option.[Value==\"${HOSTNAME_B_HEX}\"].Value?'" | grep -Ev '^(>|$)'
   No data found
 
 Client B must carry hostname B hex (option 12), not hostname A hex:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_B\"].Option.[Tag==12].Value?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_B\"].Option.[Tag==12].Value?'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Value="6372616d686f737442" (re)
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_B\"].Option.[Value==\"${HOSTNAME_A_HEX}\"].Value?'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_B\"].Option.[Value==\"${HOSTNAME_A_HEX}\"].Value?'" | grep -Ev '^(>|$)'
   No data found
 
 Verify option 53 (DHCP Message Type) is recorded under client B (C-1 per FEAT-13 spec):
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_B\"].Option.[Tag==53].Tag?'" | grep -Ev '^(>|$)'
-  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Tag=53 (re)
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_B\"].Option.[Tag==53].Tag?'" | grep -Ev '^(>|$)'
+  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Option\.[0-9]+\.Tag=(53|"53") (re)
 
 Cleanup - release both leases and verify clients are marked inactive in DM:
 
@@ -107,8 +107,8 @@ Cleanup - release both leases and verify clients are marked inactive in DM:
 
   $ sleep 1
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_A\"].Active?'" | grep -Ev '^(>|$)'
-  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Active=0 (re)
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_A\"].Active?'" | grep -Ev '^(>|$)'
+  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Active=(0|"false") (re)
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Client.[Chaddr==\"$MAC_B\"].Active?'" | grep -Ev '^(>|$)'
-  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Active=0 (re)
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Client.[Chaddr==\"$MAC_B\"].Active?'" | grep -Ev '^(>|$)'
+  Device\.DHCPv4\.Server\.Pool\.[0-9]+\.Client\.[0-9]+\.Active=(0|"false") (re)
