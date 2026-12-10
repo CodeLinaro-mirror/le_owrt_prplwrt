@@ -28,7 +28,7 @@ Check that untrusted service cannot read the data from USP bus when RequiredRole
   latest
   prpl-foundation/prplos/prplos/*/image-trusted-reader (glob)
   $ R "usp-cli -lj 'Device.TrustedReader.?' | sed '/^$/d'"
-  [{"Device.TrustedReader.":{"ParamPath":"Device.DeviceInfo.SerialNumber","ParamValue":"","ErrorCode":1}}]
+  [{"Device.TrustedReader.":{"ParamPath":"Device.DeviceInfo.SerialNumber","ParamValue":"","ErrorCode":"1"}}]
 
 Uninstall the reader service:
 
