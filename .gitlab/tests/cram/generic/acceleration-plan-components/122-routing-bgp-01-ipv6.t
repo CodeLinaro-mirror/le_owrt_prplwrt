@@ -13,7 +13,7 @@ remote BGP Server.
 Enable BGP on CPE. Verify Device.Routing.X_PRPLWARE-COM_BGP.Enable = true.
 
   $ R "usp-cli Device.Routing.X_PRPLWARE-COM_BGP.Enable=true" | grep -Ev '^(>|$)' | grep '='
-  Device.Routing.X_PRPLWARE-COM_BGP.Enable=1
+  Device.Routing.X_PRPLWARE-COM_BGP.Enable="true"
 
 Start BGP Server with configuration on isp-bgpd.
 
