@@ -8,76 +8,76 @@ Check GetBusStats() function:
   DeviceInfo.GetBusStats() returned
   [
       {
+          proto::agent-id (agent) = {
+              rx = {
+                  operation = {
+                      add = [0-9]+, (re)
+                      del = [0-9]+, (re)
+                      get = [0-9]+, (re)
+                      get_instances = [0-9]+, (re)
+                      get_supported = [0-9]+, (re)
+                      invoke = [0-9]+, (re)
+                      notify = [0-9]+, (re)
+                      set = [0-9]+ (re)
+                  }
+              },
+              tx = {
+                  operation = {
+                      add = [0-9]+, (re)
+                      async_invoke = [0-9]+, (re)
+                      del = [0-9]+, (re)
+                      describe = [0-9]+, (re)
+                      get = [0-9]+, (re)
+                      get_filtered = [0-9]+, (re)
+                      get_instances = [0-9]+, (re)
+                      get_supported = [0-9]+, (re)
+                      has = [0-9]+, (re)
+                      invoke = [0-9]+, (re)
+                      list = [0-9]+, (re)
+                      set = [0-9]+, (re)
+                      subscribe = [0-9]+, (re)
+                      unsubscribe = [0-9]+, (re)
+                      wait_for = [0-9]+ (re)
+                  }
+              }
+          },
+          proto::agent-id (bus) = {
+              rx = {
+                  operation = {
+                      add = [0-9]+, (re)
+                      del = [0-9]+, (re)
+                      get = [0-9]+, (re)
+                      get_instances = [0-9]+, (re)
+                      get_supported = [0-9]+, (re)
+                      invoke = [0-9]+, (re)
+                      notify = [0-9]+, (re)
+                      set = [0-9]+ (re)
+                  }
+              },
+              tx = {
+                  operation = {
+                      add = [0-9]+, (re)
+                      async_invoke = [0-9]+, (re)
+                      del = [0-9]+, (re)
+                      describe = [0-9]+, (re)
+                      get = [0-9]+, (re)
+                      get_filtered = [0-9]+, (re)
+                      get_instances = [0-9]+, (re)
+                      get_supported = [0-9]+, (re)
+                      has = [0-9]+, (re)
+                      invoke = [0-9]+, (re)
+                      list = [0-9]+, (re)
+                      set = [0-9]+, (re)
+                      subscribe = [0-9]+, (re)
+                      unsubscribe = [0-9]+, (re)
+                      wait_for = [0-9]+ (re)
+                  }
+              }
+          },
           ubus:/var/run/ubus/ubus.sock = {
               rx = {
                   operation = {
                       invoke = [0-9]+ (re)
-                  }
-              },
-              tx = {
-                  operation = {
-                      add = [0-9]+, (re)
-                      async_invoke = [0-9]+, (re)
-                      del = [0-9]+, (re)
-                      describe = [0-9]+, (re)
-                      get = [0-9]+, (re)
-                      get_filtered = [0-9]+, (re)
-                      get_instances = [0-9]+, (re)
-                      get_supported = [0-9]+, (re)
-                      has = [0-9]+, (re)
-                      invoke = [0-9]+, (re)
-                      list = [0-9]+, (re)
-                      set = [0-9]+, (re)
-                      subscribe = [0-9]+, (re)
-                      unsubscribe = [0-9]+, (re)
-                      wait_for = [0-9]+ (re)
-                  }
-              }
-          },
-          usp:/var/run/usp/broker_agent_path = {
-              rx = {
-                  operation = {
-                      add = [0-9]+, (re)
-                      del = [0-9]+, (re)
-                      get = [0-9]+, (re)
-                      get_instances = [0-9]+, (re)
-                      get_supported = [0-9]+, (re)
-                      invoke = [0-9]+, (re)
-                      notify = [0-9]+, (re)
-                      set = [0-9]+ (re)
-                  }
-              },
-              tx = {
-                  operation = {
-                      add = [0-9]+, (re)
-                      async_invoke = [0-9]+, (re)
-                      del = [0-9]+, (re)
-                      describe = [0-9]+, (re)
-                      get = [0-9]+, (re)
-                      get_filtered = [0-9]+, (re)
-                      get_instances = [0-9]+, (re)
-                      get_supported = [0-9]+, (re)
-                      has = [0-9]+, (re)
-                      invoke = [0-9]+, (re)
-                      list = [0-9]+, (re)
-                      set = [0-9]+, (re)
-                      subscribe = [0-9]+, (re)
-                      unsubscribe = [0-9]+, (re)
-                      wait_for = [0-9]+ (re)
-                  }
-              }
-          },
-          usp:/var/run/usp/broker_controller_path = {
-              rx = {
-                  operation = {
-                      add = [0-9]+, (re)
-                      del = [0-9]+, (re)
-                      get = [0-9]+, (re)
-                      get_instances = [0-9]+, (re)
-                      get_supported = [0-9]+, (re)
-                      invoke = [0-9]+, (re)
-                      notify = [0-9]+, (re)
-                      set = [0-9]+ (re)
                   }
               },
               tx = {
