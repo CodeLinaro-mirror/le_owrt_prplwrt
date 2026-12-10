@@ -13,32 +13,32 @@ Create R alias:
 Check RadioPowerSave configuration defaults:
 
   $ wifi_dm Radio.*.X_PRPLWARE-COM_RadioPowerSave.?
-  Device.WiFi.Radio.1.X_PRPLWARE-COM_RadioPowerSave.Enable=1
+  Device.WiFi.Radio.1.X_PRPLWARE-COM_RadioPowerSave.Enable="true"
   Device.WiFi.Radio.1.X_PRPLWARE-COM_RadioPowerSave.SteerBandPrio="Lowest"
-  Device.WiFi.Radio.1.X_PRPLWARE-COM_RadioPowerSave.SteerPeriod=1000
-  Device.WiFi.Radio.1.X_PRPLWARE-COM_RadioPowerSave.SteerRetries=1
-  Device.WiFi.Radio.2.X_PRPLWARE-COM_RadioPowerSave.Enable=1
+  Device.WiFi.Radio.1.X_PRPLWARE-COM_RadioPowerSave.SteerPeriod="1000"
+  Device.WiFi.Radio.1.X_PRPLWARE-COM_RadioPowerSave.SteerRetries="1"
+  Device.WiFi.Radio.2.X_PRPLWARE-COM_RadioPowerSave.Enable="true"
   Device.WiFi.Radio.2.X_PRPLWARE-COM_RadioPowerSave.SteerBandPrio="Lowest"
-  Device.WiFi.Radio.2.X_PRPLWARE-COM_RadioPowerSave.SteerPeriod=1000
-  Device.WiFi.Radio.2.X_PRPLWARE-COM_RadioPowerSave.SteerRetries=1
-  Device.WiFi.Radio.3.X_PRPLWARE-COM_RadioPowerSave.Enable=1
+  Device.WiFi.Radio.2.X_PRPLWARE-COM_RadioPowerSave.SteerPeriod="1000"
+  Device.WiFi.Radio.2.X_PRPLWARE-COM_RadioPowerSave.SteerRetries="1"
+  Device.WiFi.Radio.3.X_PRPLWARE-COM_RadioPowerSave.Enable="true"
   Device.WiFi.Radio.3.X_PRPLWARE-COM_RadioPowerSave.SteerBandPrio="Lowest"
-  Device.WiFi.Radio.3.X_PRPLWARE-COM_RadioPowerSave.SteerPeriod=1000
-  Device.WiFi.Radio.3.X_PRPLWARE-COM_RadioPowerSave.SteerRetries=1
+  Device.WiFi.Radio.3.X_PRPLWARE-COM_RadioPowerSave.SteerPeriod="1000"
+  Device.WiFi.Radio.3.X_PRPLWARE-COM_RadioPowerSave.SteerRetries="1"
 
 Enable all AccessPoints:
 
   $ R logger -t cram "Enables all vaps"
   $ wifi_dm "AccessPoint.*.Enable=1"
-  Device.WiFi.AccessPoint.1.Enable=1
-  Device.WiFi.AccessPoint.2.Enable=1
-  Device.WiFi.AccessPoint.3.Enable=1
-  Device.WiFi.AccessPoint.4.Enable=1
-  Device.WiFi.AccessPoint.5.Enable=1
-  Device.WiFi.AccessPoint.6.Enable=1
-  Device.WiFi.AccessPoint.7.Enable=1
-  Device.WiFi.AccessPoint.8.Enable=1
-  Device.WiFi.AccessPoint.9.Enable=1
+  Device.WiFi.AccessPoint.1.Enable="true"
+  Device.WiFi.AccessPoint.2.Enable="true"
+  Device.WiFi.AccessPoint.3.Enable="true"
+  Device.WiFi.AccessPoint.4.Enable="true"
+  Device.WiFi.AccessPoint.5.Enable="true"
+  Device.WiFi.AccessPoint.6.Enable="true"
+  Device.WiFi.AccessPoint.7.Enable="true"
+  Device.WiFi.AccessPoint.8.Enable="true"
+  Device.WiFi.AccessPoint.9.Enable="true"
 
   $ sleep 10
 
@@ -82,7 +82,7 @@ Trigger power save on Radio 1:
 Check radio status:
 
   $ wifi_dm "Radio.1.Enable?"
-  Device.WiFi.Radio.1.Enable=0
+  Device.WiFi.Radio.1.Enable="false"
 
   $ wifi_dm "Radio.1.Status?"
   Device.WiFi.Radio.1.Status="Down"
@@ -98,7 +98,7 @@ Re-enable Radio 1 and check the related vaps status:
 
   $ R logger -t cram "Enable Radio 1"
   $ wifi_dm "Radio.1.Enable=1"
-  Device.WiFi.Radio.1.Enable=1
+  Device.WiFi.Radio.1.Enable="true"
 
   $ sleep 10
 
@@ -116,15 +116,15 @@ Disable all vaps:
 
   $ R logger -t cram "Disable all vaps"
   $ wifi_dm "AccessPoint.*.Enable=0"
-  Device.WiFi.AccessPoint.1.Enable=0
-  Device.WiFi.AccessPoint.2.Enable=0
-  Device.WiFi.AccessPoint.3.Enable=0
-  Device.WiFi.AccessPoint.4.Enable=0
-  Device.WiFi.AccessPoint.5.Enable=0
-  Device.WiFi.AccessPoint.6.Enable=0
-  Device.WiFi.AccessPoint.7.Enable=0
-  Device.WiFi.AccessPoint.8.Enable=0
-  Device.WiFi.AccessPoint.9.Enable=0
+  Device.WiFi.AccessPoint.1.Enable="false"
+  Device.WiFi.AccessPoint.2.Enable="false"
+  Device.WiFi.AccessPoint.3.Enable="false"
+  Device.WiFi.AccessPoint.4.Enable="false"
+  Device.WiFi.AccessPoint.5.Enable="false"
+  Device.WiFi.AccessPoint.6.Enable="false"
+  Device.WiFi.AccessPoint.7.Enable="false"
+  Device.WiFi.AccessPoint.8.Enable="false"
+  Device.WiFi.AccessPoint.9.Enable="false"
 
   $ sleep 10
 
@@ -144,7 +144,7 @@ Check AccessPoints status:
 Re-enable Radio 1 and check that it's back to default state (Dormant):
 
   $ wifi_dm "Radio.1.Enable=1"
-  Device.WiFi.Radio.1.Enable=1
+  Device.WiFi.Radio.1.Enable="true"
 
   $ sleep 10
 

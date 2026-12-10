@@ -12,7 +12,7 @@ Check default WiFiScheduler configuration:
 
   $ R "usp-cli  'Device.X_PRPLWARE-COM_WiFiScheduler.?'"  | sed '/^$/d' | tail -n +2
   Device.X_PRPLWARE-COM_WiFiScheduler.
-  Device.X_PRPLWARE-COM_WiFiScheduler.Enable=1
+  Device.X_PRPLWARE-COM_WiFiScheduler.Enable="true"
   Device.X_PRPLWARE-COM_WiFiScheduler.EnableMethod="Parameter"
   Device.X_PRPLWARE-COM_WiFiScheduler.GlobalTargetConfig="X_PRPLWARE-COM_WiFiController.Network"
   Device.X_PRPLWARE-COM_WiFiScheduler.GroupTargetConfig="X_PRPLWARE-COM_WiFiController.Network.X_PRPLWARE-COM_Group"
