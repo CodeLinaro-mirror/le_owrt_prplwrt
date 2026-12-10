@@ -47,7 +47,7 @@ Check that trusted UDS sockets are mounted in the container:
 Check that service model is accessible on USP bus:
 
   $ R "usp-cli -lj Device.LCMSampleApp.? | sed '/^$/d'"
-  [{"Device.LCMSampleApp.":{"NumberOfDummyMultiInstances":0,"DummyGlobalString":"","DummyGlobalInt":0}}]
+  [{"Device.LCMSampleApp.":{"NumberOfDummyMultiInstances":"0","DummyGlobalString":"","DummyGlobalInt":"0"}}]
 
 Stop the container and check its status:
 
@@ -103,12 +103,12 @@ Check that Device.USPServices.Trust model is filled on USP bus:
 Check that Device.UnixDomainSockets.Authentication model is filled on USP bus:
 
   $ R "usp-cli -lj 'Device.UnixDomainSockets.Authentication.[EndpointID==\"${CTR_ENDPOINTID}\"].?' | sed '/^$/d'"
-  [{"Device.UnixDomainSockets.Authentication.*.":{"Enable":true,"Password":"*","EndpointID":"*"}}] (glob)
+  [{"Device.UnixDomainSockets.Authentication.*.":{"Enable":"true","Password":"*","EndpointID":"*"}}] (glob)
 
 Check that service model is accessible on USP bus:
 
   $ R "usp-cli -lj Device.LCMSampleApp.? | sed '/^$/d'"
-  [{"Device.LCMSampleApp.":{"NumberOfDummyMultiInstances":0,"DummyGlobalString":"","DummyGlobalInt":0}}]
+  [{"Device.LCMSampleApp.":{"NumberOfDummyMultiInstances":"0","DummyGlobalString":"","DummyGlobalInt":"0"}}]
 
 Stop the container and check its status:
 
@@ -185,12 +185,12 @@ Check that Device.USPServices.Trust model is filled on USP bus after update:
 Check that Device.UnixDomainSockets.Authentication model is filled on USP bus after update:
 
   $ R "usp-cli -lj 'Device.UnixDomainSockets.Authentication.[EndpointID==\"${CTR_ENDPOINTID}\"].?' | sed '/^$/d'"
-  [{"Device.UnixDomainSockets.Authentication.*.":{"Enable":true,"Password":"*","EndpointID":"*"}}] (glob)
+  [{"Device.UnixDomainSockets.Authentication.*.":{"Enable":"true","Password":"*","EndpointID":"*"}}] (glob)
 
 Check that service model is accessible on USP bus after update:
 
   $ R "usp-cli -lj Device.LCMSampleApp.? | sed '/^$/d'"
-  [{"Device.LCMSampleApp.":{"NumberOfDummyMultiInstances":0,"DummyGlobalString":"","DummyGlobalInt":0}}]
+  [{"Device.LCMSampleApp.":{"NumberOfDummyMultiInstances":"0","DummyGlobalString":"","DummyGlobalInt":"0"}}]
 
 Uninstall the container and check everything is cleaned:
 
