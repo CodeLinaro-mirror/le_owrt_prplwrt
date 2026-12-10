@@ -59,6 +59,8 @@ packages:
   - mod-dnssd-advertisement
   - mod-fw-amx
   - mod-fw-host
+  - mod-keystore-file
+  - mod-keystore-pkcs11
   - mod-logical-api
   - mod-lua-amx
   - mod-network-selector

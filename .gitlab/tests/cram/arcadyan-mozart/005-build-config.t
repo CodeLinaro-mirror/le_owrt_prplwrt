@@ -396,6 +396,8 @@ Assure expected build configuration (PCF-1413):
   CONFIG_PACKAGE_mod-fw-amx=y
   CONFIG_PACKAGE_mod-fw-host=y
   CONFIG_PACKAGE_mod-httpaccess-lighttpd=y
+  CONFIG_PACKAGE_mod-keystore-file=y
+  CONFIG_PACKAGE_mod-keystore-pkcs11=y
   CONFIG_PACKAGE_mod-logical-api=y
   CONFIG_PACKAGE_mod-lua-amx=y
   CONFIG_PACKAGE_mod-netmodel=y
