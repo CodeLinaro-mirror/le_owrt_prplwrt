@@ -846,38 +846,38 @@ check_default_ap_mldunit() {
 
     if echo "$vendor_output" | grep -q "Qualcomm"; then
       check_output get_ap_mldunit -- \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=0' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=0' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=0' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=2' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=2' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=2'
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="0"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="0"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="0"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="2"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="2"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="2"'
     elif echo "$vendor_output" | grep -qE "MaxLinear"; then
       # Actually MLDUnits are not set on OSPv2
       check_output get_ap_mldunit -- \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=-1'
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="-1"'
     elif is_mediatek_platform; then
       check_output get_ap_mldunit -- \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=0' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=0' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=0' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=1' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=2' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=2' \
-        'Device.WiFi.SSID.[0-9]+.MLDUnit=2'
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="0"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="0"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="0"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="1"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="2"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="2"' \
+        'Device.WiFi.SSID.[0-9]+.MLDUnit="2"'
     else
         echo "check_default_ap_mldunit: unknown platform"
         R logger -t cram "check_default_ap_mldunit: unknown platform ${vendor_output}"
@@ -989,21 +989,21 @@ testbed_set_wifi_defaults() {
 
   # Set AutoChannelEnable=0 on all Device.WiFi.Radio. interfaces:
   check_output wifi_dm "Radio.*.AutoChannelEnable=0" -- \
-    'Device.WiFi.Radio.1.AutoChannelEnable=0' \
-    'Device.WiFi.Radio.2.AutoChannelEnable=0' \
-    'Device.WiFi.Radio.3.AutoChannelEnable=0'
+    'Device.WiFi.Radio.1.AutoChannelEnable="false"' \
+    'Device.WiFi.Radio.2.AutoChannelEnable="false"' \
+    'Device.WiFi.Radio.3.AutoChannelEnable="false"'
 
   # Set 2.4GHz radio channel to 1
   check_output wifi_dm "Radio.[OperatingFrequencyBand==\"2.4GHz\"].Channel=1" -- \
-    'Device.WiFi.Radio.1.Channel=1'
+    'Device.WiFi.Radio.1.Channel="1"'
 
   # Set 5GHz radio channel to 36 (non DFS)
   check_output wifi_dm "Radio.[OperatingFrequencyBand==\"5GHz\"].Channel=36" -- \
-    'Device.WiFi.Radio.2.Channel=36'
+    'Device.WiFi.Radio.2.Channel="36"'
 
   # Set 6GHz radio channel to 37
   check_output wifi_dm "Radio.[OperatingFrequencyBand==\"6GHz\"].Channel=37" -- \
-    'Device.WiFi.Radio.3.Channel=37'
+    'Device.WiFi.Radio.3.Channel="37"'
 
   # Set default MLDUnitSetting
   check_output wifi_dm "Radio.*.IEEE80211be.MLDUnitSetting='Required'" "WiFi." "ba-cli" "protected" -- \
