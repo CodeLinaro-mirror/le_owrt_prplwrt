@@ -146,13 +146,13 @@ Restore defaults:
 Disable vaps:
 
   $ wifi_dm "AccessPoint.1.Enable=0"
-  Device.WiFi.AccessPoint.1.Enable=0
+  Device.WiFi.AccessPoint.1.Enable="false"
 
   $ wifi_dm "AccessPoint.3.Enable=0"
-  Device.WiFi.AccessPoint.3.Enable=0
+  Device.WiFi.AccessPoint.3.Enable="false"
 
   $ wifi_dm "AccessPoint.5.Enable=0"
-  Device.WiFi.AccessPoint.5.Enable=0
+  Device.WiFi.AccessPoint.5.Enable="false"
 
   $ sleep 10
 

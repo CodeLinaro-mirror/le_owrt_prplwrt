@@ -11,7 +11,7 @@ Set AutoChannelEnable=0 on all Device.WiFi.Radio. interfaces:
 Set channel to a non DFS one:
 
   $ R "usp-cli -j -l Device.WiFi.Radio.2.Channel=36 | sed '/^$/d'"
-  [{"Device.WiFi.Radio.2.":{"Channel":36}}]
+  [{"Device.WiFi.Radio.2.":{"Channel":"36"}}]
 
   $ sleep 5
 
