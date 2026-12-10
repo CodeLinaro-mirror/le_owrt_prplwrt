@@ -18,16 +18,16 @@ Check default configuration:
   No data found
 
   $ wifi_dm "EndPoint.1.SSIDReference+.MLDUnit?0"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ wifi_dm "EndPoint.2.SSIDReference+.MLDUnit?0"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ wifi_dm "EndPoint.3.SSIDReference+.MLDUnit?0"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ wifi_dm "bSTAMLDMaxLinks?"
-  Device.WiFi.bSTAMLDMaxLinks=3
+  Device.WiFi.bSTAMLDMaxLinks="3"
 
   $ wifi_dm "Radio.*.Capabilities.WiFi7STARole.?" "WiFi." "ba-cli"
   WiFi.Radio.1.Capabilities.WiFi7STARole.EMLMRSupport=0
@@ -60,13 +60,13 @@ Configure an EP MLD with same MLD unit:
   $ R logger -t cram "Configure bSTAMLD"
 
   $ wifi_dm "EndPoint.1.SSIDReference+.MLDUnit=11"
-  Device.WiFi.SSID.\d+.MLDUnit=11 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="11" (re)
 
   $ wifi_dm "EndPoint.2.SSIDReference+.MLDUnit=11"
-  Device.WiFi.SSID.\d+.MLDUnit=11 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="11" (re)
 
   $ wifi_dm "EndPoint.3.SSIDReference+.MLDUnit=11"
-  Device.WiFi.SSID.\d+.MLDUnit=11 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="11" (re)
 
   $ sleep 5
 
@@ -112,9 +112,9 @@ Enable all EPs:
   $ R logger -t cram "Enable all EndPoints"
 
   $ wifi_dm "EndPoint.*.Enable=1"
-  Device.WiFi.EndPoint.1.Enable=1
-  Device.WiFi.EndPoint.2.Enable=1
-  Device.WiFi.EndPoint.3.Enable=1
+  Device.WiFi.EndPoint.1.Enable="true"
+  Device.WiFi.EndPoint.2.Enable="true"
+  Device.WiFi.EndPoint.3.Enable="true"
 
   $ sleep 5
 
@@ -173,7 +173,7 @@ Check if 3 bands are used in frequencies list:
   $ R logger -t cram "Unset MLDUnit on 6GHz EP"
 
   $ wifi_dm "EndPoint.3.SSIDReference+.MLDUnit=-1"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ sleep 5
 
@@ -253,7 +253,7 @@ Check bSTAMLD (shouldn't change):
   $ R logger -t cram "Unset MLDUnit on 5GHz EP"
 
   $ wifi_dm "EndPoint.2.SSIDReference+.MLDUnit=-1"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ sleep 5
 
@@ -349,13 +349,13 @@ Check bSTAMLD (shouldn't change):
   $ R logger -t cram "Set new MLDUnit on all EPs"
 
   $ wifi_dm "EndPoint.1.SSIDReference+.MLDUnit=22"
-  Device.WiFi.SSID.\d+.MLDUnit=22 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="22" (re)
 
   $ wifi_dm "EndPoint.2.SSIDReference+.MLDUnit=22"
-  Device.WiFi.SSID.\d+.MLDUnit=22 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="22" (re)
 
   $ wifi_dm "EndPoint.3.SSIDReference+.MLDUnit=22"
-  Device.WiFi.SSID.\d+.MLDUnit=22 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="22" (re)
 
 Check bSTAMLD DM:
 
