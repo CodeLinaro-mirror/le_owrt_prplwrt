@@ -390,7 +390,7 @@ Check that ubus has expected datamodels available:
   Security.CSR
   Security.Certificate
   Security.ClientCertificateDefault
-  Security.Storage
+  Security.X_PRPLWARE-COM_Storage
   SoftwareModules
   SoftwareModules.Config
   SoftwareModules.Config.Repository

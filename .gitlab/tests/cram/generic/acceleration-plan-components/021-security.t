@@ -181,6 +181,19 @@ Configure MQTT Broker with PKCS11:
   $ R "ba-cli 'MQTTBroker.set_trace_zone(zone = imtp, level = 500)'" > /dev/null
   $ R "ba-cli 'MQTTBroker.set_trace_zone(zone = mqttbroker, level = 500)'" > /dev/null
 
+Backup current MQTT Broker secure parameters (values are kept as printed by ba-cli, quotes included):
+
+  $ MQTT_GET() { R "ba-cli 'MQTTBroker.Broker.secure.$1?'" | grep "$1=" | head -1 | sed 's/^[^=]*=//'; }
+  $ MQTT_SET() { R "ba-cli 'MQTTBroker.Broker.secure.$1=$2'" > /dev/null; }
+  $ BKP_ENABLE=$(MQTT_GET Enable)
+  $ BKP_INTERFACE=$(MQTT_GET Interface)
+  $ BKP_TLS_ENGINE=$(MQTT_GET TlsEngine)
+  $ BKP_TLS_ENGINE_ID=$(MQTT_GET TlsEngineId)
+  $ BKP_CA_FILE=$(MQTT_GET CAFile)
+  $ BKP_CIPHERS=$(MQTT_GET Ciphers)
+  $ BKP_REQUIRE_CERT=$(MQTT_GET RequireCertificate)
+  $ BKP_CERTIFICATE=$(MQTT_GET Certificate)
+
   $ R "ba-cli 'MQTTBroker.Broker.secure.Enable=0'" > /dev/null
 
   $ R "ba-cli 'MQTTBroker.Broker.secure.Interface=\"Device.IP.Interface.1.\"'" > /dev/null
@@ -307,6 +320,18 @@ Verify token deleted:
 
   $ R "softhsm2-util --show-slots 2>&1 | grep 'Token_cram_test' > /dev/null && echo 'Token still exists' || echo 'Token deleted'"
   Token deleted
+
+Restore the original MQTT Broker secure parameters (Enable goes last so the broker starts with the final config):
+
+  $ MQTT_SET Enable 0
+  $ MQTT_SET Interface "$BKP_INTERFACE"
+  $ MQTT_SET TlsEngine "$BKP_TLS_ENGINE"
+  $ MQTT_SET TlsEngineId "$BKP_TLS_ENGINE_ID"
+  $ MQTT_SET CAFile "$BKP_CA_FILE"
+  $ MQTT_SET Ciphers "$BKP_CIPHERS"
+  $ MQTT_SET RequireCertificate "$BKP_REQUIRE_CERT"
+  $ MQTT_SET Certificate "$BKP_CERTIFICATE"
+  $ MQTT_SET Enable "$BKP_ENABLE"
 
 Revert trace level:
 
