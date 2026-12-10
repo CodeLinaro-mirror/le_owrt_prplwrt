@@ -27,12 +27,12 @@ Now enable the interface
   $ R "ba-cli 'WireGuard.Tunnel.t1.Interface.i1.Enable=1'" > /dev/null 2>&1
   $ R "ba-cli 'WireGuard.Tunnel.t1.Enable=1'" > /dev/null 2>&1
   $ R "ba-cli 'WireGuard.Tunnel.t1.Interface.i1.Status?'" | sed -ne 2p
-  WireGuard.Tunnel.*.Interface.1.Status="Unknown" (glob)
+  WireGuard.Tunnel.*.Interface.1.Status="Up" (glob)
 
 Verify status in NetModel:
 
   $ R "ba-cli 'NetModel.Intf.[Name ~= \""$WGIFACE"\"].Status_ext?'" | grep -v '>' | grep -F 'Status_ext='
-  NetModel.Intf.*.Status_ext="Unknown" (glob)
+  NetModel.Intf.*.Status_ext="Up" (glob)
 
 Cleanup:
 
