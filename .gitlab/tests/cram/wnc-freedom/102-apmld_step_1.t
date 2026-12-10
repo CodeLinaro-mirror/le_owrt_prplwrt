@@ -14,252 +14,252 @@ Check APMLD default configuration:
 
   $ R logger -t cram "Check default configuration"
   $ wifi_dm "APMLDMaxLinks?"
-  Device.WiFi.APMLDMaxLinks=\d+ (re)
+  Device.WiFi.APMLDMaxLinks="\d+" (re)
 
   $ R logger -t cram "Check default configuration"
   $ wifi_dm "MaxNumMLDs?"
-  Device.WiFi.MaxNumMLDs=\d+ (re)
+  Device.WiFi.MaxNumMLDs="\d+" (re)
 
   $ wifi_dm "APMLD.?" | LC_ALL=C sort
-  Device.WiFi.APMLD.1.APMLDConfig.EMLMREnabled=0
-  Device.WiFi.APMLD.1.APMLDConfig.EMLSREnabled=1
-  Device.WiFi.APMLD.1.APMLDConfig.NSTREnabled=1
-  Device.WiFi.APMLD.1.APMLDConfig.STREnabled=1
-  Device.WiFi.APMLD.1.AffiliatedAPNumberOfEntries=0
-  Device.WiFi.APMLD.1.MLDID=0
+  Device.WiFi.APMLD.1.APMLDConfig.EMLMREnabled="false"
+  Device.WiFi.APMLD.1.APMLDConfig.EMLSREnabled="true"
+  Device.WiFi.APMLD.1.APMLDConfig.NSTREnabled="true"
+  Device.WiFi.APMLD.1.APMLDConfig.STREnabled="true"
+  Device.WiFi.APMLD.1.AffiliatedAPNumberOfEntries="0"
+  Device.WiFi.APMLD.1.MLDID="0"
   Device.WiFi.APMLD.1.MLDMACAddress=""
   Device.WiFi.APMLD.1.TIDLinkMap.1.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.1.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.1.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.1.TID=0
+  Device.WiFi.APMLD.1.TIDLinkMap.1.TID="0"
   Device.WiFi.APMLD.1.TIDLinkMap.10.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.10.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.10.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.10.TID=1
+  Device.WiFi.APMLD.1.TIDLinkMap.10.TID="1"
   Device.WiFi.APMLD.1.TIDLinkMap.11.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.11.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.11.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.11.TID=2
+  Device.WiFi.APMLD.1.TIDLinkMap.11.TID="2"
   Device.WiFi.APMLD.1.TIDLinkMap.12.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.12.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.12.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.12.TID=3
+  Device.WiFi.APMLD.1.TIDLinkMap.12.TID="3"
   Device.WiFi.APMLD.1.TIDLinkMap.13.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.13.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.13.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.13.TID=4
+  Device.WiFi.APMLD.1.TIDLinkMap.13.TID="4"
   Device.WiFi.APMLD.1.TIDLinkMap.14.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.14.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.14.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.14.TID=5
+  Device.WiFi.APMLD.1.TIDLinkMap.14.TID="5"
   Device.WiFi.APMLD.1.TIDLinkMap.15.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.15.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.15.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.15.TID=6
+  Device.WiFi.APMLD.1.TIDLinkMap.15.TID="6"
   Device.WiFi.APMLD.1.TIDLinkMap.16.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.16.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.16.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.16.TID=7
+  Device.WiFi.APMLD.1.TIDLinkMap.16.TID="7"
   Device.WiFi.APMLD.1.TIDLinkMap.2.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.2.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.2.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.2.TID=1
+  Device.WiFi.APMLD.1.TIDLinkMap.2.TID="1"
   Device.WiFi.APMLD.1.TIDLinkMap.3.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.3.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.3.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.3.TID=2
+  Device.WiFi.APMLD.1.TIDLinkMap.3.TID="2"
   Device.WiFi.APMLD.1.TIDLinkMap.4.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.4.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.4.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.4.TID=3
+  Device.WiFi.APMLD.1.TIDLinkMap.4.TID="3"
   Device.WiFi.APMLD.1.TIDLinkMap.5.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.5.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.5.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.5.TID=4
+  Device.WiFi.APMLD.1.TIDLinkMap.5.TID="4"
   Device.WiFi.APMLD.1.TIDLinkMap.6.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.6.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.6.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.6.TID=5
+  Device.WiFi.APMLD.1.TIDLinkMap.6.TID="5"
   Device.WiFi.APMLD.1.TIDLinkMap.7.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.7.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.7.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.7.TID=6
+  Device.WiFi.APMLD.1.TIDLinkMap.7.TID="6"
   Device.WiFi.APMLD.1.TIDLinkMap.8.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.8.Direction="Up"
   Device.WiFi.APMLD.1.TIDLinkMap.8.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.8.TID=7
+  Device.WiFi.APMLD.1.TIDLinkMap.8.TID="7"
   Device.WiFi.APMLD.1.TIDLinkMap.9.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.1.TIDLinkMap.9.Direction="Down"
   Device.WiFi.APMLD.1.TIDLinkMap.9.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMap.9.TID=0
-  Device.WiFi.APMLD.1.TIDLinkMapConfig.AdvertisedExpectedDuration=300
+  Device.WiFi.APMLD.1.TIDLinkMap.9.TID="0"
+  Device.WiFi.APMLD.1.TIDLinkMapConfig.AdvertisedExpectedDuration="300"
   Device.WiFi.APMLD.1.TIDLinkMapConfig.AdvertisedLinkMapFrequencyBands=""
-  Device.WiFi.APMLD.1.TIDLinkMapConfig.AdvertisedMapSwitchTime=100
+  Device.WiFi.APMLD.1.TIDLinkMapConfig.AdvertisedMapSwitchTime="100"
   Device.WiFi.APMLD.1.TIDLinkMapConfig.Mode="Advertised"
-  Device.WiFi.APMLD.2.APMLDConfig.EMLMREnabled=0
-  Device.WiFi.APMLD.2.APMLDConfig.EMLSREnabled=1
-  Device.WiFi.APMLD.2.APMLDConfig.NSTREnabled=1
-  Device.WiFi.APMLD.2.APMLDConfig.STREnabled=1
-  Device.WiFi.APMLD.2.AffiliatedAPNumberOfEntries=0
-  Device.WiFi.APMLD.2.MLDID=1
+  Device.WiFi.APMLD.2.APMLDConfig.EMLMREnabled="false"
+  Device.WiFi.APMLD.2.APMLDConfig.EMLSREnabled="true"
+  Device.WiFi.APMLD.2.APMLDConfig.NSTREnabled="true"
+  Device.WiFi.APMLD.2.APMLDConfig.STREnabled="true"
+  Device.WiFi.APMLD.2.AffiliatedAPNumberOfEntries="0"
+  Device.WiFi.APMLD.2.MLDID="1"
   Device.WiFi.APMLD.2.MLDMACAddress=""
   Device.WiFi.APMLD.2.TIDLinkMap.1.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.1.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.1.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.1.TID=0
+  Device.WiFi.APMLD.2.TIDLinkMap.1.TID="0"
   Device.WiFi.APMLD.2.TIDLinkMap.10.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.10.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.10.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.10.TID=1
+  Device.WiFi.APMLD.2.TIDLinkMap.10.TID="1"
   Device.WiFi.APMLD.2.TIDLinkMap.11.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.11.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.11.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.11.TID=2
+  Device.WiFi.APMLD.2.TIDLinkMap.11.TID="2"
   Device.WiFi.APMLD.2.TIDLinkMap.12.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.12.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.12.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.12.TID=3
+  Device.WiFi.APMLD.2.TIDLinkMap.12.TID="3"
   Device.WiFi.APMLD.2.TIDLinkMap.13.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.13.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.13.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.13.TID=4
+  Device.WiFi.APMLD.2.TIDLinkMap.13.TID="4"
   Device.WiFi.APMLD.2.TIDLinkMap.14.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.14.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.14.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.14.TID=5
+  Device.WiFi.APMLD.2.TIDLinkMap.14.TID="5"
   Device.WiFi.APMLD.2.TIDLinkMap.15.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.15.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.15.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.15.TID=6
+  Device.WiFi.APMLD.2.TIDLinkMap.15.TID="6"
   Device.WiFi.APMLD.2.TIDLinkMap.16.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.16.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.16.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.16.TID=7
+  Device.WiFi.APMLD.2.TIDLinkMap.16.TID="7"
   Device.WiFi.APMLD.2.TIDLinkMap.2.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.2.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.2.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.2.TID=1
+  Device.WiFi.APMLD.2.TIDLinkMap.2.TID="1"
   Device.WiFi.APMLD.2.TIDLinkMap.3.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.3.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.3.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.3.TID=2
+  Device.WiFi.APMLD.2.TIDLinkMap.3.TID="2"
   Device.WiFi.APMLD.2.TIDLinkMap.4.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.4.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.4.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.4.TID=3
+  Device.WiFi.APMLD.2.TIDLinkMap.4.TID="3"
   Device.WiFi.APMLD.2.TIDLinkMap.5.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.5.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.5.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.5.TID=4
+  Device.WiFi.APMLD.2.TIDLinkMap.5.TID="4"
   Device.WiFi.APMLD.2.TIDLinkMap.6.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.6.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.6.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.6.TID=5
+  Device.WiFi.APMLD.2.TIDLinkMap.6.TID="5"
   Device.WiFi.APMLD.2.TIDLinkMap.7.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.7.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.7.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.7.TID=6
+  Device.WiFi.APMLD.2.TIDLinkMap.7.TID="6"
   Device.WiFi.APMLD.2.TIDLinkMap.8.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.8.Direction="Up"
   Device.WiFi.APMLD.2.TIDLinkMap.8.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.8.TID=7
+  Device.WiFi.APMLD.2.TIDLinkMap.8.TID="7"
   Device.WiFi.APMLD.2.TIDLinkMap.9.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.2.TIDLinkMap.9.Direction="Down"
   Device.WiFi.APMLD.2.TIDLinkMap.9.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMap.9.TID=0
-  Device.WiFi.APMLD.2.TIDLinkMapConfig.AdvertisedExpectedDuration=300
+  Device.WiFi.APMLD.2.TIDLinkMap.9.TID="0"
+  Device.WiFi.APMLD.2.TIDLinkMapConfig.AdvertisedExpectedDuration="300"
   Device.WiFi.APMLD.2.TIDLinkMapConfig.AdvertisedLinkMapFrequencyBands=""
-  Device.WiFi.APMLD.2.TIDLinkMapConfig.AdvertisedMapSwitchTime=100
+  Device.WiFi.APMLD.2.TIDLinkMapConfig.AdvertisedMapSwitchTime="100"
   Device.WiFi.APMLD.2.TIDLinkMapConfig.Mode="Advertised"
-  Device.WiFi.APMLD.3.APMLDConfig.EMLMREnabled=0
-  Device.WiFi.APMLD.3.APMLDConfig.EMLSREnabled=1
-  Device.WiFi.APMLD.3.APMLDConfig.NSTREnabled=1
-  Device.WiFi.APMLD.3.APMLDConfig.STREnabled=1
-  Device.WiFi.APMLD.3.AffiliatedAPNumberOfEntries=0
-  Device.WiFi.APMLD.3.MLDID=2
+  Device.WiFi.APMLD.3.APMLDConfig.EMLMREnabled="false"
+  Device.WiFi.APMLD.3.APMLDConfig.EMLSREnabled="true"
+  Device.WiFi.APMLD.3.APMLDConfig.NSTREnabled="true"
+  Device.WiFi.APMLD.3.APMLDConfig.STREnabled="true"
+  Device.WiFi.APMLD.3.AffiliatedAPNumberOfEntries="0"
+  Device.WiFi.APMLD.3.MLDID="2"
   Device.WiFi.APMLD.3.MLDMACAddress=""
   Device.WiFi.APMLD.3.TIDLinkMap.1.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.1.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.1.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.1.TID=0
+  Device.WiFi.APMLD.3.TIDLinkMap.1.TID="0"
   Device.WiFi.APMLD.3.TIDLinkMap.10.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.10.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.10.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.10.TID=1
+  Device.WiFi.APMLD.3.TIDLinkMap.10.TID="1"
   Device.WiFi.APMLD.3.TIDLinkMap.11.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.11.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.11.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.11.TID=2
+  Device.WiFi.APMLD.3.TIDLinkMap.11.TID="2"
   Device.WiFi.APMLD.3.TIDLinkMap.12.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.12.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.12.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.12.TID=3
+  Device.WiFi.APMLD.3.TIDLinkMap.12.TID="3"
   Device.WiFi.APMLD.3.TIDLinkMap.13.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.13.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.13.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.13.TID=4
+  Device.WiFi.APMLD.3.TIDLinkMap.13.TID="4"
   Device.WiFi.APMLD.3.TIDLinkMap.14.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.14.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.14.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.14.TID=5
+  Device.WiFi.APMLD.3.TIDLinkMap.14.TID="5"
   Device.WiFi.APMLD.3.TIDLinkMap.15.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.15.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.15.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.15.TID=6
+  Device.WiFi.APMLD.3.TIDLinkMap.15.TID="6"
   Device.WiFi.APMLD.3.TIDLinkMap.16.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.16.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.16.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.16.TID=7
+  Device.WiFi.APMLD.3.TIDLinkMap.16.TID="7"
   Device.WiFi.APMLD.3.TIDLinkMap.2.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.2.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.2.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.2.TID=1
+  Device.WiFi.APMLD.3.TIDLinkMap.2.TID="1"
   Device.WiFi.APMLD.3.TIDLinkMap.3.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.3.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.3.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.3.TID=2
+  Device.WiFi.APMLD.3.TIDLinkMap.3.TID="2"
   Device.WiFi.APMLD.3.TIDLinkMap.4.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.4.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.4.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.4.TID=3
+  Device.WiFi.APMLD.3.TIDLinkMap.4.TID="3"
   Device.WiFi.APMLD.3.TIDLinkMap.5.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.5.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.5.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.5.TID=4
+  Device.WiFi.APMLD.3.TIDLinkMap.5.TID="4"
   Device.WiFi.APMLD.3.TIDLinkMap.6.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.6.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.6.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.6.TID=5
+  Device.WiFi.APMLD.3.TIDLinkMap.6.TID="5"
   Device.WiFi.APMLD.3.TIDLinkMap.7.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.7.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.7.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.7.TID=6
+  Device.WiFi.APMLD.3.TIDLinkMap.7.TID="6"
   Device.WiFi.APMLD.3.TIDLinkMap.8.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.8.Direction="Up"
   Device.WiFi.APMLD.3.TIDLinkMap.8.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.8.TID=7
+  Device.WiFi.APMLD.3.TIDLinkMap.8.TID="7"
   Device.WiFi.APMLD.3.TIDLinkMap.9.BSSID="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" (re)
   Device.WiFi.APMLD.3.TIDLinkMap.9.Direction="Down"
   Device.WiFi.APMLD.3.TIDLinkMap.9.LinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMap.9.TID=0
-  Device.WiFi.APMLD.3.TIDLinkMapConfig.AdvertisedExpectedDuration=300
+  Device.WiFi.APMLD.3.TIDLinkMap.9.TID="0"
+  Device.WiFi.APMLD.3.TIDLinkMapConfig.AdvertisedExpectedDuration="300"
   Device.WiFi.APMLD.3.TIDLinkMapConfig.AdvertisedLinkMapFrequencyBands=""
-  Device.WiFi.APMLD.3.TIDLinkMapConfig.AdvertisedMapSwitchTime=100
+  Device.WiFi.APMLD.3.TIDLinkMapConfig.AdvertisedMapSwitchTime="100"
   Device.WiFi.APMLD.3.TIDLinkMapConfig.Mode="Advertised"
 
 Configure radio and enable all AccessPoints:
 
   $ R logger -t cram "Enable all vaps"
   $ wifi_dm "AccessPoint.*.Enable=1"
-  Device.WiFi.AccessPoint.1.Enable=1
-  Device.WiFi.AccessPoint.2.Enable=1
-  Device.WiFi.AccessPoint.3.Enable=1
-  Device.WiFi.AccessPoint.4.Enable=1
-  Device.WiFi.AccessPoint.5.Enable=1
-  Device.WiFi.AccessPoint.6.Enable=1
-  Device.WiFi.AccessPoint.7.Enable=1
-  Device.WiFi.AccessPoint.8.Enable=1
-  Device.WiFi.AccessPoint.9.Enable=1
+  Device.WiFi.AccessPoint.1.Enable="true"
+  Device.WiFi.AccessPoint.2.Enable="true"
+  Device.WiFi.AccessPoint.3.Enable="true"
+  Device.WiFi.AccessPoint.4.Enable="true"
+  Device.WiFi.AccessPoint.5.Enable="true"
+  Device.WiFi.AccessPoint.6.Enable="true"
+  Device.WiFi.AccessPoint.7.Enable="true"
+  Device.WiFi.AccessPoint.8.Enable="true"
+  Device.WiFi.AccessPoint.9.Enable="true"
 
   $ sleep 10
 
@@ -324,15 +324,15 @@ Read all link IDs (3 links per MLD):
 (LinkID values do not matter, uniqueness will be checked implicitly later)
 
   $ wifi_dm "APMLD.*.AffiliatedAP.*.LinkID?"
-  Device.WiFi.APMLD.1.AffiliatedAP.1.LinkID=\d+ (re)
-  Device.WiFi.APMLD.1.AffiliatedAP.2.LinkID=\d+ (re)
-  Device.WiFi.APMLD.1.AffiliatedAP.3.LinkID=\d+ (re)
-  Device.WiFi.APMLD.2.AffiliatedAP.1.LinkID=\d+ (re)
-  Device.WiFi.APMLD.2.AffiliatedAP.2.LinkID=\d+ (re)
-  Device.WiFi.APMLD.2.AffiliatedAP.3.LinkID=\d+ (re)
-  Device.WiFi.APMLD.3.AffiliatedAP.1.LinkID=\d+ (re)
-  Device.WiFi.APMLD.3.AffiliatedAP.2.LinkID=\d+ (re)
-  Device.WiFi.APMLD.3.AffiliatedAP.3.LinkID=\d+ (re)
+  Device.WiFi.APMLD.1.AffiliatedAP.1.LinkID="\d+" (re)
+  Device.WiFi.APMLD.1.AffiliatedAP.2.LinkID="\d+" (re)
+  Device.WiFi.APMLD.1.AffiliatedAP.3.LinkID="\d+" (re)
+  Device.WiFi.APMLD.2.AffiliatedAP.1.LinkID="\d+" (re)
+  Device.WiFi.APMLD.2.AffiliatedAP.2.LinkID="\d+" (re)
+  Device.WiFi.APMLD.2.AffiliatedAP.3.LinkID="\d+" (re)
+  Device.WiFi.APMLD.3.AffiliatedAP.1.LinkID="\d+" (re)
+  Device.WiFi.APMLD.3.AffiliatedAP.2.LinkID="\d+" (re)
+  Device.WiFi.APMLD.3.AffiliatedAP.3.LinkID="\d+" (re)
 
 Read AffiliatedAP MAC addresses from iw (private):
 
@@ -421,7 +421,7 @@ Remove AP1 (private) from its APMLD:
 
   $ R logger -t cram "Remove AP1 from its APMLD"
   $ wifi_dm "AccessPoint.1.SSIDReference+.MLDUnit=-1"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ sleep 10
 
@@ -444,8 +444,8 @@ Read AffiliatedAP MAC addresses:
 Check link id of private MLD:
 
   $ wifi_dm "APMLD.[ MLDID == ${private_mldunit} ].AffiliatedAP.*.LinkID?"
-  Device.WiFi.APMLD.1.AffiliatedAP.1.LinkID=0
-  Device.WiFi.APMLD.1.AffiliatedAP.2.LinkID=1
+  Device.WiFi.APMLD.1.AffiliatedAP.1.LinkID="0"
+  Device.WiFi.APMLD.1.AffiliatedAP.2.LinkID="1"
 
 Check wpacltrl socket file: update of main link interface
 AP1 (wlan2.1) was the primary link, private MLD should have now another main
@@ -490,7 +490,7 @@ Move back AP1 to its previous APMLD:
 
   $ R logger -t cram "Move back AP1 to its previous APMLD"
   $ wifi_dm "AccessPoint.1.SSIDReference+.MLDUnit=${private_mldunit}"
-  Device.WiFi.SSID.\d+.MLDUnit=0 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="0" (re)
 
   $ sleep 10
 

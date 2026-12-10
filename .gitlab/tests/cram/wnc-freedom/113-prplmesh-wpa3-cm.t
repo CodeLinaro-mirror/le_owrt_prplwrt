@@ -74,13 +74,13 @@ Sleep a bit longer than WiFiManager CONFIG_RENEW_TIMEOUT{3000}; [ms]
   $ sleep 5
 
   $ wifi_dm "AccessPoint.1.Enable?"
-  Device.WiFi.AccessPoint.1.Enable=1
+  Device.WiFi.AccessPoint.1.Enable="true"
 
   $ wifi_dm "AccessPoint.3.Enable?"
-  Device.WiFi.AccessPoint.3.Enable=1
+  Device.WiFi.AccessPoint.3.Enable="true"
 
   $ wifi_dm "AccessPoint.5.Enable?"
-  Device.WiFi.AccessPoint.5.Enable=1
+  Device.WiFi.AccessPoint.5.Enable="true"
 
   $ wifi_dm "AccessPoint.1.Security.ModeEnabled?"
   Device.WiFi.AccessPoint.1.Security.ModeEnabled="WPA3-Personal-Compatibility"
