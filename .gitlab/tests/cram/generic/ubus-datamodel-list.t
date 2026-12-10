@@ -464,6 +464,7 @@ Check that ubus has expected datamodels available:
   WiFi.AutoCommitMgr
   WiFi.AutoNeighbourAddition
   WiFi.Config
+  WiFi.DPPRelay
   WiFi.DaemonMgt
   WiFi.DaemonMgt.Daemon
   WiFi.EndPoint
