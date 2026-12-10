@@ -22,13 +22,13 @@ Configure radio:
   Device.WiFi.Radio.\d+.OperatingChannelBandwidth="160MHz" (re)
 
   $ wifi_dm_radio_band 2 "Channel=1"
-  Device.WiFi.Radio.\d+.Channel=1 (re)
+  Device.WiFi.Radio.\d+.Channel="1" (re)
 
   $ wifi_dm_radio_band 5 "Channel=36"
-  Device.WiFi.Radio.\d+.Channel=36 (re)
+  Device.WiFi.Radio.\d+.Channel="36" (re)
 
   $ wifi_dm_radio_band 6 "Channel=37"
-  Device.WiFi.Radio.\d+.Channel=37 (re)
+  Device.WiFi.Radio.\d+.Channel="37" (re)
 
   $ wifi_dm "Radio.*.OperatingStandardsFormat=\"Legacy\"" "WiFi." "ba-cli"
   WiFi.Radio.1.OperatingStandardsFormat="Legacy"
@@ -43,13 +43,13 @@ Configure radio:
 Enable private vaps radios:
 
   $ wifi_dm "AccessPoint.1.Enable=1"
-  Device.WiFi.AccessPoint.1.Enable=1
+  Device.WiFi.AccessPoint.1.Enable="true"
 
   $ wifi_dm "AccessPoint.3.Enable=1"
-  Device.WiFi.AccessPoint.3.Enable=1
+  Device.WiFi.AccessPoint.3.Enable="true"
 
   $ wifi_dm "AccessPoint.5.Enable=1"
-  Device.WiFi.AccessPoint.5.Enable=1
+  Device.WiFi.AccessPoint.5.Enable="true"
 
   $ sleep 10
 

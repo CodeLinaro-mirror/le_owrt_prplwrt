@@ -12,9 +12,9 @@ Create R alias:
   $ R logger -t cram "Disable all EndPoints before disabling UseNeighborProfile"
 
   $ wifi_dm "EndPoint.*.Enable=0"
-  Device.WiFi.EndPoint.1.Enable=0
-  Device.WiFi.EndPoint.2.Enable=0
-  Device.WiFi.EndPoint.3.Enable=0
+  Device.WiFi.EndPoint.1.Enable="false"
+  Device.WiFi.EndPoint.2.Enable="false"
+  Device.WiFi.EndPoint.3.Enable="false"
 
   $ sleep 5
 
@@ -35,13 +35,13 @@ Configure an EP MLD with same MLD unit:
   $ R logger -t cram "Configure bSTAMLD with 3 Links"
 
   $ wifi_dm "EndPoint.1.SSIDReference+.MLDUnit=11"
-  Device.WiFi.SSID.\d+.MLDUnit=11 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="11" (re)
 
   $ wifi_dm "EndPoint.2.SSIDReference+.MLDUnit=11"
-  Device.WiFi.SSID.\d+.MLDUnit=11 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="11" (re)
 
   $ wifi_dm "EndPoint.3.SSIDReference+.MLDUnit=11"
-  Device.WiFi.SSID.\d+.MLDUnit=11 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="11" (re)
 
 Create EP2 and EP3 profiles:
 
@@ -94,9 +94,9 @@ Enable all EPs:
   $ R logger -t cram "Enable again all EndPoints"
 
   $ wifi_dm "EndPoint.*.Enable=1"
-  Device.WiFi.EndPoint.1.Enable=1
-  Device.WiFi.EndPoint.2.Enable=1
-  Device.WiFi.EndPoint.3.Enable=1
+  Device.WiFi.EndPoint.1.Enable="true"
+  Device.WiFi.EndPoint.2.Enable="true"
+  Device.WiFi.EndPoint.3.Enable="true"
 
   $ sleep 5
 
@@ -145,9 +145,9 @@ Check if 3 bands are used in frequencies list:
   $ R logger -t cram "Disable all EndPoints"
 
   $ wifi_dm "EndPoint.*.Enable=0"
-  Device.WiFi.EndPoint.1.Enable=0
-  Device.WiFi.EndPoint.2.Enable=0
-  Device.WiFi.EndPoint.3.Enable=0
+  Device.WiFi.EndPoint.1.Enable="false"
+  Device.WiFi.EndPoint.2.Enable="false"
+  Device.WiFi.EndPoint.3.Enable="false"
 
 Restore defaults:
 
@@ -165,13 +165,13 @@ Assume that the profile created during the test has index 1. Because of the test
   Device.WiFi.EndPoint.3.Profile.\d+. (re)
 
   $ wifi_dm "EndPoint.1.SSIDReference+.MLDUnit=-1"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ wifi_dm "EndPoint.2.SSIDReference+.MLDUnit=-1"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ wifi_dm "EndPoint.3.SSIDReference+.MLDUnit=-1"
-  Device.WiFi.SSID.\d+.MLDUnit=-1 (re)
+  Device.WiFi.SSID.\d+.MLDUnit="-1" (re)
 
   $ wifi_dm "bSTAMLD.1.bSTAMLDConfig.UseNeighborProfile=1" "Device.WiFi." "ba-cli" protected
   Device.WiFi.bSTAMLD.1.bSTAMLDConfig.UseNeighborProfile=1
