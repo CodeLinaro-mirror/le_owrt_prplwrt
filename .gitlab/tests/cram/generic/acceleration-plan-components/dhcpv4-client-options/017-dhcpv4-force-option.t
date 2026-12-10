@@ -17,7 +17,7 @@ Pick test constants:
 
 Create pool option with Force=true:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Option.+{Alias=\"cpe-force-opt\",Enable=1,Tag=${TAG},Value=\"${VALUE_HEX}\",Force=1}'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Option.+{Alias=\"cpe-force-opt\",Enable=1,Tag=${TAG},Value=\"${VALUE_HEX}\",Force=1}'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.1\.Option\.[0-9]+\. (re)
   Device\.DHCPv4\.Server\.Pool\.1\.Option\.[0-9]+\.Alias="cpe-force-opt" (re)
   $ sleep 1
@@ -30,9 +30,9 @@ Force=true, tag 42 absent from DHCPREQUEST PRL -> tag must be present in final D
 
 Set Force=false:
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Option.cpe-force-opt.Force=0'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Option.[Alias==\"cpe-force-opt\"].Force=0'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.1\.Option\.[0-9]+\. (re)
-  Device\.DHCPv4\.Server\.Pool\.1\.Option\.[0-9]+\.Force=0 (re)
+  Device\.DHCPv4\.Server\.Pool\.1\.Option\.[0-9]+\.Force=(0|"false") (re)
   $ sleep 1
 
 Force=false, tag 42 absent from DHCPREQUEST PRL -> tag must be absent from final DHCPACK:
@@ -53,7 +53,7 @@ Cleanup:
 
   $ OLD_PID=$(R "netstat -lunp | sed -n 's|.*:67 .* \([0-9]*\)/dnsmasq\$|\1|p' | tr '\n' ' '")
 
-  $ R "ba-cli 'Device.DHCPv4.Server.Pool.lan.Option.cpe-force-opt.-'" | grep -Ev '^(>|$)'
+  $ R "ba-cli 'Device.DHCPv4.Server.Pool.[Alias==\"lan\"].Option.[Alias==\"cpe-force-opt\"].-'" | grep -Ev '^(>|$)'
   Device\.DHCPv4\.Server\.Pool\.1\.Option\.[0-9]+\. (re)
 
 Removing the option restarts dnsmasq again. If the next test probes while the
