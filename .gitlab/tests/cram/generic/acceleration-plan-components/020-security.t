@@ -3,8 +3,11 @@ Create R alias:
   $ alias R="${CRAM_REMOTE_COMMAND:-}"
   $ alias C="${CRAM_REMOTE_COPY:-}"
 
-Backup the state of the system:
+Backup the state of the system, including the saved Security data model:
 
+  $ R "/etc/init.d/tr181-security stop; while pgrep -x tr181-security; do sleep .2; done" > /dev/null 2>&1
+  $ R "mkdir -p /etc/config/tr181-security/odl"
+  $ R "mv /etc/config/tr181-security/odl /etc/config/tr181-security/odl.bak"
   $ R "mkdir -p /etc/config/autocert"
   $ R "mv /etc/config/autocert /etc/config/autocert.bak"
   $ R "mkdir -p /usr/share/ca-certificates"
@@ -124,15 +127,18 @@ Check CABundle RPC:
       }
   ]
 
-Restore the state of the system:
+Restore the state of the system, including the saved Security data model so the
+certificates get their original instance numbers back:
 
+  $ R "/etc/init.d/tr181-security stop; while pgrep -x tr181-security; do sleep .2; done" > /dev/null 2>&1
   $ R 'rm -rf /etc/amx/tr181-security/defaults.d'
   $ R "mv /etc/amx/tr181-security/defaults.d.bak /etc/amx/tr181-security/defaults.d"
-  $ R '/etc/init.d/tr181-security restart'
+  $ R "rm -rf /etc/config/tr181-security/odl"
+  $ R "mv /etc/config/tr181-security/odl.bak /etc/config/tr181-security/odl"
   $ R "rm -rf /etc/ssl/certs"
   $ R "mv /etc/ssl/certs.bak /etc/ssl/certs"
   $ R "rm -rf /etc/config/autocert"
   $ R "mv /etc/config/autocert.bak /etc/config/autocert"
   $ R "rm -rf /usr/share/ca-certificates"
   $ R "mv /usr/share/ca-certificates.bak /usr/share/ca-certificates"
-  $ R "/etc/init.d/tr181-security restart" > /dev/null 2>&1 ; sleep .5
+  $ R "/etc/init.d/tr181-security start" > /dev/null 2>&1 ; sleep .5
