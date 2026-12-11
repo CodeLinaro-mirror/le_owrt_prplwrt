@@ -2,4 +2,4 @@
 feeds:
   - name: feed_amx
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed_amx.git
-    revision: main@9c27881a72ab65ecac39e05b90c796813e667026
+    revision: test_PPW-2207_main@9c27881a72ab65ecac39e05b90c796813e667026
