@@ -1,6 +1,7 @@
 Check which DeviceInfo parameters are public:
 
-  $ ssh -y root@192.168.1.1 'cat /etc/acl/untrusted/deviceinfo-manager.json' > deviceinfo-acl.json
+  $ alias R="${CRAM_REMOTE_COMMAND:-}"
+  $ R 'cat /etc/acl/untrusted/deviceinfo-manager.json' > deviceinfo-acl.json
   $ jq -r 'keys[]' deviceinfo-acl.json > public-paths
   $ cat public-paths
   Device.DeviceInfo.AdditionalSoftwareVersion
@@ -33,7 +34,7 @@ Check that each non-protected public parameter can be read without signing in:
   SoftwareVersion
   UpTime
 
-Check that protected parameters and non-public DeviceInfo parameters requires authentication:
+Check that protected parameters and non-public DeviceInfo parameters require authentication:
 
   $ deviceinfo=http://192.168.1.1/serviceElements/Device.DeviceInfo
   $ status() { curl -sS --max-time 3 -o /dev/null -w '%{http_code}\n' "$@"; }
