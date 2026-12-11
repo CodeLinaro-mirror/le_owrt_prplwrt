@@ -53,6 +53,12 @@ Check we can get protected parameters:
   $ session_id=$(curl --silent -X POST "http://192.168.1.1/session" --data '{"username":"admin","password":"admin"}' --max-time 3 | jq -r .sessionID)
   $ status -H "Authorization: bearer $session_id" "$process_count"
   200
+  $ for p in BaseMACAddress DeviceStatus FriendlyName; do
+  >   status -H "Authorization: bearer $session_id" "$deviceinfo.$p"
+  > done
+  200
+  200
+  200
   $ curl -X GET "http://192.168.1.1/serviceElements/Device.Time.Client.1.Version" -H "Authorization: bearer $session_id" --silent --max-time 3
   [{"parameters":{"Version":4},"path":"Device.Time.Client.1."}] (no-eol)
 
