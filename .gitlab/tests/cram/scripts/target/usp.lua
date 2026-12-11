@@ -65,10 +65,10 @@ else
 end
 
 local lamx = require 'lamx'
-local sub_path -- Device.LocalAgent.Subscription row to delete on every exit path
+local sub -- the subscription; keep the reference, it is dropped when it is collected
 local function cleanup()
   io.stdout:flush()
-  if sub_path then pcall(lamx.bus.del, sub_path) end
+  if sub then pcall(lamx.bus.unsubscribe, sub); sub = nil end
   pcall(lamx.backend.remove, 'usp')
 end
 local function try(what, fn, ...)
@@ -95,12 +95,12 @@ local function on_event(event, data)
     io.stdout:flush() -- table.dump writes to fd 1, not through stdio
     table.dump(data)
   else
-    if event ~= 'OperationComplete' or data.cmd_name ~= name .. '()' then return end
+    if event ~= 'OperationComplete' or data.command_name ~= name .. '()' then return end
     local out, keys = data.output_args, {}
-    if type(data.cmd_failure) == 'table' then
+    if data.err_code ~= nil then
       failed = object .. name .. '() failed: ' ..
-               tostring(data.cmd_failure.err_msg) .. ' (err_code ' ..
-               tostring(data.cmd_failure.err_code) .. ')'
+               tostring(data.err_msg) .. ' (err_code ' ..
+               tostring(data.err_code) .. ')'
     elseif type(out) ~= 'table' or next(out) == nil then
       failed = object .. name .. '() completed with missing or empty output_args'
       io.stdout:flush()
@@ -116,20 +116,17 @@ local function on_event(event, data)
   el:stop()
 end
 
--- keep the reference: the subscription is dropped when it is collected
-local sub = try('subscribe to ' .. object, lamx.bus.subscribe, object, on_event, filter)
-local function on_ready()
-  if mode == 'operate' then
-    sub_path = 'Device.LocalAgent.Subscription.[ID=="cram-opcomplete-' .. name .. '"].'
-    pcall(lamx.bus.del, sub_path) -- leftover of a SIGKILLed run
-    try('add OperationComplete subscription', lamx.bus.add, 'Device.LocalAgent.Subscription.', {
-      ID = 'cram-opcomplete-' .. name,
-      NotifType = 'OperationComplete',
-      ReferenceList = object .. name .. '()',
-      Enable = true,
-    })
-    try('call ' .. object .. name .. '()', lamx.bus.call, object, name, input)
-  else
+if mode == 'operate' then
+  -- The OperationComplete subscription is sent from the event loop. While it
+  -- exists, the call returns the Device.LocalAgent.Request. path, and the
+  -- output arguments arrive in on_event.
+  sub = try('subscribe to ' .. object .. name .. '()', lamx.bus.subscribe,
+            object .. name .. '()', on_event, nil, 'OperationComplete')
+  try('send the subscription', el.start, el, 1)
+  try('call ' .. object .. name .. '()', lamx.bus.call, object, name, input)
+else
+  sub = try('subscribe to ' .. object, lamx.bus.subscribe, object, on_event, filter)
+  local function on_ready()
     if opt.ready then
       local f, err = io.open(opt.ready, 'w')
       if not f then cleanup(); die(1, 'cannot create ' .. opt.ready .. ': ' .. tostring(err)) end
@@ -143,11 +140,11 @@ local function on_ready()
       end
     end
   end
-end
 
--- lua-amx 0.12 creates subscriptions through a deferred call. Queue the action
--- after that setup, rather than invoking a fast command before the listener exists.
-try('wait for ' .. object, lamx.bus.wait_for, object, on_ready)
+  -- lua-amx 0.12 creates subscriptions through a deferred call. Queue the action
+  -- after that setup, rather than invoking a fast command before the listener exists.
+  try('wait for ' .. object, lamx.bus.wait_for, object, on_ready)
+end
 
 -- el:start(seconds) stops the loop by itself; SIGINT and SIGTERM stop it too
 local t0 = os.time()
