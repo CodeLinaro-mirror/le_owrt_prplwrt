@@ -2,4 +2,4 @@
 feeds:
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: sah-next_v12@a7e7483151234829fa74b4cc0836a8707226509e
+    revision: test-ppw414-race-fix_v12@7473aca1c39d1ce501c5a69fe009ef621bfe282f
