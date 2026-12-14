@@ -33,7 +33,7 @@ Setup the authentication for IPv4 OSPF:
   $ R "ba-cli ${OSPF_DM}Config.ospf4.Area.1.Interface.1.Authentication.Trailer.Key='secret-key'" >/dev/null
   $ R "ba-cli ${OSPF_DM}Config.ospf4.Area.1.Interface.1.Authentication.Trailer.Enable=1" >/dev/null
   $ . ${TESTDIR}/script_functions_routing.sh
-  $ wait_ospf_neighbors ospf4 1 1
+  $ wait_ospf_neighbor_state ospf4 1 1 1 Full
 
 Verify the connection is established for IPv4 OSPF with authentication (MD5):
 

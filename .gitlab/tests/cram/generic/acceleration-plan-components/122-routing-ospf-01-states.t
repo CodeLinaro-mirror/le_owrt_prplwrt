@@ -18,8 +18,8 @@ Wait for establishing connection and neighbors:
   $ . ${TESTDIR}/script_functions_routing.sh
   $ wait_ospf_state ospf4 1 1 DesignatedRouter
   $ wait_ospf_state ospf6 1 1 DesignatedRouter
-  $ wait_ospf_neighbors ospf4 1 1
-  $ wait_ospf_neighbors ospf6 1 1
+  $ wait_ospf_neighbor_state ospf4 1 1 1 Full
+  $ wait_ospf_neighbor_state ospf6 1 1 1 Full
   $ sleep 1 # wait for route redistribution
 
 Verify interface state priority for IPv4 OSPF:
