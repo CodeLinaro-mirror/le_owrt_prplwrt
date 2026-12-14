@@ -15,7 +15,7 @@ PKG_LICENSE:=GPL-2.0-or-later MPL-2.0
 PKG_LICENSE_FILES:=debian/copyright
 
 PKG_SOURCE:=$(PKG_NAME)_$(PKG_VERSION).tar.xz
-PKG_SOURCE_URL:=@DEBIAN/pool/main/c/ca-certificates
+PKG_SOURCE_URL:=https://snapshot.debian.org/archive/debian/20261201T000000Z/pool/main/c/ca-certificates
 PKG_HASH:=914416a1e44a25733aff51092fe4e27fdec1c9f6e8d1db0b8364922486153134
 PKG_INSTALL:=1
 
