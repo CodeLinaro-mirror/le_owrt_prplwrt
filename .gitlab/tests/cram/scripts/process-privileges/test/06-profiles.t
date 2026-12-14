@@ -123,3 +123,15 @@ A bare boolean in a condition is an error, so it cannot silently never match:
   $ verify --input ok.txt rules.yml
   ERROR: profiles/profiles.yml: profiles[0]: when.DUT_HAS_MODEM: quote the value, e.g. "1" or "true"
   [1]
+
+A quoted false must not silently make a missing profile optional:
+
+  $ cat > profiles/profiles.yml <<'EOF'
+  > version: 1
+  > profiles:
+  >   - file: missing.yml
+  >     optional: "false"
+  > EOF
+  $ verify --input ok.txt rules.yml
+  ERROR: profiles/profiles.yml: profiles[0]: 'optional' must be true or false
+  [1]

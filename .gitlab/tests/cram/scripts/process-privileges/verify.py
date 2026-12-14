@@ -563,7 +563,10 @@ def load_profile_manifest(path: Path) -> tuple[dict[str, str], list[ProfileEntry
                     except re.error as e:
                         raise SystemExit(f"ERROR: {where}: bad regex '{pattern}': {e}")
 
-        entries.append(ProfileEntry(item["file"], conditions, bool(item.get("optional", False))))
+        optional = item.get("optional", False)
+        if not isinstance(optional, bool):
+            raise SystemExit(f"ERROR: {where}: 'optional' must be true or false")
+        entries.append(ProfileEntry(item["file"], conditions, optional))
     return defaults, entries
 
 
