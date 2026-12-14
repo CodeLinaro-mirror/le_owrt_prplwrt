@@ -38,7 +38,12 @@ Teardown this OSPF router:
   $ sudo ip route del blackhole 2001:db8:4444::/48 2>/dev/null; sudo ip route del blackhole 2001:db8:5555::/48 2>/dev/null;
   $ BIRD_PID=$(cat /var/run/bird.pid)
   $ sudo kill $BIRD_PID 2>/dev/null
-  $ ps aux | grep [b]ird | wc -l
+  $ for attempt in 1 2 3 4; do
+  >   bird_count=$(ps aux | grep '[b]ird' | wc -l)
+  >   [ "$bird_count" -eq 0 ] && break
+  >   sleep 1
+  > done
+  $ ps aux | grep '[b]ird' | wc -l
   0
   $ sudo rm /etc/bird/bird.conf /var/log/bird.log 2>/dev/null
 
