@@ -3,6 +3,15 @@ procd:
   id: root:root
   caps: full
   child:
+    "CICD-211":
+      # PROVISORY: in some occasions a `cat` process is orphaned and adopted by procd.
+      # This rule should be removed once this is resolved in CICD-211.
+      match:
+        name: cat
+        cmd: "cat /sys/kernel/debug/tracing/trace_pipe"
+      id: root:root
+      caps: full
+      optional: true
     "-ash":
       id: root:root
       caps: full
