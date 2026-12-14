@@ -10,6 +10,15 @@ Create R alias:
 
   $ R logger -t cram "Starting IPsec E2E test"
 
+Enable IPsec (disabled by default) and wait for charon to be started:
+
+  $ R "ba-cli 'IPsec.Enable=1'" > /dev/null 2>&1
+  $ R "i=1; while [ \$i -lt 30 ] && \
+  >     ! ba-cli 'IPsec.Status?' | grep -q '\"Enabled\"'; \
+  >     do i=\$((i+1)); sleep 1; done"
+  $ R "ba-cli 'IPsec.Status?'" | grep -v '>' | grep -F 'Status='
+  IPsec.Status="Enabled"
+
 Create the peer network namespace with a veth link emulating the WAN:
 
   $ R "(ip netns add ipsecpeer; \
@@ -153,5 +162,11 @@ Cleanup:
   >     rm -rf /tmp/ipsecpeer; \
   >     rm -f /root/certs/tr181-ipsec.pem /etc/config/autocert/tr181-ipsec.pem /etc/config/autocert/ipsec-peer.pem; \
   >     /etc/init.d/tr181-security restart) > /dev/null 2>&1; true"
+
+Disable IPsec again:
+
+  $ R "ba-cli 'IPsec.Enable=0'" > /dev/null 2>&1
+  $ R "ba-cli 'IPsec.Status?'" | grep -v '>' | grep -F 'Status='
+  IPsec.Status="Disabled"
 
   $ R logger -t cram "IPsec E2E test finished"

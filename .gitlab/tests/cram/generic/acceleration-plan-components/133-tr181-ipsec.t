@@ -2,6 +2,15 @@ Create R alias:
 
   $ alias R="${CRAM_REMOTE_COMMAND:-}"
 
+Enable IPsec (disabled by default) and wait for charon to be started:
+
+  $ R "ba-cli 'IPsec.Enable=1'" > /dev/null 2>&1
+  $ R "i=1; while [ \$i -lt 30 ] && \
+  >     ! ba-cli 'IPsec.Status?' | grep -q '\"Enabled\"'; \
+  >     do i=\$((i+1)); sleep 1; done"
+  $ R "ba-cli 'IPsec.Status?'" | grep -v '>' | grep -F 'Status='
+  IPsec.Status="Enabled"
+
 Check the IPsec datamodel starts empty:
 
   $ R ba-cli 'IPsec.Filter.*.-\;IPsec.Profile.*.-' >/dev/null 2>&1; true
@@ -45,3 +54,9 @@ Verify status in NetModel, once the interface has been resolved:
 Cleanup:
 
   $ R ba-cli "IPsec.Filter.f1-\;IPsec.Profile.p1-" >/dev/null 2>&1
+
+Disable IPsec again:
+
+  $ R "ba-cli 'IPsec.Enable=0'" > /dev/null 2>&1
+  $ R "ba-cli 'IPsec.Status?'" | grep -v '>' | grep -F 'Status='
+  IPsec.Status="Disabled"
