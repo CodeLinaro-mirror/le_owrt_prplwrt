@@ -5,9 +5,7 @@ Check which DeviceInfo parameters are public:
   $ jq -r 'keys[]' deviceinfo-acl.json > public-paths
   $ cat public-paths
   Device.DeviceInfo.AdditionalSoftwareVersion
-  Device.DeviceInfo.BaseMACAddress
   Device.DeviceInfo.Description
-  Device.DeviceInfo.DeviceStatus
   Device.DeviceInfo.HardwareVersion
   Device.DeviceInfo.Manufacturer
   Device.DeviceInfo.ManufacturerOUI
@@ -46,6 +44,8 @@ Check that protected parameters and non-public DeviceInfo parameters require aut
   401
   $ process_count="$deviceinfo.ProcessStatus.ProcessNumberOfEntries"
   $ status "$process_count"
+  401
+  $ status "$deviceinfo.ProcessStatus.CPUUsage"
   401
   $ status "$deviceinfo."
   401
