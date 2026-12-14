@@ -188,6 +188,24 @@ stages:
 
 build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread:
   extends: .build test config
+  before_script: []
+  after_script: []
+  variables:
+    IMAGE_JOB: "18967600387"
+  script: &reuse_build_artifacts
+    - |
+      echo "Reusing artifacts from job $IMAGE_JOB"
+      url="$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/$IMAGE_JOB/artifacts"
+      redirect=$(curl --fail --silent --show-error --retry 3 \
+        --header "JOB-TOKEN: $CI_JOB_TOKEN" --output artifacts.zip \
+        --write-out '%{redirect_url}' "$url")
+      # Follow object storage redirects without sending the GitLab header.
+      if [ -n "$redirect" ]; then
+        curl --fail --silent --show-error --retry 3 --location \
+          --output artifacts.zip "$redirect"
+      fi
+      unzip -qo artifacts.zip 'bin/*' 'logs/*'
+      test -d bin/targets
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
@@ -235,6 +253,11 @@ build test mvebu prpl security:
 
 build test x86_64 prpl security:
   extends: .build test config
+  before_script: []
+  after_script: []
+  variables:
+    IMAGE_JOB: "18967600389"
+  script: *reuse_build_artifacts
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
@@ -326,6 +349,11 @@ build test airoha_an7581 prpl security:
 
 build test qca_ipq95xx prpl cellular security thread:
   extends: .build test config
+  before_script: []
+  after_script: []
+  variables:
+    IMAGE_JOB: "18967600393"
+  script: *reuse_build_artifacts
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
