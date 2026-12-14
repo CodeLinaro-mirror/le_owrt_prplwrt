@@ -5,7 +5,7 @@ Create R alias:
 Setup https server at prplOS.lan/localhost 127.0.0.1:
 
   $ cat > /tmp/httpaccess-setup.sh <<EOF
-  > ba-cli UserInterface.HTTPAccessSupportedProtocols="HTTP,HTTPS"
+  > ba-cli UserInterface.HTTPAccessSupportedProtocols=\"HTTP,HTTPS\"
   > ba-cli UserInterface.HTTPAccess.1.Enable=0
   > ba-cli UserInterface.HTTPAccess.1.Interface="Device.IP.Interface.1"
   > ba-cli UserInterface.HTTPAccess.1.Protocol="HTTPS"
