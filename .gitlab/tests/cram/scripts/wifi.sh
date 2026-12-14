@@ -146,8 +146,13 @@ enable_ap_sync() {
 
   [ "$timeout" -gt 0 ] && echo "AccessPoint.${ap}.Enable=${enable}" || echo "AccessPoint.$ap enable=${enable} timed out"
 
-  # guard delay
-  sleep 1
+  # Extra guard delay when disabling an AP, mainly needed for non-TX BSSes
+  # to allow enough time for interface cleanup.
+  if [ "$enable" -eq 0 ]; then
+    sleep 2
+  else
+    sleep 1
+  fi
 }
 
 # Disable AccessPoints
