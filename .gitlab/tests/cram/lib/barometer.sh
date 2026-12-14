@@ -70,3 +70,52 @@ barometer_check_live() (
     echo "Repeated pressure and temperature: $first"
     return 1
 )
+
+# Extract the value only from the pressure entry with the expected unit.
+_barometer_pressure() (
+    entry=$(dm_get "$1" | xml_entry "$2[^>]*>[^<]*</senml>") || {
+        printf '%s\n' "$entry" >&2
+        return 1
+    }
+    printf '%s\n' "$entry" | senml_value pressure
+)
+
+# barometer_check_dm IIO_PATH MODE (source lib/dm.sh first)
+barometer_check_dm() (
+    data=Device.X_PRPLWARE-COM_Barometer.Data
+    location=Device.DeviceInfo.Location.2.DataObject
+    pressure='<senml[^>]* n="pressure"[^>]* u="Pa"'
+
+    # The generic fixture overrides the path at service start. Require the
+    # normal environment and restart to discard any cached fixture reading.
+    R '. /etc/environment && test -z "$BAROMETER_IIO_PATH"' || {
+        echo "Expected automatic IIO discovery after fixture cleanup"
+        return 1
+    }
+    svc_restart tr181-barometer || return 1
+    # Until registration, ba-cli can return a diagnostic instead of JSON.
+    R "ubus -t 20 wait_for Device.X_PRPLWARE-COM_Barometer" || return 1
+    dm_wait "$data" "$pressure" || return 1
+    R "pgrep -x -u tr181_app tr181-barometer >/dev/null" || {
+        echo "tr181-barometer is not running as tr181_app"
+        return 1
+    }
+
+    # Location may publish a neighbouring sample. Compare both entries
+    # with the same fresh IIO reading using the sensor accuracy in Pa.
+    dm_wait "$location" "$pressure" || return 1
+    pa=$(_barometer_pressure "$data" "$pressure") || return 1
+    location_pa=$(_barometer_pressure "$location" "$pressure") || return 1
+    sample=$(barometer_sample "$@") || return 1
+    printf '%s\n' "$sample" |
+        awk -v pa="$pa" -v loc="$location_pa" '
+            function matches(value, reference, delta) {
+                # Preserve the six decimal places left after kPa to Pa.
+                delta = sprintf("%.6f", value - reference) + 0
+                return value ~ /^[0-9]+([.][0-9]+)?$/ && delta >= -30 && delta <= 30
+            }
+            {
+                printf "Barometer %s Pa, Location.2 %s Pa, sysfs %s kPa\n", pa, loc, $1
+                if (!matches(pa, 1000 * $1) || !matches(loc, 1000 * $1)) exit 1
+            }'
+)
