@@ -117,14 +117,14 @@ Second MLO group (Guest):
 
   $ sleep 20
   $ verify_mldunit_by_ssid "prplOS-guest"
-  0
-  0
-  0
+  1
+  1
+  1
 
   $ R "ba-cli -l 'WiFi.SSID.[SSID==\"prplOS-guest\"].MLDUnit?'" | sed '/^$/d'
-  0
-  0
-  0
+  1
+  1
+  1
 
 Restore defautlt MLDUnit and config values:
 
