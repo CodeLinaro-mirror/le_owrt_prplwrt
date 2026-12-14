@@ -47,6 +47,10 @@ Check that protected parameters and non-public DeviceInfo parameters require aut
   $ process_count="$deviceinfo.ProcessStatus.ProcessNumberOfEntries"
   $ status "$process_count"
   401
+  $ status "$deviceinfo."
+  401
+  $ curl -sS --max-time 3 "$deviceinfo." | grep -qE 'FriendlyName|ProcessStatus' || echo "anonymous object read exposes no protected children"
+  anonymous object read exposes no protected children
 
 Check we can get protected parameters:
 
