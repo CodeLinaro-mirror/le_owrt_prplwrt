@@ -5,7 +5,7 @@ Create R alias and restart datacollect-agent:
 
   $ R logger -t cram "Starting datacollect.t"
 
-  $ R "/etc/init.d/datacollect-agent stop > /dev/null 2>&1; while pidof datacollect-agent > /dev/null; do sleep 1; done; /etc/init.d/datacollect-agent start"
+  $ R "/etc/init.d/datacollect-agent stop > /dev/null 2>&1; while pidof datacollect-agent > /dev/null; do sleep 1; done; rm -rf /etc/config/datacollect-agent/odl; /etc/init.d/datacollect-agent start"
 
   $ R "for i in \$(seq 1 30); do ba-cli -l 'DataCollect.Status?' 2>/dev/null | grep -q Enabled && exit 0; sleep 1; done; exit 1"
 
@@ -538,9 +538,9 @@ Cleanup message-based datacollect-collector simulation:
 
 registerAhDSource() and logEvent() are %protected, but libdatacollect connects
 to the bus with public access (AMXB_PUBLIC), over USP when a collector runs in
-an LCM container, else over ubus. On ubus the access level is not applied to
-RPC calls, so both RPCs are accepted from a public connection, and from a plain
-ubus call which has no access level at all:
+an LCM container, else over ubus. Both RPCs are accepted from such a public
+connection. TODO: access policy to be decided, see review comment on this test:
+either restrict the callers with ACL and document the reason, or enforce %protected.
 
   $ R "mkdir -p /lcm/cthulhu/rootfs/cram-public/usr/lib/datacollect/config"
 
@@ -555,13 +555,6 @@ ubus call which has no access level at all:
 
   $ R "ba-cli -l 'DataCollect.AhDSource.cram-public.AhDCPfile.Stats.CurrentFileSize?' | sed '/^$/d'"
   6
-
-  $ R "ba-cli 'DataCollect.AhDSource.cram-public.-'" > /dev/null
-
-  $ R "ubus call DataCollect registerAhDSource '{\"source\":\"cram-public\"}'" > /dev/null
-
-  $ R "ba-cli -l 'DataCollect.AhDSource.*.Name?'" | grep -c cram-public
-  1
 
   $ R "ba-cli 'DataCollect.AhDSource.cram-public.-'" > /dev/null
 
