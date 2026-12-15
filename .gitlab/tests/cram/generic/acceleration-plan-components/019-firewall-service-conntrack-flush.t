@@ -22,7 +22,14 @@ can be verified to survive the service flush:
 
 Check that INPUT_Services rule is present for TCP control service:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(iptables -L INPUT_Services -nv | grep 'tcp' | grep 'ACCEPT' | grep '$WAN_IFACE' | grep '9091' | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo rule-present || echo rule-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(iptables -L INPUT_Services -nv | grep 'tcp' | grep 'ACCEPT' | grep '$WAN_IFACE' | grep '9091' | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo rule-present || echo rule-count=\$n"
   rule-present
 
   $ R "iperf3 -s -p 9091 > /dev/null 2>&1 &"; sleep 1
@@ -31,7 +38,14 @@ Check that INPUT_Services rule is present for TCP control service:
 
 Verify control TCP conntrack entry is present:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9091 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9091 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Set up service port on 9095 :
@@ -48,7 +62,14 @@ Set up service port on 9095 :
 
 Check that INPUT_Services rule is present for service ct-svc-test1 (port 9095):
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(iptables -L INPUT_Services -nv | grep 'tcp' | grep 'ACCEPT' | grep '$WAN_IFACE' | grep '9095' | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo rule-present || echo rule-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(iptables -L INPUT_Services -nv | grep 'tcp' | grep 'ACCEPT' | grep '$WAN_IFACE' | grep '9095' | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo rule-present || echo rule-count=\$n"
   rule-present
 
   $ R "iperf3 -s -p 9095 > /dev/null 2>&1 &"; sleep 1
@@ -57,7 +78,14 @@ Check that INPUT_Services rule is present for service ct-svc-test1 (port 9095):
 
 Verify control TCP conntrack entry is present :
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9095 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9095 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Delete service so conntrack flow on 9095 is gone and remain on 9091:
@@ -69,7 +97,14 @@ Verify TCP conntrack entry on port 9095 was flushed after delete, while TCP cont
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9095 2>/dev/null | wc -l"
   0
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9091 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9091 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ pkill -f 'nc.*9095' 2>/dev/null; true
@@ -89,7 +124,14 @@ Create service again to verify conntrack flush on disable:
 
 Check that INPUT_Services rule is present for service ct-svc-test2 (port 9097):
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(iptables -L INPUT_Services -nv | grep 'tcp' | grep 'ACCEPT' | grep '$WAN_IFACE' | grep '9097' | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo rule-present || echo rule-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(iptables -L INPUT_Services -nv | grep 'tcp' | grep 'ACCEPT' | grep '$WAN_IFACE' | grep '9097' | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo rule-present || echo rule-count=\$n"
   rule-present
 
   $ R "iperf3 -s -p 9097 > /dev/null 2>&1 &"; sleep 1
@@ -98,7 +140,14 @@ Check that INPUT_Services rule is present for service ct-svc-test2 (port 9097):
 
 Verify control TCP conntrack entry is present :
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9097 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9097 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Disable service so conntrack flow on 9097 is gone and remain on 9091:
@@ -110,7 +159,14 @@ Verify conntrack entry was flushed after disable, while TCP control survived:
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9097 2>/dev/null | wc -l"
   0
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9091 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9091 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Re-enable service and verify conntrack flush on DestPort parameter change:
@@ -127,7 +183,14 @@ Restart traffic on port 9097 to generate a fresh conntrack entry:
 
 Verify TCP conntrack entry is present :
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9097 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9097 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Change DestPort from 9097 to 9099, flushing entries matched by pre-change expression:

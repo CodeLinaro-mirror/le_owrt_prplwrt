@@ -36,7 +36,14 @@ Add route for outbound TCP trigger:
   $ timeout 60 nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 8002 > /dev/null 2>&1 &
   $ sleep 2
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8002 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8002 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Configure primary port trigger on rule port 8000 (delete case):
@@ -76,7 +83,14 @@ Establish TCP connection on port 8000 (keep open until after conntrack assertion
 
 Verify both primary (8000) and control (8002) conntrack entries are present:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8000 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8000 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8002 2>/dev/null | wc -l"
@@ -129,7 +143,14 @@ Establish TCP connection on port 8001 (keep open until after conntrack assertion
 
 Verify both primary (8001) and control (8002) entries are present before disable:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8001 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8001 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8002 2>/dev/null | wc -l"
@@ -164,7 +185,14 @@ Re-enable ct-pt-test2 and verify conntrack flush on Port (trigger port) change:
   $ timeout 15 nc -s $TESTBED_WAN_IP $TARGET_WAN_IP 8001 > /dev/null 2>&1 &
   $ sleep 2
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8001 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8001 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Change trigger port (Port) while keeping connection open — flushes pre-change entries:

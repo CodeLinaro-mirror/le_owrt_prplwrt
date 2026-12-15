@@ -20,7 +20,14 @@ Its replysrcport (5006) is distinct from those being flushed (5002, 5004, 5003):
   $ nc -w 300 -s $TESTBED_WAN_IP $TARGET_WAN_IP 5006 > /dev/null 2>&1 &
   $ sleep 2
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5006 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5006 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Create portmapping on TCP port 5002 (delete case):
@@ -45,7 +52,14 @@ Establish TCP connection through portmapping (keep open until after assertions):
 
 Verify both primary (5002) and control (5006) conntrack entries present:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5002 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5002 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5006 2>/dev/null | wc -l"
@@ -85,7 +99,14 @@ Create portmapping on external port 5004 (disable case):
 
 Verify both primary (5004) and control (5006) present before disable:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5004 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5004 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5006 2>/dev/null | wc -l"
@@ -116,7 +137,14 @@ Re-enable and verify conntrack flush on ExternalPort change:
 
 Verify primary (5004) and control (5006) present before port change:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5004 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5004 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5006 2>/dev/null | wc -l"

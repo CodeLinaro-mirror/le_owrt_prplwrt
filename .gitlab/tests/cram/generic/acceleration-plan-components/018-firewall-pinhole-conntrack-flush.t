@@ -27,7 +27,14 @@ cases. Their conntrack entry (dport=6024) is unaffected by flushes for other pin
   $ nc -w 300 -s $TESTBED_WAN_IP $TARGET_WAN_IP 6024 > /dev/null 2>&1 &
   $ sleep 2
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6024 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6024 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Add a portmapping to supply DNAT for port 6022 (delete case):
@@ -69,7 +76,14 @@ Establish TCP connection through portmapping (keep open until after conntrack as
 
 Verify both primary (6022) and control (6024) conntrack entries are present:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6022 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6022 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6024 2>/dev/null | wc -l"
@@ -114,7 +128,14 @@ Move the portmapping to port 6023 and add pinhole for disable case:
 
 Verify both primary (6023) and control (6024) present before disable:
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6023 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6023 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6024 2>/dev/null | wc -l"
@@ -144,7 +165,14 @@ Re-enable pinhole and verify conntrack flush on DestPort parameter change:
   $ nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 6023 > /dev/null 2>&1 &
   $ sleep 2
 
-  $ R "i=0; n=0; while [ \$i -lt 10 ]; do n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6023 2>/dev/null | wc -l); [ \$n -ge 1 ] && break; i=\$((i+1)); sleep 1; done; [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
+  $ R "i=0; n=0
+  > while [ \$i -lt 10 ]; do
+  >   n=\$(conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 6023 2>/dev/null | wc -l)
+  >   [ \$n -ge 1 ] && break
+  >   i=\$((i+1))
+  >   sleep 1
+  > done
+  > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
 Kill nc connections and change DestPort — flushes pre-change entries matched by old expression:
