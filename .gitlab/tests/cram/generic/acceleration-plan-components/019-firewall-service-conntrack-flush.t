@@ -22,7 +22,7 @@ can be verified to survive the service flush:
   > ba-cli 'Firewall.Service.ct-svc-ctrl.IPVersion=4'
   > ba-cli 'Firewall.Service.ct-svc-ctrl.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 Check that INPUT_Services rule is present for TCP control service:
 
@@ -62,7 +62,7 @@ Set up service port on 9095 :
   > ba-cli 'Firewall.Service.ct-svc-test1.IPVersion=4'
   > ba-cli 'Firewall.Service.ct-svc-test1.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 Check that INPUT_Services rule is present for service ct-svc-test1 (port 9095):
 
@@ -94,7 +94,7 @@ Verify control TCP conntrack entry is present :
 
 Delete service so conntrack flow on 9095 is gone and remain on 9091:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test1-\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test1-\"'" < /dev/null > /dev/null; sleep 2
 
 Verify TCP conntrack entry on port 9095 was flushed after delete, while TCP control survived:
 
@@ -123,7 +123,7 @@ Create service again to verify conntrack flush on disable:
   > ba-cli 'Firewall.Service.ct-svc-test2.IPVersion=4'
   > ba-cli 'Firewall.Service.ct-svc-test2.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 
 Check that INPUT_Services rule is present for service ct-svc-test2 (port 9097):
@@ -156,7 +156,7 @@ Verify control TCP conntrack entry is present :
 
 Disable service so conntrack flow on 9097 is gone and remain on 9091:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2.Enable=0\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2.Enable=0\"'" < /dev/null > /dev/null; sleep 2
 
 Verify conntrack entry was flushed after disable, while TCP control survived:
 
@@ -176,7 +176,7 @@ Verify conntrack entry was flushed after disable, while TCP control survived:
 Re-enable service and verify conntrack flush on DestPort parameter change:
 
   $ pkill -f 'nc.*9097' 2>/dev/null; true
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2.Enable=1\"'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2.Enable=1\"'" < /dev/null > /dev/null; sleep 1
 
 Restart traffic on port 9097 to generate a fresh conntrack entry:
 
@@ -199,7 +199,7 @@ Verify TCP conntrack entry is present :
 
 Change DestPort from 9097 to 9099, flushing entries matched by pre-change expression:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2.DestPort=9099\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2.DestPort=9099\"'" < /dev/null > /dev/null; sleep 2
 
 Verify pre-change DestPort 9097 conntrack entry was flushed, TCP control survived:
 
@@ -213,7 +213,7 @@ Verify pre-change DestPort 9097 conntrack entry was flushed, TCP control survive
 
 Remove service entries and TCP control service:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2-\"'" > /dev/null
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-ctrl-\"'" > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2-\"'" < /dev/null > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-ctrl-\"'" < /dev/null > /dev/null
   $ R "pkill -f 'iperf3.*909[157]' 2>/dev/null"; sleep 1
   $ pkill -f 'nc.*9091' 2>/dev/null; true
