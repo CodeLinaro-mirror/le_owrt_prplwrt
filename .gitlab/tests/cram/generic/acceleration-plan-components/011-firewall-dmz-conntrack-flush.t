@@ -4,7 +4,7 @@ Create R alias:
 
 Check if conntrack tool is enabled in pipeline:
 
-  $ R "which conntrack"
+  $ R "which conntrack" || exit 1
   /usr/sbin/conntrack
 
 Add DMZ host:
