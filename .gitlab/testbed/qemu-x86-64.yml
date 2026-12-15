@@ -15,6 +15,10 @@
     DUT_BOARD: qemu-x86-64
     DUT_ARCH_PACKAGES_PATH: bin/packages/x86_64
     TARGET_LAN_IP: 192.168.1.1
+    # testbed-qemu exports the LAN addresses of its lab but not the WAN ones: its br-wan
+    # address and the single address its DHCP server leases to the DUT's WAN.
+    TARGET_WAN_IP: 10.0.0.2
+    TESTBED_WAN_IP: 10.0.0.1
     # testbed-qemu colours progress only on a terminal unless forced; GitLab renders colours in the job log.
     CLICOLOR_FORCE: "1"
     TESTBED_QEMU_ACCEL: kvm
