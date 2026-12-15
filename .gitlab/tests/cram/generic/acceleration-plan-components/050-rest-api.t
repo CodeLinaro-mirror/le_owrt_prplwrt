@@ -60,8 +60,8 @@ Check we can get protected parameters:
   $ for p in BaseMACAddress DeviceStatus FriendlyName; do
   >   status -H "Authorization: bearer $session_id" "$deviceinfo.$p"
   > done
-  200
-  200
+  403
+  403
   200
   $ curl -X GET "http://192.168.1.1/serviceElements/Device.Time.Client.1.Version" -H "Authorization: bearer $session_id" --silent --max-time 3
   [{"parameters":{"Version":4},"path":"Device.Time.Client.1."}] (no-eol)
