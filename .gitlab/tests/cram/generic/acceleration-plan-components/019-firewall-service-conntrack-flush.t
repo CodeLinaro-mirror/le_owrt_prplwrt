@@ -1,6 +1,6 @@
-Skip on QEMU x86-64 until the conntrack flush tests run reliably there:
+Check that the testbed job sets the WAN addresses the connections use:
 
-  $ if [ "$DUT_BOARD" = "qemu-x86-64" ]; then exit 80; fi
+  $ test -n "$TESTBED_WAN_IP" && test -n "$TARGET_WAN_IP"
 
 Create R alias:
 
