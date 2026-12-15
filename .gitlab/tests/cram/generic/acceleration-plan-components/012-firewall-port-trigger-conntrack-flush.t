@@ -19,7 +19,7 @@ Its flush expression (replysrcport==8002) is distinct from those of the tested r
   > ba-cli 'NAT.PortTrigger.ct-pt-ctrl.Rule.ct-pt-ctrl-rule.Protocol=\"TCP\"'
   > ba-cli 'NAT.PortTrigger.ct-pt-ctrl.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 Check that NFQUEUE rule is present on trigger port 6002:
 
@@ -62,7 +62,7 @@ Configure primary port trigger on rule port 8000 (delete case):
   > ba-cli 'NAT.PortTrigger.ct-pt-test.Rule.ct-pt-rule.Protocol=\"TCP\"'
   > ba-cli 'NAT.PortTrigger.ct-pt-test.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 Check that NFQUEUE rule is present on trigger port 6000:
 
@@ -102,7 +102,7 @@ Verify both primary (8000) and control (8002) conntrack entries are present:
 
 Delete port trigger while keeping connection open:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test-\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test-\"'" < /dev/null > /dev/null; sleep 2
 
 Check that FORWARD_PortTrigger rules for port 8000 are gone:
 
@@ -131,7 +131,7 @@ Configure port trigger on rule port 8001 (disable case):
   > ba-cli 'NAT.PortTrigger.ct-pt-test2.Rule.ct-pt-rule2.Protocol=\"TCP\"'
   > ba-cli 'NAT.PortTrigger.ct-pt-test2.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
   $ curl --silent --output /dev/null --max-time 2 http://10.10.10.10:6000; sleep 2
 
@@ -162,7 +162,7 @@ Verify both primary (8001) and control (8002) entries are present before disable
 
 Disable port trigger while keeping connection open:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2.Enable=0\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2.Enable=0\"'" < /dev/null > /dev/null; sleep 2
 
 Check that FORWARD_PortTrigger rules for port 8001 are gone:
 
@@ -181,7 +181,7 @@ Verify port 8001 conntrack entry was flushed but control (8002) entry survived:
 
 Re-enable ct-pt-test2 and verify conntrack flush on Port (trigger port) change:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2.Enable=1\"'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2.Enable=1\"'" < /dev/null > /dev/null; sleep 1
   $ curl --silent --output /dev/null --max-time 2 http://10.10.10.10:6000; sleep 2
 
   $ nc -l -p 8001 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
@@ -201,7 +201,7 @@ Re-enable ct-pt-test2 and verify conntrack flush on Port (trigger port) change:
 
 Change trigger port (Port) while keeping connection open — flushes pre-change entries:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2.Port=6001\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2.Port=6001\"'" < /dev/null > /dev/null; sleep 2
 
 Verify pre-change port 8001 conntrack entry was flushed but control (8002) survived:
 
@@ -215,7 +215,7 @@ Verify pre-change port 8001 conntrack entry was flushed but control (8002) survi
 
 Remove all port triggers, control, and route:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2-\"'" > /dev/null
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-ctrl-\"'" > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2-\"'" < /dev/null > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-ctrl-\"'" < /dev/null > /dev/null
   $ pkill -f 'nc.*800[012]' 2>/dev/null; true
   $ sudo ip route del 10.10.10.10/32 via $TARGET_LAN_IP dev $TESTBED_LAN_INTERFACE 2>/dev/null; true

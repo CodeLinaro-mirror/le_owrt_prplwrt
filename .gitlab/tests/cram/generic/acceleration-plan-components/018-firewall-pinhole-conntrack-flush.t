@@ -24,7 +24,7 @@ cases. Their conntrack entry (dport=6024) is unaffected by flushes for other pin
   > ba-cli 'Firewall.Pinhole.ct-ph-ctrl.DestPort=6024'
   > ba-cli 'Firewall.Pinhole.ct-ph-ctrl.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 6024 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
   $ sleep 1
@@ -52,7 +52,7 @@ Add a portmapping to supply DNAT for port 6022 (delete case):
   > ba-cli 'NAT.PortMapping.ct-ph-pm.Protocol=\"TCP\"'
   > ba-cli 'NAT.PortMapping.ct-ph-pm.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 Add pinhole allowing the forwarded traffic to reach the internal host:
 
@@ -64,7 +64,7 @@ Add pinhole allowing the forwarded traffic to reach the internal host:
   > ba-cli 'Firewall.Pinhole.ct-ph-test.DestIP=\"$TARGET_LAN_TEST_HOST\"'
   > ba-cli 'Firewall.Pinhole.ct-ph-test.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 Check that FORWARD_Pinhole rule is present:
 
@@ -96,7 +96,7 @@ Verify both primary (6022) and control (6024) conntrack entries are present:
 Kill nc connections and delete pinhole:
 
   $ pkill -f 'nc.*6022' 2>/dev/null; sleep 1
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test-\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test-\"'" < /dev/null > /dev/null; sleep 2
 
 Check that FORWARD_Pinhole rule is gone:
 
@@ -123,7 +123,7 @@ Move the portmapping to port 6023 and add pinhole for disable case:
   > ba-cli 'Firewall.Pinhole.ct-ph-test2.DestIP=\"$TARGET_LAN_TEST_HOST\"'
   > ba-cli 'Firewall.Pinhole.ct-ph-test2.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 6023 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
   $ sleep 1
@@ -148,7 +148,7 @@ Verify both primary (6023) and control (6024) present before disable:
 Kill nc connections and disable pinhole:
 
   $ pkill -f 'nc.*6023' 2>/dev/null; sleep 1
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2.Enable=0\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2.Enable=0\"'" < /dev/null > /dev/null; sleep 2
 
 Verify port 6023 conntrack entry flushed after disable, control (6024) survived:
 
@@ -160,9 +160,9 @@ Verify port 6023 conntrack entry flushed after disable, control (6024) survived:
 
 Re-enable pinhole and verify conntrack flush on DestPort parameter change:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2.Enable=1\"'" > /dev/null
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-pm.ExternalPort=6023\"'" > /dev/null
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-pm.InternalPort=6023\"'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2.Enable=1\"'" < /dev/null > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-pm.ExternalPort=6023\"'" < /dev/null > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-pm.InternalPort=6023\"'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 6023 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
   $ sleep 1
@@ -182,7 +182,7 @@ Re-enable pinhole and verify conntrack flush on DestPort parameter change:
 Kill nc connections and change DestPort — flushes pre-change entries matched by old expression:
 
   $ pkill -f 'nc.*6023' 2>/dev/null; sleep 1
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2.DestPort=6025\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2.DestPort=6025\"'" < /dev/null > /dev/null; sleep 2
 
 Verify pre-change port 6023 conntrack entry was flushed but control (6024) survived:
 
@@ -194,11 +194,11 @@ Verify pre-change port 6023 conntrack entry was flushed but control (6024) survi
 
 Remove secondary pinhole and portmapping:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2-\"'" > /dev/null
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-pm-\"'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-test2-\"'" < /dev/null > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-pm-\"'" < /dev/null > /dev/null; sleep 1
 
 Remove control pinhole, control portmapping, and clean up:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-ctrl-\"'" > /dev/null
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-ctrl-pm-\"'" > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Pinhole.ct-ph-ctrl-\"'" < /dev/null > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-ph-ctrl-pm-\"'" < /dev/null > /dev/null
   $ pkill -f 'nc.*602[34]' 2>/dev/null; true

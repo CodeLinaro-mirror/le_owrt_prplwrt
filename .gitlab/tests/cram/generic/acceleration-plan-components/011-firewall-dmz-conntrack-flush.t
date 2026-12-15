@@ -18,7 +18,7 @@ Add DMZ host:
   > ba-cli 'Firewall.DMZ.ct-dmz-test.Interface=\"Device.Logical.Interface.1\"'
   > ba-cli 'Firewall.DMZ.ct-dmz-test.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
 Check that firewall DNAT rule is present:
 
@@ -39,7 +39,7 @@ Verify both conntrack entries present before removal:
 
 Remove DMZ host:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test-\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test-\"'" < /dev/null > /dev/null; sleep 2
 
 Check that firewall DNAT rule is gone:
 
@@ -60,7 +60,7 @@ Add DMZ host again to verify conntrack flush on disable:
   > ba-cli 'Firewall.DMZ.ct-dmz-test2.Interface=\"Device.Logical.Interface.1\"'
   > ba-cli 'Firewall.DMZ.ct-dmz-test2.Enable=1'
   > " > /tmp/cram
-  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 8080 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
   $ sleep 1
@@ -74,7 +74,7 @@ Verify DMZ entry present before disable:
 
 Disable DMZ host (keep connection open until after assertions):
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2.Enable=0\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2.Enable=0\"'" < /dev/null > /dev/null; sleep 2
 
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8080 2>/dev/null | wc -l"
   0
@@ -83,7 +83,7 @@ Disable DMZ host (keep connection open until after assertions):
 
 Re-enable DMZ and verify conntrack flush on SourcePrefix parameter change:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2.Enable=1\"'" > /dev/null; sleep 1
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2.Enable=1\"'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 8080 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
   $ sleep 1
@@ -97,7 +97,7 @@ Verify DMZ entry present before SourcePrefix change:
 
 Change SourcePrefix to narrow scope, triggering flush of pre-change (unrestricted) entries:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2.SourcePrefix=\\\"1.2.3.4/32\\\"\"'" > /dev/null; sleep 2
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2.SourcePrefix=\\\"1.2.3.4/32\\\"\"'" < /dev/null > /dev/null; sleep 2
 
 Verify pre-change DMZ conntrack entry was flushed:
 
@@ -106,6 +106,6 @@ Verify pre-change DMZ conntrack entry was flushed:
 
 Remove DMZ entry, control portmapping, and clean up nc processes:
 
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2-\"'" > /dev/null
-  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-dmz-ctrl-\"'" > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2-\"'" < /dev/null > /dev/null
+  $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-dmz-ctrl-\"'" < /dev/null > /dev/null
   $ pkill -f 'nc.*8080' 2>/dev/null; true
