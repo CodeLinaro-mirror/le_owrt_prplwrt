@@ -2612,6 +2612,16 @@ Device.NAT.InterfaceSetting.{i}.X_PRPLWARE-COM_NATInterfaceNumberOfEntries      
 Device.NAT.InterfaceSettingNumberOfEntries                                                           proto::tr181-firewall
 Device.NAT.MaxNumberOfPortMappings                                                                   proto::tr181-firewall
 Device.NAT.MaxNumberOfPortTriggers                                                                   proto::tr181-firewall
+Device.NAT.NPTv6.                                                                                    proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.                                                               proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.Alias                                                          proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.Enable                                                         proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.ExternalPrefix                                                 proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.Interface                                                      proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.InternalPrefix                                                 proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.Status                                                         proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSetting.{i}.X_PRPLWARE-COM_InternalInterfaces                              proto::tr181-firewall
+Device.NAT.NPTv6.InterfaceSettingNumberOfEntries                                                     proto::tr181-firewall
 Device.NAT.PortMapping.{i}.                                                                          proto::tr181-firewall
 Device.NAT.PortMapping.{i}.Alias                                                                     proto::tr181-firewall
 Device.NAT.PortMapping.{i}.AllInterfaces                                                             proto::tr181-firewall

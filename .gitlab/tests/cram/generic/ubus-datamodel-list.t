@@ -302,6 +302,8 @@ Check that ubus has expected datamodels available:
   MultiSettings.Profile
   NAT
   NAT.InterfaceSetting
+  NAT.NPTv6
+  NAT.NPTv6.InterfaceSetting
   NAT.PortMapping
   NAT.PortTrigger
   NAT.X_PRPLWARE-COM_StaticNAT
