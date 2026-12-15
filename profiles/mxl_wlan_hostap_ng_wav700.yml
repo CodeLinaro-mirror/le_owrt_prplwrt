@@ -3,7 +3,7 @@ description: Add the WLAN feature with opensource hostap for the Maxlinear devic
 feeds:
   - name: wlan_6x
     uri: https://github.com/maxlinear/feed_wlan.git
-    tracking_branch:  updk_9.2.12
+    tracking_branch:  dev_updk_9.2.12_test
     revision: 00ad5dee522223d47961a9440284ea5816b4b9a7
 
 packages:
