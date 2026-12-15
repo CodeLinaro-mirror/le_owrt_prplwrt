@@ -20,8 +20,10 @@ Its replysrcport (5006) is distinct from those being flushed (5002, 5004, 5003):
   > " > /tmp/cram
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
   $ nc -l -p 12348 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ ctrl_pids="$ctrl_pids $!"
   $ sleep 1
   $ nc -w 300 -s $TESTBED_WAN_IP $TARGET_WAN_IP 5006 > /dev/null 2>&1 &
+  $ ctrl_pids="$ctrl_pids $!"
   $ sleep 2
 
   $ R "i=0; n=0
@@ -50,8 +52,10 @@ Create portmapping on TCP port 5002 (delete case):
 Establish TCP connection through portmapping (keep open until after assertions):
 
   $ nc -l -p 12347 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 5002 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify both primary (5002) and control (5006) conntrack entries present:
@@ -81,7 +85,7 @@ Verify port 5002 conntrack entry was flushed but control (5006) survived:
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5006 2>/dev/null | wc -l"
   1
 
-  $ pkill -f 'nc.*12347' 2>/dev/null; pkill -f 'nc.*5002' 2>/dev/null; sleep 2; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=; sleep 2
 
 Create portmapping on external port 5004 (disable case):
 
@@ -97,8 +101,10 @@ Create portmapping on external port 5004 (disable case):
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 12347 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 5004 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify both primary (5004) and control (5006) present before disable:
@@ -128,15 +134,17 @@ Verify port 5004 conntrack entry flushed after disable, control (5006) survived:
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 5006 2>/dev/null | wc -l"
   1
 
-  $ pkill -f 'nc.*12347' 2>/dev/null; pkill -f 'nc.*5004' 2>/dev/null; sleep 2; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=; sleep 2
 
 Re-enable and verify conntrack flush on ExternalPort change:
 
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-pm-test2.Enable=1\"'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 12347 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 5004 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify primary (5004) and control (5006) present before port change:
@@ -170,4 +178,4 @@ Remove portmappings and clean up:
 
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-pm-test2-\"'" < /dev/null > /dev/null
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-pm-ctrl-\"'" < /dev/null > /dev/null
-  $ pkill -f 'nc.*12347' 2>/dev/null; pkill -f 'nc.*12348' 2>/dev/null; pkill -f 'nc.*500[2346]' 2>/dev/null; true
+  $ kill $nc_pids $ctrl_pids 2>/dev/null; true

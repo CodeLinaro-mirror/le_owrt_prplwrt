@@ -28,8 +28,10 @@ Check that firewall DNAT rule is present:
 Establish TCP connection through DMZ rule (keep open until after assertions):
 
   $ nc -l -p 8080 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 8080 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify both conntrack entries present before removal:
@@ -51,7 +53,7 @@ Verify DMZ conntrack entry flushed but control portmapping entry survived:
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8080 2>/dev/null | wc -l"
   0
 
-  $ pkill -f 'nc.*8080' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
 
 Add DMZ host again to verify conntrack flush on disable:
 
@@ -63,8 +65,10 @@ Add DMZ host again to verify conntrack flush on disable:
   $ script --command "ssh -t root@$TARGET_LAN_IP '$(cat /tmp/cram)'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 8080 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 8080 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify DMZ entry present before disable:
@@ -79,15 +83,17 @@ Disable DMZ host (keep connection open until after assertions):
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8080 2>/dev/null | wc -l"
   0
 
-  $ pkill -f 'nc.*8080' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
 
 Re-enable DMZ and verify conntrack flush on SourcePrefix parameter change:
 
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2.Enable=1\"'" < /dev/null > /dev/null; sleep 1
 
   $ nc -l -p 8080 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 8080 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify DMZ entry present before SourcePrefix change:
@@ -108,4 +114,4 @@ Remove DMZ entry, control portmapping, and clean up nc processes:
 
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.DMZ.ct-dmz-test2-\"'" < /dev/null > /dev/null
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortMapping.ct-dmz-ctrl-\"'" < /dev/null > /dev/null
-  $ pkill -f 'nc.*8080' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
