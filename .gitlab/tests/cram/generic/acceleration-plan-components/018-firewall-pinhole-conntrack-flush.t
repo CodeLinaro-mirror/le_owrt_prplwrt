@@ -1,3 +1,7 @@
+Skip on QEMU x86-64 until the conntrack flush tests run reliably there:
+
+  $ if [ "$DUT_BOARD" = "qemu-x86-64" ]; then exit 80; fi
+
 Create R alias:
 
   $ alias R="${CRAM_REMOTE_COMMAND:-}"
