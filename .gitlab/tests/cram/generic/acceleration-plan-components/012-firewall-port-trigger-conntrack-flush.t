@@ -36,8 +36,10 @@ Add route for outbound TCP trigger:
   2
 
   $ nc -l -p 8002 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ ctrl_pids="$ctrl_pids $!"
   $ sleep 1
   $ timeout 60 nc -w 60 -s $TESTBED_WAN_IP $TARGET_WAN_IP 8002 > /dev/null 2>&1 &
+  $ ctrl_pids="$ctrl_pids $!"
   $ sleep 2
 
   $ R "i=0; n=0
@@ -81,8 +83,10 @@ Check that inbound rules for port 8000 were dynamically created:
 Establish TCP connection on port 8000 (keep open until after conntrack assertions):
 
   $ nc -l -p 8000 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ timeout 15 nc -s $TESTBED_WAN_IP $TARGET_WAN_IP 8000 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify both primary (8000) and control (8002) conntrack entries are present:
@@ -117,7 +121,7 @@ Verify port 8000 conntrack entry was flushed but control (8002) entry survived:
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8002 2>/dev/null | wc -l"
   1
 
-  $ pkill -f 'nc.*8000' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
 
 Configure port trigger on rule port 8001 (disable case):
 
@@ -141,8 +145,10 @@ Configure port trigger on rule port 8001 (disable case):
 Establish TCP connection on port 8001 (keep open until after conntrack assertions):
 
   $ nc -l -p 8001 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ timeout 15 nc -s $TESTBED_WAN_IP $TARGET_WAN_IP 8001 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify both primary (8001) and control (8002) entries are present before disable:
@@ -177,7 +183,7 @@ Verify port 8001 conntrack entry was flushed but control (8002) entry survived:
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8002 2>/dev/null | wc -l"
   1
 
-  $ pkill -f 'nc.*8001' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
 
 Re-enable ct-pt-test2 and verify conntrack flush on Port (trigger port) change:
 
@@ -185,8 +191,10 @@ Re-enable ct-pt-test2 and verify conntrack flush on Port (trigger port) change:
   $ curl --silent --output /dev/null --max-time 2 http://10.10.10.10:6000; sleep 2
 
   $ nc -l -p 8001 -s $TARGET_LAN_TEST_HOST > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 1
   $ timeout 15 nc -s $TESTBED_WAN_IP $TARGET_WAN_IP 8001 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
   $ R "i=0; n=0
@@ -211,11 +219,11 @@ Verify pre-change port 8001 conntrack entry was flushed but control (8002) survi
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 8002 2>/dev/null | wc -l"
   1
 
-  $ pkill -f 'nc.*8001' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
 
 Remove all port triggers, control, and route:
 
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-test2-\"'" < /dev/null > /dev/null
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"NAT.PortTrigger.ct-pt-ctrl-\"'" < /dev/null > /dev/null
-  $ pkill -f 'nc.*800[012]' 2>/dev/null; true
+  $ kill $nc_pids $ctrl_pids 2>/dev/null; true
   $ sudo ip route del 10.10.10.10/32 via $TARGET_LAN_IP dev $TESTBED_LAN_INTERFACE 2>/dev/null; true

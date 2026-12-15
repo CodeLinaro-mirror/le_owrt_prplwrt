@@ -38,6 +38,7 @@ Check that INPUT_Services rule is present for TCP control service:
 
   $ R "iperf3 -s -p 9091 > /dev/null 2>&1 &"; sleep 1
   $ nc -w 300 -s $TESTBED_WAN_IP $TARGET_WAN_IP 9091 > /dev/null 2>&1 &
+  $ ctrl_pids="$ctrl_pids $!"
   $ sleep 2
 
 Verify control TCP conntrack entry is present:
@@ -78,6 +79,7 @@ Check that INPUT_Services rule is present for service ct-svc-test1 (port 9095):
 
   $ R "iperf3 -s -p 9095 > /dev/null 2>&1 &"; sleep 1
   $ nc -w 300 -s $TESTBED_WAN_IP $TARGET_WAN_IP 9095 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify control TCP conntrack entry is present :
@@ -111,7 +113,7 @@ Verify TCP conntrack entry on port 9095 was flushed after delete, while TCP cont
   > [ \$n -ge 1 ] && echo entry-present || echo entry-count=\$n"
   entry-present
 
-  $ pkill -f 'nc.*9095' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
 
 Create service again to verify conntrack flush on disable:
 
@@ -140,6 +142,7 @@ Check that INPUT_Services rule is present for service ct-svc-test2 (port 9097):
 
   $ R "iperf3 -s -p 9097 > /dev/null 2>&1 &"; sleep 1
   $ nc -w 300 -s $TESTBED_WAN_IP $TARGET_WAN_IP 9097 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify control TCP conntrack entry is present :
@@ -175,7 +178,7 @@ Verify conntrack entry was flushed after disable, while TCP control survived:
 
 Re-enable service and verify conntrack flush on DestPort parameter change:
 
-  $ pkill -f 'nc.*9097' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2.Enable=1\"'" < /dev/null > /dev/null; sleep 1
 
 Restart traffic on port 9097 to generate a fresh conntrack entry:
@@ -183,6 +186,7 @@ Restart traffic on port 9097 to generate a fresh conntrack entry:
   $ R "pkill -f 'iperf3.*9097' 2>/dev/null"; sleep 1
   $ R "iperf3 -s -p 9097 > /dev/null 2>&1 &"; sleep 1
   $ nc -w 300 -s $TESTBED_WAN_IP $TARGET_WAN_IP 9097 > /dev/null 2>&1 &
+  $ nc_pids="$nc_pids $!"
   $ sleep 2
 
 Verify TCP conntrack entry is present :
@@ -209,11 +213,11 @@ Verify pre-change DestPort 9097 conntrack entry was flushed, TCP control survive
   $ R "conntrack -L -p tcp --src $TESTBED_WAN_IP --dst $TARGET_WAN_IP --dport 9091 2>/dev/null | wc -l"
   1
 
-  $ pkill -f 'nc.*9097' 2>/dev/null; true
+  $ kill $nc_pids 2>/dev/null; nc_pids=
 
 Remove service entries and TCP control service:
 
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-test2-\"'" < /dev/null > /dev/null
   $ script --command "ssh -t root@$TARGET_LAN_IP 'ba-cli \"Firewall.Service.ct-svc-ctrl-\"'" < /dev/null > /dev/null
   $ R "pkill -f 'iperf3.*909[157]' 2>/dev/null"; sleep 1
-  $ pkill -f 'nc.*9091' 2>/dev/null; true
+  $ kill $nc_pids $ctrl_pids 2>/dev/null; true
