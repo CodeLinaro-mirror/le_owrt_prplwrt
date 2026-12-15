@@ -126,7 +126,7 @@ Check to update HTTP object:
   $ R "ba-cli 'BulkData.Profile.http-csv.CSVEncoding.EscapeCharacter="\&quot"' | grep -Ev '^(>|$)' | grep '='"
   BulkData.Profile.[0-9]+.CSVEncoding.EscapeCharacter="&quot" (re)
 
-  $ R "ba-cli 'BulkData.Profile.http-csv.CSVEncoding.FieldSeparator=\"\,\"' | grep -Ev '^(>|$)' | grep '='"
+  $ R "ba-cli 'BulkData.Profile.http-csv.CSVEncoding.FieldSeparator=\",\"' | grep -Ev '^(>|$)' | grep '='"
   BulkData.Profile.[0-9]+.CSVEncoding.FieldSeparator="," (re)
 
   $ R "ba-cli 'BulkData.Profile.http-csv.CSVEncoding.ReportFormat="ParameterPerRow"' | grep -Ev '^(>|$)' | grep '='"
