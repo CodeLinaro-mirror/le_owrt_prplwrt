@@ -3,19 +3,19 @@ description: Add the prpl features
 feeds:
   - name: feed_amx
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed_amx.git
-    revision: prplware-v4.0.4@4eac7bb357eb39432eab68b72e2dfdfc29366dc9
+    revision: prplware-v4.0.5@4eac7bb357eb39432eab68b72e2dfdfc29366dc9
 
   - name: feed_lcm
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed_lcm.git
-    revision: stable-4.0@20fcf1573b762abc4978266b364ed0193a49acd3
+    revision: prplware-v4.0.5@20fcf1573b762abc4978266b364ed0193a49acd3
   
   - name: feed_prplmesh
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplmesh.git
-    revision: stable-4.0@b94d529c6a90fe767811afef0ed4c1f400d941c8
+    revision: prplware-v4.0.5@b94d529c6a90fe767811afef0ed4c1f400d941c8
 
   - name: feed_prplos
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-prplos.git
-    revision: stable-4.0@70eaabd081d43ef03b7d1412907f7ac776a0afc4
+    revision: prplware-v4.0.5@70eaabd081d43ef03b7d1412907f7ac776a0afc4
 
 additional_packages:
   - feed: packages
