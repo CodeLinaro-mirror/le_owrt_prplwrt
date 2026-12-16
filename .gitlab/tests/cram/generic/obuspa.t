@@ -1207,6 +1207,22 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.IP.Diagnostics.DownloadDiagnostics() input:TimeBasedTestDuration
   Device.IP.Diagnostics.DownloadDiagnostics() input:TimeBasedTestMeasurementInterval
   Device.IP.Diagnostics.DownloadDiagnostics() input:TimeBasedTestMeasurementOffset
+  Device.IP.Diagnostics.DownloadDiagnostics() output:BOMTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:EOMTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:IPAddressUsed
+  Device.IP.Diagnostics.DownloadDiagnostics() output:IncrementalResult
+  Device.IP.Diagnostics.DownloadDiagnostics() output:PerConnectionResult
+  Device.IP.Diagnostics.DownloadDiagnostics() output:PeriodOfFullLoading
+  Device.IP.Diagnostics.DownloadDiagnostics() output:ROMTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:Status
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TCPOpenRequestTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TCPOpenResponseTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TestBytesReceived
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TestBytesReceivedUnderFullLoading
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesReceived
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesReceivedUnderFullLoading
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesSent
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesSentUnderFullLoading
   Device.IP.Diagnostics.DownloadDiagnostics.                                                           proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.DownloadDiagnostics.BOMTime                                                    proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.DownloadDiagnostics.DSCP                                                       proto::tr181-ipdiagnostics
@@ -1302,6 +1318,43 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.IP.Diagnostics.IPLayerCapacity() input:UDPPayloadMax
   Device.IP.Diagnostics.IPLayerCapacity() input:UDPPayloadMin
   Device.IP.Diagnostics.IPLayerCapacity() input:UpperThresh
+  Device.IP.Diagnostics.IPLayerCapacity() output:ActiveFlows
+  Device.IP.Diagnostics.IPLayerCapacity() output:BOMTime
+  Device.IP.Diagnostics.IPLayerCapacity() output:EOMTime
+  Device.IP.Diagnostics.IPLayerCapacity() output:IPLayerCapacitySummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:IncrementalResult
+  Device.IP.Diagnostics.IPLayerCapacity() output:IncrementalResultNumberOfEntries
+  Device.IP.Diagnostics.IPLayerCapacity() output:InterfaceEthMbpsAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:InterfaceEthMbpsSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:LossRatioAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:LossRatioSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxETHCapacityNoFCS
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxETHCapacityWithFCS
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxETHCapacityWithFCSVLAN
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxIPLayerCapacity
+  Device.IP.Diagnostics.IPLayerCapacity() output:MinOnewayDelayAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:MinOnewayDelaySummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:MinRTTSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:ModalResult
+  Device.IP.Diagnostics.IPLayerCapacity() output:ModalResultNumberOfEntries
+  Device.IP.Diagnostics.IPLayerCapacity() output:PDVRangeAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:PDVRangeSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTMaxAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTMinAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTRangeAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTRangeSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReorderedRatioAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReorderedRatioSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReplicatedRatioAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReplicatedRatioSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:Status
+  Device.IP.Diagnostics.IPLayerCapacity() output:StatusCode
+  Device.IP.Diagnostics.IPLayerCapacity() output:StatusMessage
+  Device.IP.Diagnostics.IPLayerCapacity() output:TestInterval
+  Device.IP.Diagnostics.IPLayerCapacity() output:TimeOfMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:TimestampResolutionUsed
+  Device.IP.Diagnostics.IPLayerCapacity() output:TmaxRTTUsed
+  Device.IP.Diagnostics.IPLayerCapacity() output:TmaxUsed
   Device.IP.Diagnostics.IPLayerCapacityMetrics.                                                        proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPLayerCapacityMetrics.ActiveFlows                                             proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPLayerCapacityMetrics.AuthenticationAlias                                     proto::tr181-ipdiagnostics
@@ -1427,6 +1480,16 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.IP.Diagnostics.IPPing() input:NumberOfRepetitions
   Device.IP.Diagnostics.IPPing() input:ProtocolVersion
   Device.IP.Diagnostics.IPPing() input:Timeout
+  Device.IP.Diagnostics.IPPing() output:AverageResponseTime
+  Device.IP.Diagnostics.IPPing() output:AverageResponseTimeDetailed
+  Device.IP.Diagnostics.IPPing() output:FailureCount
+  Device.IP.Diagnostics.IPPing() output:IPAddressUsed
+  Device.IP.Diagnostics.IPPing() output:MaximumResponseTime
+  Device.IP.Diagnostics.IPPing() output:MaximumResponseTimeDetailed
+  Device.IP.Diagnostics.IPPing() output:MinimumResponseTime
+  Device.IP.Diagnostics.IPPing() output:MinimumResponseTimeDetailed
+  Device.IP.Diagnostics.IPPing() output:Status
+  Device.IP.Diagnostics.IPPing() output:SuccessCount
   Device.IP.Diagnostics.IPPing.                                                                        proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPPing.AverageResponseTime                                                     proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPPing.AverageResponseTimeDetailed                                             proto::tr181-ipdiagnostics
@@ -1469,6 +1532,11 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.IP.Diagnostics.TraceRoute() input:NumberOfTries
   Device.IP.Diagnostics.TraceRoute() input:ProtocolVersion
   Device.IP.Diagnostics.TraceRoute() input:Timeout
+  Device.IP.Diagnostics.TraceRoute() output:IPAddressUsed
+  Device.IP.Diagnostics.TraceRoute() output:ResponseTime
+  Device.IP.Diagnostics.TraceRoute() output:RouteHops
+  Device.IP.Diagnostics.TraceRoute() output:RouteHopsNumberOfEntries
+  Device.IP.Diagnostics.TraceRoute() output:Status
   Device.IP.Diagnostics.TraceRoute.                                                                    proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.TraceRoute.Controller                                                          proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.TraceRoute.DSCP                                                                proto::tr181-ipdiagnostics
@@ -1500,6 +1568,22 @@ Check that obuspa has expected datamodel available (minus the platform specific 
   Device.IP.Diagnostics.UploadDiagnostics() input:TimeBasedTestMeasurementInterval
   Device.IP.Diagnostics.UploadDiagnostics() input:TimeBasedTestMeasurementOffset
   Device.IP.Diagnostics.UploadDiagnostics() input:UploadURL
+  Device.IP.Diagnostics.UploadDiagnostics() output:BOMTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:EOMTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:IPAddressUsed
+  Device.IP.Diagnostics.UploadDiagnostics() output:IncrementalResult
+  Device.IP.Diagnostics.UploadDiagnostics() output:PerConnectionResult
+  Device.IP.Diagnostics.UploadDiagnostics() output:PeriodOfFullLoading
+  Device.IP.Diagnostics.UploadDiagnostics() output:ROMTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:Status
+  Device.IP.Diagnostics.UploadDiagnostics() output:TCPOpenRequestTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:TCPOpenResponseTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:TestBytesSent
+  Device.IP.Diagnostics.UploadDiagnostics() output:TestBytesSentUnderFullLoading
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesReceived
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesReceivedUnderFullLoading
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesSent
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesSentUnderFullLoading
   Device.IP.Diagnostics.UploadDiagnostics.                                                             proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.UploadDiagnostics.BOMTime                                                      proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.UploadDiagnostics.DSCP                                                         proto::tr181-ipdiagnostics
@@ -5926,6 +6010,22 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.IP.Diagnostics.DownloadDiagnostics() input:TimeBasedTestDuration
   Device.IP.Diagnostics.DownloadDiagnostics() input:TimeBasedTestMeasurementInterval
   Device.IP.Diagnostics.DownloadDiagnostics() input:TimeBasedTestMeasurementOffset
+  Device.IP.Diagnostics.DownloadDiagnostics() output:BOMTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:EOMTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:IPAddressUsed
+  Device.IP.Diagnostics.DownloadDiagnostics() output:IncrementalResult
+  Device.IP.Diagnostics.DownloadDiagnostics() output:PerConnectionResult
+  Device.IP.Diagnostics.DownloadDiagnostics() output:PeriodOfFullLoading
+  Device.IP.Diagnostics.DownloadDiagnostics() output:ROMTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:Status
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TCPOpenRequestTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TCPOpenResponseTime
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TestBytesReceived
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TestBytesReceivedUnderFullLoading
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesReceived
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesReceivedUnderFullLoading
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesSent
+  Device.IP.Diagnostics.DownloadDiagnostics() output:TotalBytesSentUnderFullLoading
   Device.IP.Diagnostics.DownloadDiagnostics.                                                           proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.DownloadDiagnostics.BOMTime                                                    proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.DownloadDiagnostics.DSCP                                                       proto::tr181-ipdiagnostics
@@ -6021,6 +6121,43 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.IP.Diagnostics.IPLayerCapacity() input:UDPPayloadMax
   Device.IP.Diagnostics.IPLayerCapacity() input:UDPPayloadMin
   Device.IP.Diagnostics.IPLayerCapacity() input:UpperThresh
+  Device.IP.Diagnostics.IPLayerCapacity() output:ActiveFlows
+  Device.IP.Diagnostics.IPLayerCapacity() output:BOMTime
+  Device.IP.Diagnostics.IPLayerCapacity() output:EOMTime
+  Device.IP.Diagnostics.IPLayerCapacity() output:IPLayerCapacitySummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:IncrementalResult
+  Device.IP.Diagnostics.IPLayerCapacity() output:IncrementalResultNumberOfEntries
+  Device.IP.Diagnostics.IPLayerCapacity() output:InterfaceEthMbpsAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:InterfaceEthMbpsSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:LossRatioAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:LossRatioSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxETHCapacityNoFCS
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxETHCapacityWithFCS
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxETHCapacityWithFCSVLAN
+  Device.IP.Diagnostics.IPLayerCapacity() output:MaxIPLayerCapacity
+  Device.IP.Diagnostics.IPLayerCapacity() output:MinOnewayDelayAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:MinOnewayDelaySummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:MinRTTSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:ModalResult
+  Device.IP.Diagnostics.IPLayerCapacity() output:ModalResultNumberOfEntries
+  Device.IP.Diagnostics.IPLayerCapacity() output:PDVRangeAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:PDVRangeSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTMaxAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTMinAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTRangeAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:RTTRangeSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReorderedRatioAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReorderedRatioSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReplicatedRatioAtMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:ReplicatedRatioSummary
+  Device.IP.Diagnostics.IPLayerCapacity() output:Status
+  Device.IP.Diagnostics.IPLayerCapacity() output:StatusCode
+  Device.IP.Diagnostics.IPLayerCapacity() output:StatusMessage
+  Device.IP.Diagnostics.IPLayerCapacity() output:TestInterval
+  Device.IP.Diagnostics.IPLayerCapacity() output:TimeOfMax
+  Device.IP.Diagnostics.IPLayerCapacity() output:TimestampResolutionUsed
+  Device.IP.Diagnostics.IPLayerCapacity() output:TmaxRTTUsed
+  Device.IP.Diagnostics.IPLayerCapacity() output:TmaxUsed
   Device.IP.Diagnostics.IPLayerCapacityMetrics.                                                        proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPLayerCapacityMetrics.ActiveFlows                                             proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPLayerCapacityMetrics.AuthenticationAlias                                     proto::tr181-ipdiagnostics
@@ -6146,6 +6283,16 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.IP.Diagnostics.IPPing() input:NumberOfRepetitions
   Device.IP.Diagnostics.IPPing() input:ProtocolVersion
   Device.IP.Diagnostics.IPPing() input:Timeout
+  Device.IP.Diagnostics.IPPing() output:AverageResponseTime
+  Device.IP.Diagnostics.IPPing() output:AverageResponseTimeDetailed
+  Device.IP.Diagnostics.IPPing() output:FailureCount
+  Device.IP.Diagnostics.IPPing() output:IPAddressUsed
+  Device.IP.Diagnostics.IPPing() output:MaximumResponseTime
+  Device.IP.Diagnostics.IPPing() output:MaximumResponseTimeDetailed
+  Device.IP.Diagnostics.IPPing() output:MinimumResponseTime
+  Device.IP.Diagnostics.IPPing() output:MinimumResponseTimeDetailed
+  Device.IP.Diagnostics.IPPing() output:Status
+  Device.IP.Diagnostics.IPPing() output:SuccessCount
   Device.IP.Diagnostics.IPPing.                                                                        proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPPing.AverageResponseTime                                                     proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.IPPing.AverageResponseTimeDetailed                                             proto::tr181-ipdiagnostics
@@ -6188,6 +6335,11 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.IP.Diagnostics.TraceRoute() input:NumberOfTries
   Device.IP.Diagnostics.TraceRoute() input:ProtocolVersion
   Device.IP.Diagnostics.TraceRoute() input:Timeout
+  Device.IP.Diagnostics.TraceRoute() output:IPAddressUsed
+  Device.IP.Diagnostics.TraceRoute() output:ResponseTime
+  Device.IP.Diagnostics.TraceRoute() output:RouteHops
+  Device.IP.Diagnostics.TraceRoute() output:RouteHopsNumberOfEntries
+  Device.IP.Diagnostics.TraceRoute() output:Status
   Device.IP.Diagnostics.TraceRoute.                                                                    proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.TraceRoute.Controller                                                          proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.TraceRoute.DSCP                                                                proto::tr181-ipdiagnostics
@@ -6219,6 +6371,22 @@ Check that obuspa provides the same datamodel again (minus the platform specific
   Device.IP.Diagnostics.UploadDiagnostics() input:TimeBasedTestMeasurementInterval
   Device.IP.Diagnostics.UploadDiagnostics() input:TimeBasedTestMeasurementOffset
   Device.IP.Diagnostics.UploadDiagnostics() input:UploadURL
+  Device.IP.Diagnostics.UploadDiagnostics() output:BOMTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:EOMTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:IPAddressUsed
+  Device.IP.Diagnostics.UploadDiagnostics() output:IncrementalResult
+  Device.IP.Diagnostics.UploadDiagnostics() output:PerConnectionResult
+  Device.IP.Diagnostics.UploadDiagnostics() output:PeriodOfFullLoading
+  Device.IP.Diagnostics.UploadDiagnostics() output:ROMTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:Status
+  Device.IP.Diagnostics.UploadDiagnostics() output:TCPOpenRequestTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:TCPOpenResponseTime
+  Device.IP.Diagnostics.UploadDiagnostics() output:TestBytesSent
+  Device.IP.Diagnostics.UploadDiagnostics() output:TestBytesSentUnderFullLoading
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesReceived
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesReceivedUnderFullLoading
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesSent
+  Device.IP.Diagnostics.UploadDiagnostics() output:TotalBytesSentUnderFullLoading
   Device.IP.Diagnostics.UploadDiagnostics.                                                             proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.UploadDiagnostics.BOMTime                                                      proto::tr181-ipdiagnostics
   Device.IP.Diagnostics.UploadDiagnostics.DSCP                                                         proto::tr181-ipdiagnostics
