@@ -218,13 +218,17 @@ setup_step() {
 	return "$rc"
 }
 
-# Optional diagnostics warn on failure or timeout and let setup continue.
+# Optional diagnostics warn and count failures. Return 124 on timeout so
+# callers can distinguish a stopped diagnostic from an ordinary failure.
 setup_optional_step() {
 	local rc=0 _step_failure_log=log_warn
 	run_step "$@" || rc=$?
 	case "$rc" in
 		0) SETUP_STEPS_DONE=$((${SETUP_STEPS_DONE:-0} + 1)) ;;
-		124) SETUP_STEPS_STOPPED=$((${SETUP_STEPS_STOPPED:-0} + 1)) ;;
+		124)
+			SETUP_STEPS_STOPPED=$((${SETUP_STEPS_STOPPED:-0} + 1))
+			return "$rc"
+			;;
 		*) SETUP_STEPS_FAILED=$((${SETUP_STEPS_FAILED:-0} + 1)) ;;
 	esac
 	return 0

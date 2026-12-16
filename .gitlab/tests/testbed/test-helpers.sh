@@ -400,14 +400,18 @@ pass 'durations persist across shells with validated names and values'
  (
   setup_begin
   section_start setup Setup collapsed '🔧'
-  setup_optional_step 'Read an optional diagnostic' 2 /bin/false || fail 'optional failure returned an error'
-  setup_optional_step 'Wait for an optional diagnostic' 1 sleep 5 || fail 'optional timeout returned an error'
+  setup_optional_step 'Read an optional diagnostic' 2 env SSH_STATUS=255 ssh unused || fail 'optional failure returned an error'
+  optional_status=0
+  setup_optional_step 'Wait for an optional diagnostic' 1 sleep 5 || optional_status=$?
+  assert_equal "$optional_status" 124
+  assert_equal "${OPEN_SECTION:-}" setup
+  assert_equal "$(read_outcome)" unknown
   setup_optional_step 'Read another diagnostic' 2 /bin/true
   setup_finish
  ) > "$scratch/setup-optional.log" || rc=$?
  assert_equal "$rc" 0
  output=$(cat "$scratch/setup-optional.log")
- assert_contains "$output" '⚠️ WARNING: Read an optional diagnostic failed'
+ assert_contains "$output" '⚠️ WARNING: Read an optional diagnostic failed (exit code 255: command failed)'
  assert_contains "$output" '⚠️ WARNING: Wait for an optional diagnostic stopped at its time limit of 1 s'
  assert_contains "$output" '✅ Read another diagnostic'
  assert_contains "$output" 'Setup finished (1 steps done, 1 failed, 1 stopped)'

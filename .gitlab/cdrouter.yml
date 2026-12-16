@@ -110,8 +110,8 @@
       '
 
     - >
-      setup_step "Check whether device initialization finished" 30 ssh root@$TARGET_LAN_IP 'f=$(logread | grep "procd.*init complete"); echo "${f:-Warning: init is not complete yet,} $(uptime -p)"' || true
-    - setup_step "Record the start of testing on the device" 30 ssh root@$TARGET_LAN_IP 'logger -t CI -p local0.info "Testing starts, $(uptime -p)"' || true
+      setup_optional_step "Check whether device initialization finished" 30 ssh root@$TARGET_LAN_IP 'f=$(logread | grep "procd.*init complete"); echo "${f:-Warning: init is not complete yet,} $(uptime -p)"' || true
+    - setup_optional_step "Record the start of testing on the device" 30 ssh root@$TARGET_LAN_IP 'logger -t CI -p local0.info "Testing starts, $(uptime -p)"' || true
     - sudo ip link set $TESTBED_LAN_INTERFACE down 2> /dev/null
     - section_end "cdrouter-configuration"
     - setup_finish
