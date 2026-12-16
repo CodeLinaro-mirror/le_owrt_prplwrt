@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 prpl Foundation
 .qemu-x86-64 testbed:
   stage: run
-  image: "registry.gitlab.com/prpl-foundation/prplos/ci/containers/testbed-qemu@sha256:4f87f818e1511091c43baac3cf02a9cab5b9cfa59a84674672a8555645b37979"
+  image: "registry.gitlab.com/prpl-foundation/prplos/ci/containers/testbed-qemu@sha256:313249adbc7fa1f56c14d97032841084fa794a91846791c49e5e2f28f854c454"
   tags: [qemu-amd64, kvm]
   timeout: 40 minutes
   rules:
