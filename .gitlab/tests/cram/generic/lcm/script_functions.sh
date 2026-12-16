@@ -555,7 +555,8 @@ install_update_ctr_with_params() {
 				str_params=$(concat_comma_string "${str_params}" "URL = \"${DEFAULT_URL}/${ctr_name}:${ctr_version}\"")
 			elif [ "${key}" = "url_arch" ]; then
 				ctr_arch=$(get_arch_name)
-				str_params=$(concat_comma_string "${str_params}" "URL = \"${DEFAULT_URL}/lcm_tests/${ctr_arch}_${value}\"")
+				ctr_version=$(get_container_version_by_name ${value})
+				str_params=$(concat_comma_string "${str_params}" "URL = \"${DEFAULT_URL}/lcm_tests/${ctr_arch}_${value}:${ctr_version}\"")
 			elif [ "${key}" = "version" ]; then
 				ctr_name=$(get_container_name)
 				ctr_version="${value}"

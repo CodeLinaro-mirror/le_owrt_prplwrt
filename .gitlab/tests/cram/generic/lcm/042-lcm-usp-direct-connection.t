@@ -24,11 +24,11 @@ If test is running on a Valyrian, skip the test due to PCF-2669:
   Device.LocalAgent.ControllerTrust.Role.1.
 
 ### INSTALL onboarded containers ###
-  $ R "${S} && install_ctr --url_arch image-sampleapp-usp-direct-connection-server --ee --uuid ${UUID_FDSERVER} --usprequired --privileged true" > /dev/null
+  $ R "${S} && install_ctr --url_arch image-sampleapp-usp-direct-connection-server:v1.0.0 --ee --uuid ${UUID_FDSERVER} --usprequired --privileged true" > /dev/null
   $ R "${S} && get_container_info --uuid ${UUID_FDSERVER}"
   Active
-  latest
-  prpl-foundation/prplos/prplos/lcm_tests/*_image-sampleapp-* (glob)
+  v1.0.0
+  *image-sampleapp-* (glob)
   $ R "${S} && install_ctr --url_arch image-sampleapp-usp-direct-connection-client --ee --uuid ${UUID_FDCLIENT} --usprequired --privileged true" > /dev/null
   $ R "${S} && get_container_info --uuid ${UUID_FDCLIENT}"
   Active
