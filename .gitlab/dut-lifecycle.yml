@@ -99,12 +99,14 @@
         sleep 5
       ' || true
       if [ "$TEARDOWN_DEVICE_BOOTED" = true ]; then
+        ssh_recovery_marker="$(job_state_dir)/ssh-recovery-attempted"
+        rm -f -- "$ssh_recovery_marker" || true
         teardown_step "Restore SSH access to the device" 45 bash -c '
           ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=15 root@"$TARGET_LAN_IP" "exit 0" || {
-            .gitlab/scripts/testbed-device.py --target "$LABGRID_TARGET" console_dump_system_state
+            : > "$1" || true
             .gitlab/scripts/testbed-device.py --target "$LABGRID_TARGET" console_recover_ssh_access
           }
-        ' || true
+        ' _ "$ssh_recovery_marker" || true
         TEARDOWN_SSH_RECOVERY_STATUS=$RUN_STEP_STATUS
       fi
 
@@ -135,11 +137,20 @@
         fi
       fi
 
+.dut-lifecycle.finish:
+  script:
+    - |
+      if [ "$TEARDOWN_DEVICE_BOOTED" = true ] && [ -f "$ssh_recovery_marker" ]; then
+        # Leave time for power-off and renaming the console log, including KILL grace.
+        TEARDOWN_DEADLINE=$((TEARDOWN_DEADLINE - 45)) teardown_step "Dump the device state to the console" 45 \
+          .gitlab/scripts/testbed-device.py --target "$LABGRID_TARGET" console_dump_system_state || true
+      fi
     - >
       section_start teardown-power-off "Teardown: power off" collapsed "🧹"
     - |
       # Keep a separate cleanup limit with five more seconds for KILL.
       teardown_cleanup_step "Power off the device" 15 .gitlab/scripts/testbed-device.py --target "$LABGRID_TARGET" power off || true
+    - teardown_step "Rename the device console log" 20 mv "console_$LABGRID_TARGET" "console_$LABGRID_TARGET.txt" || true
 
 .dut-lifecycle.extract-debug:
   script:

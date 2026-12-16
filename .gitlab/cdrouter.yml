@@ -219,8 +219,8 @@
 
     - !reference [.dut-lifecycle.recover-ssh, script]
     - !reference [.dut-lifecycle.collect-logs, script]
-    - teardown_step "Rename the device console log" 20 mv "console_$LABGRID_TARGET" "console_$LABGRID_TARGET.txt" || true
     - !reference [.dut-lifecycle.extract-debug, script]
+    - !reference [.dut-lifecycle.finish, script]
 
     - >
       if echo "$CI_RUNNER_DESCRIPTION" | grep -q testbed-02; then

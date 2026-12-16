@@ -197,7 +197,7 @@
     - !reference [.dut-lifecycle.recover-ssh, script]
     - !reference [.dut-lifecycle.collect-logs, script]
     - !reference [.dut-lifecycle.extract-debug, script]
-    - teardown_step "Rename the device console log" 20 mv "console_$LABGRID_TARGET" "console_$LABGRID_TARGET.txt" || true
+    - !reference [.dut-lifecycle.finish, script]
 
     - teardown_finish
 
