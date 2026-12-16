@@ -20,6 +20,9 @@ _section_problem() {
 log_error() { _section_problem 91 "❌ ERROR: $*"; }
 log_warn() {
 	TEARDOWN_WARNINGS=$((${TEARDOWN_WARNINGS:-0} + 1))
+	if [ -n "${SETUP_WARNINGS_FILE:-}" ]; then
+		printf '\n' >> "$SETUP_WARNINGS_FILE" || :
+	fi
 	_section_problem '1;38;5;208' "⚠️ WARNING: $*"
 }
 
@@ -146,6 +149,9 @@ setup_begin() {
 	local directory
 	directory=$(job_state_dir) || return 1
 	mkdir -p "$directory" || return 1
+	# Save one line per setup warning for the fresh after_script shell.
+	SETUP_WARNINGS_FILE="$directory/setup-warnings"
+	: > "$SETUP_WARNINGS_FILE" || return 1
 	rm -f "$directory/device-boot-started" "$directory/outcome" "$directory/duration-setup" "$directory/duration-tests" "$directory/exit-code"
 }
 
@@ -159,6 +165,7 @@ mark_device_boot_started() {
 # Use the same job-start clock as the test budget, including runner preparation.
 setup_finish() {
 	local job_start elapsed duration total
+	unset SETUP_WARNINGS_FILE
 	local done=${SETUP_STEPS_DONE:-0} failed=${SETUP_STEPS_FAILED:-0} stopped=${SETUP_STEPS_STOPPED:-0}
 	total=$((done + failed + stopped))
 	if job_start=$(date -d "${CI_JOB_STARTED_AT:-}" +%s 2>/dev/null) &&
@@ -320,13 +327,17 @@ TEARDOWN_COLLECTION_SECONDS=240
 TEARDOWN_JOB_TAIL_SECONDS=130
 
 teardown_begin() {
-	local job_start
+	local job_start directory
 	TEARDOWN_START=$SECONDS
 	TEARDOWN_STEPS_DONE=0
 	TEARDOWN_STEPS_FAILED=0
 	TEARDOWN_STEPS_STOPPED=0
 	TEARDOWN_STEPS_SKIPPED=0
+	unset SETUP_WARNINGS_FILE
 	TEARDOWN_WARNINGS=0
+	if directory=$(job_state_dir) && [ -f "$directory/setup-warnings" ]; then
+		TEARDOWN_WARNINGS=$(wc -l < "$directory/setup-warnings") || TEARDOWN_WARNINGS=0
+	fi
 	TEARDOWN_OUTCOME=$(read_outcome) || TEARDOWN_OUTCOME=unknown
 	TEARDOWN_DEADLINE=$(( $(date +%s) + TEARDOWN_COLLECTION_SECONDS ))
 	TEARDOWN_JOB_END=

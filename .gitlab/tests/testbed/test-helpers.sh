@@ -758,6 +758,30 @@ SH
  done
  pass 'all summary outcomes, exact exit status and durations survive a fresh shell'
 
+ (
+  export CI_JOB_ID=302
+  bash -eu -c '
+   source "$1"
+   setup_begin
+   section_start setup Setup collapsed "🔧"
+   setup_optional_step "Measure memory use after boot" 1 sleep 5 || true
+   setup_finish
+   write_outcome passed
+  ' bash "$helpers" > "$scratch/setup-warnings.log"
+  output=$(bash -eu -c '
+   source "$1"
+   teardown_begin
+   teardown_step "Write the report" 2 /bin/false
+   teardown_finish
+  ' bash "$helpers")
+  assert_contains "$(cat "$scratch/setup-warnings.log")" '⚠️ WARNING: Measure memory use after boot stopped at its time limit'
+  assert_contains "$output" '🏁 Summary: tests passed, 2 warnings, exit code 0'
+  setup_begin
+  output=$(teardown_begin; teardown_finish)
+  assert_contains "$output" '🏁 Summary: outcome unknown, 0 warnings, exit code unknown'
+  pass 'setup and teardown warnings count once across shells and reset at setup start'
+ )
+
  setup_begin
  write_outcome setup-timeout
  output=$(teardown_begin; teardown_device_logs_begin; printf 'booted: %s\n' "$TEARDOWN_DEVICE_BOOTED")
