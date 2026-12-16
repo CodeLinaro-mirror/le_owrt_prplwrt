@@ -183,14 +183,38 @@
     - |
       if [ "$TEARDOWN_OUTCOME" = setup-timeout ] ||
          { [ "$TEARDOWN_OUTCOME" = cutoff ] && [ "$(read_duration tests)" = 0 ]; }; then
+        teardown_skip "Extract the CDRouter logs" "the tests did not start"
         teardown_skip "Write the CDRouter report" "the tests did not start"
       else
-        teardown_step "Write the CDRouter report" 20 bash -c '
+        time teardown_step "Extract the CDRouter logs" 30 bash -c '
+          printf "Available CPUs: "
+          nproc || true
+          awk -F ": *" "/^model name[[:space:]]*:/ { print \"CPU model: \" \$2; exit }" /proc/cpuinfo || true
+          for name in cpu.max cpu.stat memory.max; do
+            if [ -r "/sys/fs/cgroup/$name" ]; then
+              printf "Cgroup %s:\n" "$name"
+              cat "/sys/fs/cgroup/$name" || true
+            fi
+          done
+          stat -c "CDRouter archive: %n (%s bytes)" -- *-logdir.tgz || true
           test -f *-logdir.tgz &&
           mkdir -p cdrouter-results &&
-          tar xf *-logdir.tgz --strip-components=1 --directory=cdrouter-results &&
-          cdrouter-ci report cdrouter-results/
-        ' || echo "CDRouter report failed or skipped; continuing cleanup."
+          tar xf *-logdir.tgz --strip-components=1 --directory=cdrouter-results
+        '
+        if [ "$RUN_STEP_STATUS" -eq 0 ]; then
+          time teardown_step "Write the CDRouter report" 90 bash -c '
+            find cdrouter-results/ -maxdepth 1 -type f \( -name "*.txt" ! -name keylog.txt -o -name skip.log \) -printf "%s %f\n" |
+              awk "\$1 > largest || NR == 1 { largest = \$1; name = substr(\$0, length(\$1) + 2) }
+                   END { print \"CDRouter logs: \" NR + 0
+                         if (NR) printf \"Largest CDRouter log: %s (%s bytes)\\n\", name, largest }"
+            exec cdrouter-ci report cdrouter-results/
+          '
+        else
+          teardown_skip "Write the CDRouter report" "the logs could not be extracted"
+        fi
+        if [ "$RUN_STEP_STATUS" -ne 0 ]; then
+          echo "CDRouter report failed or skipped; continuing cleanup."
+        fi
       fi
 
     - !reference [.dut-lifecycle.recover-ssh, script]
