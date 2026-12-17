@@ -107,9 +107,9 @@ be empty).
   $ afc_ca_install "$afc_tmp/afc-ca.crt"
   $ R "openssl x509 -in /usr/share/ca-certificates/afc/afc_ca.pem -noout -subject" | grep -o 'AFC Cram CA'
   AFC Cram CA
-  $ C "${TESTDIR}/../scripts/afc/location-gps.xml" "root@${TARGET_LAN_IP}:/tmp/afc-gps.xml"
-  $ C "${TESTDIR}/../scripts/afc/location-barometer.xml" "root@${TARGET_LAN_IP}:/tmp/afc-barometer.xml"
-  $ C "${TESTDIR}/../scripts/afc/set-dataobject.sh" "root@${TARGET_LAN_IP}:/tmp/afc-set-dataobject.sh"
+  $ C "${TESTDIR}/../scripts/afc/location-gps.xml" "root@${TARGET_LAN_IP}:/tmp/afc-gps.xml" 2>/dev/null
+  $ C "${TESTDIR}/../scripts/afc/location-barometer.xml" "root@${TARGET_LAN_IP}:/tmp/afc-barometer.xml" 2>/dev/null
+  $ C "${TESTDIR}/../scripts/afc/set-dataobject.sh" "root@${TARGET_LAN_IP}:/tmp/afc-set-dataobject.sh" 2>/dev/null
 
   $ gps_idx=$(R "ba-cli Device.DeviceInfo.Location.+" | sed -n 's/.*Device\.DeviceInfo\.Location\.\([0-9][0-9]*\)\..*/\1/p' | tail -1)
   $ sleep 0.5
