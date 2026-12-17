@@ -150,6 +150,35 @@ menuconfig INITOPT
 			stderr is suppressed during preinit (which is the default).
 
 
+choice
+	prompt "Serial console"
+	default PRPLOS_SERIAL_CONSOLE_LOGIN
+	help
+		What the serial and other consoles offer. The kernel still logs to
+		the console with every choice.
+
+config PRPLOS_SERIAL_CONSOLE_LOGIN
+	bool "Login prompt"
+	help
+		The console asks for a user name and password (ttylogin 1), and
+		root has no password in /etc/shadow ('!'), so nobody can log in
+		until a user is enabled with a password.
+
+config PRPLOS_SERIAL_CONSOLE_DISABLED
+	bool "No login"
+	help
+		No login process is started on any console listed in the generic
+		or target /etc/inittab. root has no password in /etc/shadow ('!').
+
+config PRPLOS_SERIAL_CONSOLE_ROOT_SHELL
+	bool "Root shell without a password (development only)"
+	help
+		A root shell without a password on the console, and an empty root
+		password in /etc/shadow. Set by the development profile; never
+		use it on a production build.
+
+endchoice
+
 menuconfig VERSIONOPT
 	bool "Version configuration options" if IMAGEOPT
 	default n

@@ -17,7 +17,8 @@ PKG_RELEASE:=$(COMMITCOUNT)
 
 PKG_FILE_DEPENDS:=$(PLATFORM_DIR)/ $(GENERIC_PLATFORM_DIR)/base-files/
 PKG_BUILD_DEPENDS:=usign/host ucert/host
-PKG_CONFIG_DEPENDS:=CONFIG_PACKAGE_wifi-scripts
+PKG_CONFIG_DEPENDS:=CONFIG_PACKAGE_wifi-scripts CONFIG_PRPLOS_SERIAL_CONSOLE_LOGIN \
+	CONFIG_PRPLOS_SERIAL_CONSOLE_DISABLED CONFIG_PRPLOS_SERIAL_CONSOLE_ROOT_SHELL
 PKG_LICENSE:=GPL-2.0
 
 # Extend depends from version.mk
@@ -250,6 +251,13 @@ endif
 
 	$(if $(CONFIG_TARGET_PREINIT_DISABLE_FAILSAFE), \
 		rm -f $(1)/etc/banner.failsafe,)
+
+	$(if $(CONFIG_PRPLOS_SERIAL_CONSOLE_ROOT_SHELL),, \
+		sed -i 's/^root::/root:!:/' $(1)/etc/shadow)
+	$(if $(CONFIG_PRPLOS_SERIAL_CONSOLE_LOGIN), \
+		sed -i "s/ttylogin='0'/ttylogin='1'/" $(1)/bin/config_generate)
+	$(if $(CONFIG_PRPLOS_SERIAL_CONSOLE_DISABLED), \
+		sed -i '/\/usr\/libexec\/login.sh/d' $(1)/etc/inittab)
 	$(if $(CONFIG_PACKAGE_wifi-scripts), \
 		rm -f $(1)/sbin/wifi,)
 
