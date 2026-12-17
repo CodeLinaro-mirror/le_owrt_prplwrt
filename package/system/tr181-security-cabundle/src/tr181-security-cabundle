@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2026 Consult Red
+# SPDX-License-Identifier: GPL-2.0-only
+"""Generate one Device.Security.CABundle bundle inside a package install directory.
+
+Called at build time by packages that install CA certificates, through the
+CABundle/Install macro of include/cabundle.mk. For one bundle directory it:
+
+1. concatenates the certificates into <dir>/ca-certificate.crt, unless --file
+   names a bundle file that another package installs;
+2. creates a <subject hash>.<n> link for each certificate;
+3. writes /etc/amx/tr181-security/defaults.d/<order>_<name>.odl, which
+   tr181-security loads into Device.Security.CABundle.
+"""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+ODL_DIR = "etc/amx/tr181-security/defaults.d"
+BUNDLE_FILE = "ca-certificate.crt"
+MAX_LINKS = 10
+NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
+ORDER_RE = re.compile(r"^[0-9]{2}$")
+LINK_RE = re.compile(r"^[0-9a-f]{8}\.[0-9]+$")
+
+ODL_TEMPLATE = """%populate {{
+    object Security.CABundle {{
+        instance add ("{name}") {{
+            parameter Enable = true;
+            parameter Name = "{name}";
+            parameter CADirURI = "file://{dir}";
+            parameter CAFileURI = "file://{file}";
+        }}
+    }}
+}}
+"""
+
+
+class CABundleError(Exception):
+    pass
+
+
+def on_device(path):
+    if not path.startswith("/"):
+        raise CABundleError("path must be absolute: %s" % path)
+    return os.path.normpath(path)
+
+
+def in_root(root, path):
+    return os.path.join(root, path.lstrip("/"))
+
+
+def subject_hash(cert):
+    result = subprocess.run(["openssl", "x509", "-hash", "-noout", "-in", cert],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            universal_newlines=True)
+    if result.returncode != 0:
+        raise CABundleError("cannot read certificate %s: %s"
+                            % (cert, result.stderr.strip()))
+    return result.stdout.strip()
+
+
+def certificates(cert_dir, exclude):
+    names = []
+    for name in sorted(os.listdir(cert_dir)):
+        path = os.path.join(cert_dir, name)
+        if not name.endswith(".crt") or name in exclude:
+            continue
+        if os.path.islink(path) or not os.path.isfile(path):
+            continue
+        names.append(name)
+    return names
+
+
+def write_bundle(cert_dir, names, bundle):
+    with open(bundle, "w") as out:
+        for name in names:
+            with open(os.path.join(cert_dir, name)) as cert:
+                text = cert.read()
+            out.write(text if text.endswith("\n") else text + "\n")
+
+
+def link_hashes(cert_dir, names):
+    links = {}
+    for entry in os.listdir(cert_dir):
+        path = os.path.join(cert_dir, entry)
+        if LINK_RE.match(entry) and os.path.islink(path):
+            links[entry] = os.readlink(path)
+
+    created = 0
+    for name in names:
+        cert_hash = subject_hash(os.path.join(cert_dir, name))
+        for suffix in range(MAX_LINKS):
+            link = "%s.%d" % (cert_hash, suffix)
+            if links.get(link) == name:
+                break
+            if link not in links and not os.path.lexists(os.path.join(cert_dir, link)):
+                os.symlink(name, os.path.join(cert_dir, link))
+                links[link] = name
+                created += 1
+                break
+        else:
+            raise CABundleError("more than %d certificates with hash %s in %s"
+                                % (MAX_LINKS, cert_hash, cert_dir))
+    return created
+
+
+def write_odl(root, name, order, dev_dir, dev_file):
+    odl_dir = in_root(root, ODL_DIR)
+    os.makedirs(odl_dir, exist_ok=True)
+    odl = os.path.join(odl_dir, "%s_%s.odl" % (order, name))
+    with open(odl, "w") as out:
+        out.write(ODL_TEMPLATE.format(name=name, dir=dev_dir, file=dev_file))
+    return "/" + os.path.relpath(odl, root)
+
+
+def generate(root, name, dev_dir, order, dev_file=None):
+    if not NAME_RE.match(name):
+        raise CABundleError("invalid bundle name '%s': letters, digits, '-' and '_', "
+                            "starting with a letter" % name)
+    if not ORDER_RE.match(order):
+        raise CABundleError("invalid order '%s': two digits" % order)
+
+    root = os.path.abspath(root)
+    dev_dir = on_device(dev_dir)
+    cert_dir = in_root(root, dev_dir)
+    if not os.path.isdir(cert_dir):
+        raise CABundleError("bundle directory not found: %s" % cert_dir)
+
+    if dev_file:
+        dev_file = on_device(dev_file)
+        exclude = {os.path.basename(dev_file)}
+    else:
+        dev_file = os.path.join(dev_dir, BUNDLE_FILE)
+        exclude = {BUNDLE_FILE}
+
+    names = certificates(cert_dir, exclude)
+    if not names:
+        raise CABundleError("no certificate in %s" % cert_dir)
+
+    if dev_file == os.path.join(dev_dir, BUNDLE_FILE):
+        write_bundle(cert_dir, names, in_root(root, dev_file))
+    link_hashes(cert_dir, names)
+    odl = write_odl(root, name, order, dev_dir, dev_file)
+    return names, odl
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", required=True, help="package install directory")
+    parser.add_argument("--name", required=True, help="bundle name (CABundle Name and Alias)")
+    parser.add_argument("--dir", required=True, help="bundle directory on the device")
+    parser.add_argument("--order", required=True, help="two-digit load order of the ODL file")
+    parser.add_argument("--file", help="bundle file on the device, installed by another package")
+    args = parser.parse_args(argv)
+
+    try:
+        names, odl = generate(args.root, args.name, args.dir, args.order, args.file)
+    except (CABundleError, OSError) as err:
+        print("tr181-security-cabundle: error: %s" % err, file=sys.stderr)
+        return 1
+    print("tr181-security-cabundle: %s: %d certificate(s), %s"
+          % (args.name, len(names), odl))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
