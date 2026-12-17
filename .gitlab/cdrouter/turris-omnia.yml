@@ -1,6 +1,6 @@
 .turris-cdrouter: &turris_cdrouter
   allow_failure: true
-  needs: ["build test mvebu prpl security"]
+  needs: ["build test mvebu prpl security ci"]
   extends:
     - .turris-omnia testbed
     - .cdrouter

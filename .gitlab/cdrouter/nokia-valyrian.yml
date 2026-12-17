@@ -1,5 +1,5 @@
 .nokia-valyrian: &nokia_valyrian
-  needs: ["build test airoha_an7581 prpl security"]
+  needs: ["build test airoha_an7581 prpl security ci"]
   extends:
     - .nokia-valyrian testbed
     - .cdrouter

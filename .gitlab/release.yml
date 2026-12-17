@@ -6,13 +6,13 @@ upload:
   image: curlimages/curl:8.4.0
 
   needs:
-    - job: build test ipq807x prpl security
-    - job: build test mvebu prpl security
-    - job: build test x86_64 prpl security
-    - job: build test qca_ipq95xx prpl cellular security thread
-    - job: build test mtk_filogic prpl security
-    - job: build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread
-    - job: build test airoha_an7581 prpl security
+    - job: build test ipq807x prpl security ci
+    - job: build test mvebu prpl security ci
+    - job: build test x86_64 prpl security ci
+    - job: build test qca_ipq95xx prpl cellular security thread ci
+    - job: build test mtk_filogic prpl security ci
+    - job: build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread ci
+    - job: build test airoha_an7581 prpl security ci
 
   rules:
     - if: '$CI_COMMIT_TAG =~ /^prplware-v[0-9]+\.[0-9]+\.[0-9]+.*$/'

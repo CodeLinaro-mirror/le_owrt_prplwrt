@@ -119,7 +119,7 @@ def _wip_tag_override_allowed(
     if alias != "Freedom":
         return False
     build = definitions.get(
-        "build test qca_ipq95xx prpl cellular security thread", {}
+        "build test qca_ipq95xx prpl cellular security thread ci", {}
     )
     script = build.get("script", []) if isinstance(build, dict) else []
     script_text = "\n".join(str(command) for command in script)

@@ -186,7 +186,7 @@ stages:
   - coverity
   - blackduck
 
-build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread:
+build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread ci:
   extends: .build test config
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -211,7 +211,7 @@ build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security
       allow_failure: true
     - when: manual
 
-build test mvebu prpl security:
+build test mvebu prpl security ci:
   extends: .build test config
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -233,7 +233,7 @@ build test mvebu prpl security:
       allow_failure: true
     - when: manual
 
-build test x86_64 prpl security:
+build test x86_64 prpl security ci:
   extends: .build test config
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -258,7 +258,38 @@ build test x86_64 prpl security:
       allow_failure: true
     - when: manual
 
-build test ipq807x prpl security:
+build test x86_64 prpl security:
+  extends: .build test config
+  variables:
+    CI_BUILD_CONFIG: >
+      +DEVEL +BUILD_LOG +TARGET_ROOTFS_TARGZ
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == $CI_DESIGNATED_BRANCH'
+    - if: '$CI_COMMIT_TAG =~ /^prplware-v[0-9]+\.[0-9]+\.[0-9]+.*$/'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - profiles/**
+        - package/base-files/**
+      when: manual
+      allow_failure: false
+    - when: manual
+
+check production x86_64:
+  stage: build
+  image: "$CI_REGISTRY_IMAGE/$CI_DESIGNATED_BRANCH_SLUG/builder:latest"
+  needs: ["build test x86_64 prpl security"]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: on_success
+  script:
+    - mkdir rootfs
+    - tar xzf bin/targets/x86/64/prplos-x86-64-generic-rootfs.tar.gz -C rootfs
+    - .gitlab/scripts/check-production-rootfs.sh rootfs bin/targets/x86/64/config.buildinfo
+
+build test ipq807x prpl security ci:
   extends: .build test config
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -280,7 +311,7 @@ build test ipq807x prpl security:
       allow_failure: true
     - when: manual
 
-build test mtk_filogic prpl security:
+build test mtk_filogic prpl security ci:
   extends: .build test config
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -302,7 +333,7 @@ build test mtk_filogic prpl security:
       allow_failure: true
     - when: manual
 
-build test airoha_an7581 prpl security:
+build test airoha_an7581 prpl security ci:
   extends: .build test config
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -324,7 +355,7 @@ build test airoha_an7581 prpl security:
       allow_failure: true
     - when: manual
 
-build test qca_ipq95xx prpl cellular security thread:
+build test qca_ipq95xx prpl cellular security thread ci:
   extends: .build test config
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -349,16 +380,16 @@ build test qca_ipq95xx prpl cellular security thread:
       allow_failure: true
     - when: manual
 
-build test qca_ipq95xx extender_minimal cellular security thread:
+build test qca_ipq95xx extender_minimal cellular security thread ci:
   extends: .build test config
 
-build test qca_ipq95xx extender_full cellular security thread:
+build test qca_ipq95xx extender_full cellular security thread ci:
   extends: .build test config
 
-build test qca_ipq52xx prpl cellular security thread:
+build test qca_ipq52xx prpl cellular security thread ci:
   extends: .build test config
 
-build test qca_ipq96xx prpl cellular security thread:
+build test qca_ipq96xx prpl cellular security thread ci:
   extends: .build test config
 
 coverity scan qca_ipq95xx prpl extender_full cellular thread:
@@ -375,7 +406,7 @@ blackduck scan qca_ipq95xx prpl extender_full cellular security thread:
   extends: .blackduck scan config
 
 cram Omnia [auto]:
-  needs: ["build test mvebu prpl security"]
+  needs: ["build test mvebu prpl security ci"]
   extends:
     - .turris-omnia testbed
     - .cram_component_auto
@@ -393,7 +424,7 @@ cram Omnia [auto]:
       allow_failure: true
 
 cram Haze [auto]:
-  needs: ["build test ipq807x prpl security"]
+  needs: ["build test ipq807x prpl security ci"]
   extends:
     - .prpl-haze testbed
     - .cram_component_auto
@@ -411,7 +442,7 @@ cram Haze [auto]:
       allow_failure: true
 
 cram OSPv2 [auto]:
-  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread"]
+  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread ci"]
   extends:
     - .mxl25641-hdk-6 testbed
     - .cram_component_auto
@@ -430,7 +461,7 @@ cram OSPv2 [auto]:
       allow_failure: true
 
 cram Freedom [auto]:
-  needs: ["build test qca_ipq95xx prpl cellular security thread"]
+  needs: ["build test qca_ipq95xx prpl cellular security thread ci"]
   extends:
     - .wnc-freedom testbed
     - .cram_component_auto
@@ -449,7 +480,7 @@ cram Freedom [auto]:
       allow_failure: true
 
 cram Mozart [auto]:
-  needs: ["build test mtk_filogic prpl security"]
+  needs: ["build test mtk_filogic prpl security ci"]
   extends:
     - .arcadyan-mozart testbed
     - .cram_component_auto
@@ -467,7 +498,7 @@ cram Mozart [auto]:
       allow_failure: true
 
 cram Valyrian [auto]:
-  needs: ["build test airoha_an7581 prpl security"]
+  needs: ["build test airoha_an7581 prpl security ci"]
   extends:
     - .nokia-valyrian testbed
     - .cram_component_auto
@@ -487,7 +518,7 @@ cram Valyrian [auto]:
 cram QEMU x86-64 [auto]:
   allow_failure: true
   timeout: 60 minutes
-  needs: ["build test x86_64 prpl security"]
+  needs: ["build test x86_64 prpl security ci"]
   extends:
     - .qemu-x86-64 testbed
     - .cram_component_auto_selection
@@ -517,7 +548,7 @@ report cram selection:
 cram Omnia [full]:
   timeout: 130 minutes  # need 118..127 min
   allow_failure: true
-  needs: ["build test mvebu prpl security"]
+  needs: ["build test mvebu prpl security ci"]
   extends: .turris-omnia testbed
   variables:
     RUNNER_SCRIPT_TIMEOUT: 7200s  # need 118..127 min
@@ -525,21 +556,21 @@ cram Omnia [full]:
 
 cram Omnia [prplmesh]:
   allow_failure: true
-  needs: ["build test mvebu prpl security"]
+  needs: ["build test mvebu prpl security ci"]
   extends: .turris-omnia testbed
   variables:
     COMPONENT: prplmesh
 
 cram Omnia [lcm]:
   allow_failure: true
-  needs: ["build test mvebu prpl security"]
+  needs: ["build test mvebu prpl security ci"]
   extends: .turris-omnia testbed
   variables:
     COMPONENT: lcm
 
 cram Omnia [prplos]:
   allow_failure: true
-  needs: ["build test mvebu prpl security"]
+  needs: ["build test mvebu prpl security ci"]
   extends: .turris-omnia testbed
   variables:
     COMPONENT: prplos
@@ -547,7 +578,7 @@ cram Omnia [prplos]:
 cram Haze [full]:
   timeout: 130 minutes  # need 118..127 min
   allow_failure: true
-  needs: ["build test ipq807x prpl security"]
+  needs: ["build test ipq807x prpl security ci"]
   extends: .prpl-haze testbed
   variables:
     RUNNER_SCRIPT_TIMEOUT: 7200s  # need 118..127 min
@@ -555,73 +586,73 @@ cram Haze [full]:
 
 cram Haze [prplmesh]:
   allow_failure: true
-  needs: ["build test ipq807x prpl security"]
+  needs: ["build test ipq807x prpl security ci"]
   extends: .prpl-haze testbed
   variables:
     COMPONENT: prplmesh
 
 cram Haze [lcm]:
   allow_failure: true
-  needs: ["build test ipq807x prpl security"]
+  needs: ["build test ipq807x prpl security ci"]
   extends: .prpl-haze testbed
   variables:
     COMPONENT: lcm
 
 cram Haze [prplos]:
   allow_failure: true
-  needs: ["build test ipq807x prpl security"]
+  needs: ["build test ipq807x prpl security ci"]
   extends: .prpl-haze testbed
   variables:
     COMPONENT: prplos
 
 cram OSPv2 [full]:
   timeout: 130 minutes  # need 118..127 min
-  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread"]
+  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread ci"]
   extends: .mxl25641-hdk-6 testbed
   variables:
     RUNNER_SCRIPT_TIMEOUT: 7200s  # need 118..127 min
     COMPONENT: full
 
 cram OSPv2 [prplmesh]:
-  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread"]
+  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread ci"]
   extends: .mxl25641-hdk-6 testbed
   variables:
     COMPONENT: prplmesh
 
 cram OSPv2 [lcm]:
-  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread"]
+  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread ci"]
   extends: .mxl25641-hdk-6 testbed
   variables:
     COMPONENT: lcm
 
 cram OSPv2 [prplos]:
-  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread"]
+  needs: ["build test mxl_x86_osp_tb341_v2 mxl_wlan_hostap_ng_wav700 prpl cellular security thread ci"]
   extends: .mxl25641-hdk-6 testbed
   variables:
     COMPONENT: prplos
 
 cram Freedom [full]:
   timeout: 130 minutes  # need 118..127 min
-  needs: ["build test qca_ipq95xx prpl cellular security thread"]
+  needs: ["build test qca_ipq95xx prpl cellular security thread ci"]
   extends: .wnc-freedom testbed
   variables:
     RUNNER_SCRIPT_TIMEOUT: 7200s  # need 118..127 min
     COMPONENT: full
 
 cram Freedom [prplmesh]:
-  needs: ["build test qca_ipq95xx prpl cellular security thread"]
+  needs: ["build test qca_ipq95xx prpl cellular security thread ci"]
   extends: .wnc-freedom testbed
   variables:
     COMPONENT: prplmesh
 
 cram Freedom [lcm]:
-  needs: ["build test qca_ipq95xx prpl cellular security thread"]
+  needs: ["build test qca_ipq95xx prpl cellular security thread ci"]
   extends: .wnc-freedom testbed
   variables:
     COMPONENT: lcm
 
 cram Freedom [prplos]:
-  needs: ["build test qca_ipq95xx prpl cellular security thread"]
+  needs: ["build test qca_ipq95xx prpl cellular security thread ci"]
   extends: .wnc-freedom testbed
   variables:
     COMPONENT: prplos
@@ -629,7 +660,7 @@ cram Freedom [prplos]:
 cram Mozart [full]:
   timeout: 130 minutes  # need 118..127 min
   needs:
-    - job: build test mtk_filogic prpl security
+    - job: build test mtk_filogic prpl security ci
       optional: true
   extends: .arcadyan-mozart testbed
   variables:
@@ -638,7 +669,7 @@ cram Mozart [full]:
 
 cram Mozart [prplmesh]:
   needs:
-    - job: build test mtk_filogic prpl security
+    - job: build test mtk_filogic prpl security ci
       optional: true
   extends: .arcadyan-mozart testbed
   variables:
@@ -646,7 +677,7 @@ cram Mozart [prplmesh]:
 
 cram Mozart [lcm]:
   needs:
-    - job: build test mtk_filogic prpl security
+    - job: build test mtk_filogic prpl security ci
       optional: true
   extends: .arcadyan-mozart testbed
   variables:
@@ -654,7 +685,7 @@ cram Mozart [lcm]:
 
 cram Mozart [prplos]:
   needs:
-    - job: build test mtk_filogic prpl security
+    - job: build test mtk_filogic prpl security ci
       optional: true
   extends: .arcadyan-mozart testbed
   variables:
@@ -663,7 +694,7 @@ cram Mozart [prplos]:
 cram Valyrian [full]:
   timeout: 130 minutes  # need 118..127 min
   needs:
-    - job: build test airoha_an7581 prpl security
+    - job: build test airoha_an7581 prpl security ci
       optional: true
   extends: .nokia-valyrian testbed
   variables:
@@ -672,7 +703,7 @@ cram Valyrian [full]:
 
 cram Valyrian [prplmesh]:
   needs:
-    - job: build test airoha_an7581 prpl security
+    - job: build test airoha_an7581 prpl security ci
       optional: true
   extends: .nokia-valyrian testbed
   variables:
@@ -680,7 +711,7 @@ cram Valyrian [prplmesh]:
 
 cram Valyrian [lcm]:
   needs:
-    - job: build test airoha_an7581 prpl security
+    - job: build test airoha_an7581 prpl security ci
       optional: true
   extends: .nokia-valyrian testbed
   variables:
@@ -688,7 +719,7 @@ cram Valyrian [lcm]:
 
 cram Valyrian [prplos]:
   needs:
-    - job: build test airoha_an7581 prpl security
+    - job: build test airoha_an7581 prpl security ci
       optional: true
   extends: .nokia-valyrian testbed
   variables:
@@ -697,7 +728,7 @@ cram Valyrian [prplos]:
 cram QEMU x86-64 [full]:
   allow_failure: true
   timeout: 60 minutes
-  needs: ["build test x86_64 prpl security"]
+  needs: ["build test x86_64 prpl security ci"]
   extends: .qemu-x86-64 testbed
   variables:
     COMPONENT: full
@@ -705,7 +736,7 @@ cram QEMU x86-64 [full]:
 cram QEMU x86-64 [smoke]:
   allow_failure: true
   timeout: 10 minutes
-  needs: ["build test x86_64 prpl security"]
+  needs: ["build test x86_64 prpl security ci"]
   extends: .qemu-x86-64 testbed
   variables:
     COMPONENT: smoke
@@ -713,7 +744,7 @@ cram QEMU x86-64 [smoke]:
 cram QEMU x86-64 [prplmesh]:
   allow_failure: true
   timeout: 10 minutes
-  needs: ["build test x86_64 prpl security"]
+  needs: ["build test x86_64 prpl security ci"]
   extends: .qemu-x86-64 testbed
   variables:
     COMPONENT: prplmesh
@@ -721,7 +752,7 @@ cram QEMU x86-64 [prplmesh]:
 cram QEMU x86-64 [lcm]:
   allow_failure: true
   timeout: 45 minutes
-  needs: ["build test x86_64 prpl security"]
+  needs: ["build test x86_64 prpl security ci"]
   extends: .qemu-x86-64 testbed
   variables:
     COMPONENT: lcm
@@ -729,7 +760,7 @@ cram QEMU x86-64 [lcm]:
 cram QEMU x86-64 [prplos]:
   allow_failure: true
   timeout: 45 minutes
-  needs: ["build test x86_64 prpl security"]
+  needs: ["build test x86_64 prpl security ci"]
   extends: .qemu-x86-64 testbed
   variables:
     COMPONENT: prplos

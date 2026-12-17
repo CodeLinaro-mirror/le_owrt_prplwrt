@@ -1,6 +1,6 @@
 build Docker image ib-mvebu-cortexa9:
   stage: docker SDK and IB
-  needs: ["build test mvebu prpl security"]
+  needs: ["build test mvebu prpl security ci"]
   variables:
     DOCKER_DOCKERFILE_PATH: .gitlab/docker/ib
     DOCKER_BUILD_EXTRA_ARGS: --build-arg DESIGNATED_BRANCH_SLUG=$CI_DESIGNATED_BRANCH_SLUG
@@ -23,7 +23,7 @@ deploy Docker image ib-mvebu-cortexa9:
 
 build Docker image ib-x86-64:
   stage: docker SDK and IB
-  needs: ["build test x86_64 prpl security"]
+  needs: ["build test x86_64 prpl security ci"]
   variables:
     DOCKER_DOCKERFILE_PATH: .gitlab/docker/ib
     DOCKER_BUILD_EXTRA_ARGS: --build-arg DESIGNATED_BRANCH_SLUG=$CI_DESIGNATED_BRANCH_SLUG
@@ -46,7 +46,7 @@ deploy Docker image ib-x86-64:
 
 build Docker image ib-qualcommax-ipq807x:
   stage: docker SDK and IB
-  needs: ["build test ipq807x prpl security"]
+  needs: ["build test ipq807x prpl security ci"]
   variables:
     DOCKER_DOCKERFILE_PATH: .gitlab/docker/ib
     DOCKER_BUILD_EXTRA_ARGS: --build-arg DESIGNATED_BRANCH_SLUG=$CI_DESIGNATED_BRANCH_SLUG
