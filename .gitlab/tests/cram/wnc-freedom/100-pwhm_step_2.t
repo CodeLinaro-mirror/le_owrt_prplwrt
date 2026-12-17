@@ -487,6 +487,12 @@ Resume prplMesh:
 
   $ prplmesh_start
 
+Restore DPP onboarding (disabled in 100-pwhm_step_1.t, FEAT-68 workaround):
+
+  $ R "amx_poll_object ubus X_PRPLWARE-COM_Agent.Configuration. 60"
+  $ R "ba-cli X_PRPLWARE-COM_Agent.Configuration.EnableDPPOnboarding=1 | grep -v '>' | grep 'EnableDPPOnboarding='"
+  X_PRPLWARE-COM_Agent.Configuration.EnableDPPOnboarding=1
+
   $ R logger -t cram "Stopping PWHM test .."
 
 Wait for prplMesh before leaving the test:

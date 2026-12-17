@@ -10,7 +10,22 @@ Create R alias:
   $ check_wifi_defaults
   $ testbed_set_wifi_defaults
 
+FEAT-68 DPP workaround: while one of its BSSs is a DPP Relay, pWHM restarts
+hostapd instead of re-adding a link or a BSS (PROVISORY guard until the hostapd
+relay cleanup fix), and this test checks that hostapd is not restarted.
+Disable DPP onboarding in the prplMesh Agent before stopping it (restored at the
+end of 100-pwhm_step_2.t):
+
+  $ R "ba-cli X_PRPLWARE-COM_Agent.Configuration.EnableDPPOnboarding=0 | grep -v '>' | grep 'EnableDPPOnboarding='"
+  X_PRPLWARE-COM_Agent.Configuration.EnableDPPOnboarding=0
+
   $ prplmesh_stop
+
+DPP.Enable is persistent: make sure no AccessPoint keeps the DPP Relay enabled:
+
+  $ wifi_dm "AccessPoint.*.DPP.Enable=0" "WiFi." "ba-cli" > /dev/null
+  $ wifi_dm "AccessPoint.*.DPP.Enable?" "WiFi." "ba-cli" | grep -c 'DPP.Enable=0'
+  9
 
 #####################################
 # Check defaults                    #
@@ -94,6 +109,11 @@ Save hostap pid:
 
   $ hostap_pid=$(R pgrep -f 'hostapd')
   $ R logger -t cram "hostap PID : $hostap_pid"
+
+Check that hostapd runs without DPP Relay (FEAT-68 workaround above):
+
+  $ R "grep -q '^dpp_controller=' /tmp/wlan2_hapd.conf || echo 'no DPP Relay'"
+  no DPP Relay
 
 Save all the current ifindexes and verify inodes (FEAT-389):
 
