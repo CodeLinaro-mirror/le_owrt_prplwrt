@@ -72,7 +72,7 @@ xml_entry() {
 
 # senml_entry NAME : the <senml ... n="NAME" ...></senml> element of a SenML value.
 senml_entry() {
-    xml_entry "<senml [^>]*n=\\\"$1\\\"[^>]*>[^<]*</senml>"
+    xml_entry "<senml [^>]*n=\"$1\"[^>]*>[^<]*</senml>"
 }
 
 # senml_value NAME : extract the numeric v attribute of a named SenML entry.
