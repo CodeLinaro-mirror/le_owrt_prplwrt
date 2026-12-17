@@ -1098,6 +1098,7 @@ Device.Firewall.InterfaceSetting.{i}.IPv6SpoofingProtection                     
 Device.Firewall.InterfaceSetting.{i}.Interface                                                       proto::tr181-firewall
 Device.Firewall.InterfaceSetting.{i}.Status                                                          proto::tr181-firewall
 Device.Firewall.InterfaceSetting.{i}.StealthMode                                                     proto::tr181-firewall
+Device.Firewall.InterfaceSetting.{i}.X_PRPLWARE-COM_IPv6BogonFilter                                  proto::tr181-firewall
 Device.Firewall.InterfaceSettingNumberOfEntries                                                      proto::tr181-firewall
 Device.Firewall.LastChange                                                                           proto::tr181-firewall
 Device.Firewall.Level.{i}.                                                                           proto::tr181-firewall
