@@ -1017,3 +1017,55 @@ testbed_set_wifi_defaults() {
     'Device.WiFi.Radio.2.X_PRPLWARE-COM_IEEE80211be.MLReconfigurationCount=5' \
     'Device.WiFi.Radio.3.X_PRPLWARE-COM_IEEE80211be.MLReconfigurationCount=5'
 }
+
+# Poll the hostapd configuration of an interface until it has the expected number
+# of lines matching a basic regex, or the timeout (default 30 s) expires, then
+# print the matching lines.
+# In : interface name, basic regex, expected line count, timeout (optional)
+# Out : the matching lines, "no match" when there is none
+wait_hapd_conf_lines() {
+  local conf="/tmp/${1%.*}_hapd.conf"
+  local re="$2"
+  local count="$3"
+  local timeout="${4:-30}"
+  local i=0
+
+  while [ "$i" -lt "$timeout" ]; do
+    [ "$(R "grep -c '$re' $conf")" = "$count" ] && break
+    i=$((i + 1))
+    sleep 1
+  done
+
+  R logger -t cram "wait_hapd_conf_lines: '$re' in $conf after ${i}s"
+  R "grep '$re' $conf || echo 'no match'"
+}
+
+# Disable all AccessPoints and wait until every AccessPoint.Status is Disabled
+# In : optional timeout in seconds (default 15)
+# Out : empty on success; error text and return 1 on failure
+disable_all_aps() {
+ local timeout=${1:-15}
+ local res
+ local status
+
+ R logger -t cram "disable_all_aps: disable all AccessPoints"
+
+ if ! res=$(wifi_dm "AccessPoint.*.Enable=0"); then
+  echo "ERROR: disable_all_aps failed to set AccessPoint.*.Enable=0"
+  echo "$res"
+  return 1
+ fi
+
+ while [ "$timeout" -gt 0 ]; do
+  status=$(get_ap_status)
+  if [ -n "$status" ] && ! printf '%s\n' "$status" | grep -qv 'Status="Disabled"'; then
+   return 0
+  fi
+  timeout=$((timeout - 1))
+  sleep 1
+ done
+
+ echo "ERROR: disable_all_aps timed out waiting for AccessPoint Status=Disabled"
+ printf '%s\n' "$status"
+ return 1
+}
