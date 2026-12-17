@@ -1,0 +1,25 @@
+---
+description: Development settings (web server, web UI, REST API, root and admin logins, SSH on LAN), never for production builds
+
+packages:
+  - lighttpd
+  - lighttpd-mod-auth
+  - lighttpd-mod-authn_file
+  - lighttpd-mod-fastcgi
+  - lighttpd-mod-openssl
+  - mod-httpaccess-lighttpd
+  - prpl-webui
+  - tr181-httpaccess
+  - tr181-rest-api
+
+diffconfig: |
+  # CONFIG_LIGHTTPD_CRYPTOLIB_MBEDTLS is not set
+  CONFIG_LIGHTTPD_CRYPTOLIB_OPENSSL=y
+  CONFIG_INCLUDE_CONFIG=y
+  CONFIG_BUSYBOX_CONFIG_NC=y
+  CONFIG_DROPBEAR_DBCLIENT=y
+  CONFIG_SAH_AMX_USERMANAGEMENT_DEFAULT_ADMIN_PASSWORD="admin"
+  CONFIG_PRPL_CONFIGURATION_DEVELOPMENT=y
+  CONFIG_PRPLOS_SERIAL_CONSOLE_ROOT_SHELL=y
+  CONFIG_PRPL_DEVELOPMENT_BUILD=y
+  CONFIG_SAH_AMX_FCGI_SESSION_DUMMY=y

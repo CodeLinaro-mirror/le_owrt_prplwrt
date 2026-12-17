@@ -1,5 +1,8 @@
 ---
-description: Debugging tools and features
+description: Debugging tools and development settings, never for production builds
+
+include:
+  - development
 
 packages:
   - tcpdump
@@ -13,4 +16,5 @@ diffconfig: |
   CONFIG_BUSYBOX_DEFAULT_HUSH_SAVEHISTORY=y
   CONFIG_BUILD_LOG=y
   CONFIG_WPA_MSG_MIN_PRIORITY=0
-
+  CONFIG_KERNEL_SLUB_DEBUG=y
+  CONFIG_KERNEL_PROC_PAGE_MONITOR=y

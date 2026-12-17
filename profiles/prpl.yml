@@ -41,11 +41,6 @@ packages:
   - libfwrules
   - libnetmodel
   - libp11
-  - lighttpd
-  - lighttpd-mod-auth
-  - lighttpd-mod-authn_file
-  - lighttpd-mod-fastcgi
-  - lighttpd-mod-openssl
   - lua-amx
   - mcastd-core
   - mcastd-noforward
@@ -53,7 +48,6 @@ packages:
   - miniupnpd-prpl
   - mod-autosensing
   - mod-busstats
-  - mod-httpaccess-lighttpd
   - mod-ppp-daemon
   - mod-ra-radvd
   - mod-routing-dhcp
@@ -63,7 +57,6 @@ packages:
   - netmodel-gni
   - netmodel-ppp
   - netmodel-xpon
-  - prpl-webui
   - pkcs11-provider
   - softhsm2
   - tr181-bulkdata
@@ -75,7 +68,6 @@ packages:
   - tr181-dynamicdns
   - tr181-gnimanager
   - tr181-homeplug
-  - tr181-httpaccess
   - tr181-ipdiagnostics
   - tr181-powerstatus
   - tr181-logical
@@ -85,7 +77,6 @@ packages:
   - tr181-neighbordiscovery
   - tr181-pcp
   - tr181-ppp
-  - tr181-rest-api
   - tr181-routeradvertisement
   - tr181-sfp
   - tr181-upnp
@@ -99,8 +90,6 @@ packages:
 diffconfig: |
           CONFIG_PACKAGE_ppp-prpl=y
           # CONFIG_PACKAGE_dnsmasq is not set
-          # CONFIG_LIGHTTPD_CRYPTOLIB_MBEDTLS is not set
-          CONFIG_LIGHTTPD_CRYPTOLIB_OPENSSL=y
           CONFIG_SAH_AMX_TR181_DEVICE_OBUSPA_SUPPORT=y
           CONFIG_PACKAGE_mod-xpon-prpl-mock=m
           CONFIG_PACKAGE_ipset=y

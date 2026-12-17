@@ -443,4 +443,12 @@ menu "Global build settings"
 		  execute untrusted bytecode and selects the seccomp-variants
 		  of procd
 
+	config PRPL_DEVELOPMENT_BUILD
+		bool "Development build (never for production)"
+		default n
+		help
+		  Marks a development build. Options that must never reach a
+		  production build depend on it. Set by the development profile,
+		  which the ci and debug profiles include.
+
 endmenu

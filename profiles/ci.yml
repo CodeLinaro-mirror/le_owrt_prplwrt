@@ -1,0 +1,10 @@
+---
+description: prplOS CI test builds (development settings, CDRouter USP test controller), never for production builds
+
+include:
+  - development
+
+diffconfig: |
+  CONFIG_OBUSPA_CDROUTER_TEST_CONTROLLER=y
+  CONFIG_KERNEL_SLUB_DEBUG=y
+  CONFIG_KERNEL_PROC_PAGE_MONITOR=y
