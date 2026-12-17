@@ -8,7 +8,7 @@ fixed, remove this test and add IEEE1905 to fixtures/obuspa.expected:
 
   $ alias R="${CRAM_REMOTE_COMMAND:-}"
 
-  $ R obuspa -f /etc/obuspa.db -c dump datamodel | grep Device.IEEE1905
+  $ R obuspa -f /etc/obuspa/obuspa.db -c dump datamodel | grep Device.IEEE1905
   Device.IEEE1905.                                                                                     proto::prplmesh-controller
   Device.IEEE1905.Network.                                                                             proto::prplmesh-controller
   Device.IEEE1905.Network.AL.{i}.                                                                      proto::prplmesh-controller

@@ -8,7 +8,7 @@ Check Ubus DM and DataModelMapper USP DM shows same values
 
   $ WIFI_SSID_1=$(R "ba-cli -j -l WiFi.SSID.1.SSID? | jsonfilter -e '@[0][\"WiFi.SSID.1.\"].SSID'")
   $ MAPPED_WIFI_SSID_1=$(R "usp-cli -j -l Device.WiFi.SSID.1.SSID? | jsonfilter -e '@[0][\"Device.WiFi.SSID.1.\"].SSID'")
-  $ USP_WIFI_SSID_1=$(R "obuspa -f /etc/obuspa.db -c get  Device.WiFi.SSID.1.SSID | sed -n 's/^.* => //p'")
+  $ USP_WIFI_SSID_1=$(R "obuspa -f /etc/obuspa/obuspa.db -c get  Device.WiFi.SSID.1.SSID | sed -n 's/^.* => //p'")
 
   $ [ "$WIFI_SSID_1" = "$MAPPED_WIFI_SSID_1" ]
   $ [ "$USP_WIFI_SSID_1" = "$MAPPED_WIFI_SSID_1" ]
@@ -22,21 +22,21 @@ Change a DM from Ubus and Check Again (2.4GHz private vap SSID):
 
   $ WIFI_SSID_1=$(R "ba-cli -j -l WiFi.SSID.1.SSID? | jsonfilter -e '@[0][\"WiFi.SSID.1.\"].SSID'")
   $ MAPPED_WIFI_SSID_1=$(R "usp-cli -j -l Device.WiFi.SSID.1.SSID? | jsonfilter -e '@[0][\"Device.WiFi.SSID.1.\"].SSID'")
-  $ USP_WIFI_SSID_1=$(R "obuspa -f /etc/obuspa.db -c get  Device.WiFi.SSID.1.SSID | sed -n 's/^.* => //p'")
+  $ USP_WIFI_SSID_1=$(R "obuspa -f /etc/obuspa/obuspa.db -c get  Device.WiFi.SSID.1.SSID | sed -n 's/^.* => //p'")
 
   $ [ "$WIFI_SSID_1" = "$MAPPED_WIFI_SSID_1" ]
   $ [ "$USP_WIFI_SSID_1" = "$MAPPED_WIFI_SSID_1" ]
  
 Change a DM from Mapper and Check Again (2.4GHz endpoint SSID):
 
-  $ R "obuspa -f /etc/obuspa.db -c set Device.WiFi.SSID.2.SSID \"prplOSnew2\""
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c set Device.WiFi.SSID.2.SSID \"prplOSnew2\""
   Device.WiFi.SSID.2.SSID => prplOSnew2
 
   $ sleep 2
 
   $ WIFI_SSID_2=$(R "ba-cli -j -l WiFi.SSID.2.SSID? | jsonfilter -e '@[0][\"WiFi.SSID.2.\"].SSID'")
   $ MAPPED_WIFI_SSID_2=$(R "usp-cli -j -l Device.WiFi.SSID.2.SSID? | jsonfilter -e '@[0][\"Device.WiFi.SSID.2.\"].SSID'")
-  $ USP_WIFI_SSID_2=$(R "obuspa -f /etc/obuspa.db -c get  Device.WiFi.SSID.2.SSID | sed -n 's/^.* => //p'")
+  $ USP_WIFI_SSID_2=$(R "obuspa -f /etc/obuspa/obuspa.db -c get  Device.WiFi.SSID.2.SSID | sed -n 's/^.* => //p'")
 
   $ [ "$WIFI_SSID_2" = "$MAPPED_WIFI_SSID_2" ]
   $ [ "$USP_WIFI_SSID_2" = "$MAPPED_WIFI_SSID_2" ]

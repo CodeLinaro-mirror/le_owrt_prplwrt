@@ -2,7 +2,7 @@
 
 case "${1:-generic}" in
     generic)
-        obuspa -f /etc/obuspa.db -c dump datamodel | grep '^Device.' | grep -v \
+        obuspa -f /etc/obuspa/obuspa.db -c dump datamodel | grep '^Device.' | grep -v \
             -e 'proto::cellular-manager' \
             -e 'Device.IEEE1905.' \
             -e 'Device.WiFi.AccessPoint.{i}.Vendor.' \
@@ -12,7 +12,7 @@ case "${1:-generic}" in
             -e 'Device.WiFi.Vendor.ReconfManager.'
         ;;
     cellular)
-        obuspa -f /etc/obuspa.db -c dump datamodel | \
+        obuspa -f /etc/obuspa/obuspa.db -c dump datamodel | \
             grep '^Device.' | sort | \
             grep -e 'proto::cellular-manager' || true
         ;;

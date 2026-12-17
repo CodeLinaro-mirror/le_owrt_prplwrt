@@ -16,11 +16,11 @@ Skip the test because it should be run only on extender device:
   $ IFACE=$([ ${WAN_IFACES} -gt 0 ] && echo "wan" || echo "lan")
   $ DHCP4_CLIENT_REF="DHCPv4Client.Client.${IFACE}"
   $ START_TIME=$(R "date +\"%Y %b %d %H:%M:%S\"")
-  $ R "obuspa -f /etc/obuspa.db -c prototrace 1" > /dev/null
-  $ event_subscription=$(R "obuspa -f /etc/obuspa.db -c add Device.LocalAgent.Subscription. | cut -d' ' -f2")
-  $ R "obuspa -f /etc/obuspa.db -c set ${event_subscription}.NotifType Event" > /dev/null
-  $ R "obuspa -f /etc/obuspa.db -c set ${event_subscription}.ReferenceList Device.GatewayInfo.CWMPGatewayDiscovered!" > /dev/null
-  $ R "obuspa -f /etc/obuspa.db -c set ${event_subscription}.Enable true" > /dev/null
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c prototrace 1" > /dev/null
+  $ event_subscription=$(R "obuspa -f /etc/obuspa/obuspa.db -c add Device.LocalAgent.Subscription. | cut -d' ' -f2")
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c set ${event_subscription}.NotifType Event" > /dev/null
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c set ${event_subscription}.ReferenceList Device.GatewayInfo.CWMPGatewayDiscovered!" > /dev/null
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c set ${event_subscription}.Enable true" > /dev/null
 
 Prepare DHCP request option-125:
 
@@ -41,7 +41,7 @@ Check that changes from DHCPv4 Option 125 are applied:
   Device.GatewayInfo.ManufacturerOUI="manufactureroui4"
   Device.GatewayInfo.ProductClass="deviceproductclass4"
   Device.GatewayInfo.SerialNumber="deviceserialnumber4"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.GatewayInfo."
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.GatewayInfo."
   Device.GatewayInfo.ManufacturerOUI => manufactureroui4
   Device.GatewayInfo.EndpointID => 
   Device.GatewayInfo.SerialNumber => deviceserialnumber4
@@ -79,7 +79,7 @@ Check that parameters are reset when an empty Option 125 is received:
   GatewayInfo.ManufacturerOUI=""
   GatewayInfo.ProductClass=""
   GatewayInfo.SerialNumber=""
-  $ R "obuspa -f /etc/obuspa.db -c get Device.GatewayInfo."
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.GatewayInfo."
   Device.GatewayInfo.ManufacturerOUI => 
   Device.GatewayInfo.EndpointID => 
   Device.GatewayInfo.SerialNumber => 
@@ -103,7 +103,7 @@ Check that changes from DHCPv4 Option 125 are applied at the service startup:
   Device.GatewayInfo.ManufacturerOUI="manufactureroui4_1"
   Device.GatewayInfo.ProductClass="deviceproductclass4_1"
   Device.GatewayInfo.SerialNumber="deviceserialnumber4_1"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.GatewayInfo."
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.GatewayInfo."
   Device.GatewayInfo.ManufacturerOUI => manufactureroui4_1
   Device.GatewayInfo.EndpointID => 
   Device.GatewayInfo.SerialNumber => deviceserialnumber4_1
@@ -112,5 +112,5 @@ Check that changes from DHCPv4 Option 125 are applied at the service startup:
   Device.GatewayInfo.ManagementProtocol => CWMP
 
 Cleanup:
-  $ R "obuspa -f /etc/obuspa.db -c prototrace 0" > /dev/null
-  $ R "obuspa -f /etc/obuspa.db -c del ${event_subscription}" > /dev/null
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c prototrace 0" > /dev/null
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c del ${event_subscription}" > /dev/null

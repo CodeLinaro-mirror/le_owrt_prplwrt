@@ -241,7 +241,7 @@ procd:
       caps: chown,dac_override,dac_read_search,sys_boot
     tr181-dhcpv4client:
       id: tr181_app:tr181_app
-      caps: dac_override,kill,net_bind_service,net_raw
+      caps: kill,net_bind_service,net_raw
     tr181-dhcpv6client:
       id: tr181_app:tr181_app
       caps: dac_override,kill,net_bind_service,net_raw,setfcap
@@ -271,7 +271,7 @@ procd:
           caps: dac_override,kill,setfcap
     tr181-dslite:
       id: tr181_app:tr181_app
-      caps: dac_override,net_admin
+      caps: net_admin
     tr181-dynamicdns:
       id: tr181_app:tr181_app
       caps: chown,dac_override,dac_read_search

@@ -48,17 +48,17 @@ Prepare DHCP request option-125:
 Prepare:
   $ R "/etc/init.d/usp_discovery stop"
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_EMPTY}\"'" > /dev/null
-  $ R "obuspa -f /etc/obuspa.db -c verbose 0" > /dev/null
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c verbose 0" > /dev/null
   $ R "/etc/init.d/usp_discovery start"
 
 Check that no USP controller configured after boot:
-  $ R "obuspa -f /etc/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
   0
 
 Check that USP controller is configured after option-125 has changed:
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_WS}\"'" > /dev/null
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery_cdrouterTestController
   Enable => true
   EndpointID => cdrouterTestController
@@ -92,7 +92,7 @@ Check that USP controller is configured after option-125 has changed:
 Check that USP controller is updated after option-125 has changed:
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_WS_ENCRYPTED}\"'" > /dev/null
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery_cdrouterTestController
   Enable => true
   EndpointID => cdrouterTestController
@@ -126,7 +126,7 @@ Check that USP controller is updated after option-125 has changed:
 Check that USP controller is removed when DHCP option does not configure USP controller:
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_EMPTY}\"'" > /dev/null
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
   0
 
 Check that USP controller is configured on boot:
@@ -134,7 +134,7 @@ Check that USP controller is configured on boot:
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_WS_ENCRYPTED}\"'" > /dev/null
   $ R "/etc/init.d/usp_discovery start"
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery_cdrouterTestController
   Enable => true
   EndpointID => cdrouterTestController
@@ -167,11 +167,11 @@ Check that USP controller is configured on boot:
 
 Check that USP controller is configured after restart of usp_discovery if option exists:
   $ R "/etc/init.d/usp_discovery stop"
-  $ R "obuspa -f /etc/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
   0
   $ R "/etc/init.d/usp_discovery start"
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery_cdrouterTestController
   Enable => true
   EndpointID => cdrouterTestController
@@ -205,7 +205,7 @@ Check that USP controller is configured after restart of usp_discovery if option
 Check that second USP controller is configured after option-125 updated with new EndpointID:
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_WS_SECOND}\"'" > /dev/null
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestController]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery_cdrouterTestController
   Enable => true
   EndpointID => cdrouterTestController
@@ -235,7 +235,7 @@ Check that second USP controller is configured after option-125 updated with new
   MTP.1.WebSocket.SessionRetryIntervalMultiplier => 2000
   MTP.1.UDS.UnixDomainSocketRef => 
   MTP.1.UDS.USPServiceRef => 
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestControllerNEW]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery_cdrouterTestControllerNEW]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery_cdrouterTestControllerNEW
   Enable => true
   EndpointID => cdrouterTestControllerNEW
@@ -272,13 +272,13 @@ Check that USP controllers are removed on start of the usp_discovery:
   $ R "sed -i '/UseSingleControllerInstance = false;/c\\UseSingleControllerInstance = true;' ${USP_DISCOVERY_ODL}"
   $ R "/etc/init.d/usp_discovery start"
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device. | grep usp_discovery_" | wc -l
   0
 
 Check that USP controller is configured with 'UseSingleControllerInstance' enabled:
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_MQTT}\"'" > /dev/null
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery
   Enable => true
   EndpointID => cdrouterTestController
@@ -308,7 +308,7 @@ Check that USP controller is configured with 'UseSingleControllerInstance' enabl
   MTP.1.WebSocket.SessionRetryIntervalMultiplier => 2000
   MTP.1.UDS.UnixDomainSocketRef => 
   MTP.1.UDS.USPServiceRef => 
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.MTP.[Alias==usp_discovery]." | awk -F'Device.LocalAgent.MTP.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.MTP.[Alias==usp_discovery]." | awk -F'Device.LocalAgent.MTP.[0-9]+.' '{print $2}'
   Alias => usp_discovery
   Protocol => MQTT
   Enable => true
@@ -325,7 +325,7 @@ Check that USP controller is configured with 'UseSingleControllerInstance' enabl
   WebSocket.EnableEncryption => true
   WebSocket.KeepAliveInterval => 30
   UDS.UnixDomainSocketRef => 
-  $ R "obuspa -f /etc/obuspa.db -c get Device.MQTT.Client.[Alias==usp_discovery]." | awk -F'Device.MQTT.Client.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.MQTT.Client.[Alias==usp_discovery]." | awk -F'Device.MQTT.Client.[0-9]+.' '{print $2}'
   Alias => usp_discovery
   Enable => true
   BrokerAddress => controller.cdroutertest.com
@@ -351,7 +351,7 @@ Check that USP controller is configured with 'UseSingleControllerInstance' enabl
 Check that second USP controller is replaced with 'UseSingleControllerInstance' enabled:
   $ R "ba-cli '${DHCP4_OPTION_125_REF}.Value=\"${DHCP4_OPTION_125_STOMP}\"'" > /dev/null
   $ R "sleep ${USP_DISCOVERY_CONTROLLER_CONFIGURE_TIMEOUT}"
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.Controller.[Alias==usp_discovery]." | grep -v CurrentRetryCount | awk -F'Device.LocalAgent.Controller.[0-9]+.' '{print $2}'
   Alias => usp_discovery
   Enable => true
   EndpointID => cdrouterTestControllerNEW
@@ -381,7 +381,7 @@ Check that second USP controller is replaced with 'UseSingleControllerInstance' 
   MTP.1.WebSocket.SessionRetryIntervalMultiplier => 2000
   MTP.1.UDS.UnixDomainSocketRef => 
   MTP.1.UDS.USPServiceRef => 
-  $ R "obuspa -f /etc/obuspa.db -c get Device.LocalAgent.MTP.[Alias==usp_discovery]." | awk -F'Device.LocalAgent.MTP.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.LocalAgent.MTP.[Alias==usp_discovery]." | awk -F'Device.LocalAgent.MTP.[0-9]+.' '{print $2}'
   Alias => usp_discovery
   Protocol => STOMP
   Enable => true
@@ -398,9 +398,9 @@ Check that second USP controller is replaced with 'UseSingleControllerInstance' 
   WebSocket.EnableEncryption => true
   WebSocket.KeepAliveInterval => 30
   UDS.UnixDomainSocketRef => 
-  $ R "obuspa -f /etc/obuspa.db -c get Device.MQTT.Client.[Alias==usp_discovery]." | wc -l
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.MQTT.Client.[Alias==usp_discovery]." | wc -l
   0
-  $ R "obuspa -f /etc/obuspa.db -c get Device.STOMP.Connection.[Alias==usp_discovery]." | grep -v LastChangeDate | awk -F'Device.STOMP.Connection.[0-9]+.' '{print $2}'
+  $ R "obuspa -f /etc/obuspa/obuspa.db -c get Device.STOMP.Connection.[Alias==usp_discovery]." | grep -v LastChangeDate | awk -F'Device.STOMP.Connection.[0-9]+.' '{print $2}'
   Alias => usp_discovery
   Status => ServerNotPresent
   Enable => true

@@ -86,7 +86,7 @@ configure_usp_reset_file() {
 	scp -O "$reset_file" "root@${TARGET_LAN_IP}:${remote_reset_file}"
 
 	log_info "Removing stale OBUSPA database"
-	ssh "root@$TARGET_LAN_IP" "rm -f /etc/obuspa.db"
+	ssh "root@$TARGET_LAN_IP" "rm -f /etc/obuspa/obuspa.db"
 
 	log_info "Starting obuspa service"
 	ssh "root@$TARGET_LAN_IP" "service obuspa start"
