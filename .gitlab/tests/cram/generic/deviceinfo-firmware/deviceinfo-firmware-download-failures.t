@@ -50,7 +50,11 @@ not affect the previously flashed image) while BootFailureLog keeps the error:
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(7) Error",
+          Status = "DownloadFailed"
+      }
   ]
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
   1
@@ -67,7 +71,11 @@ DNS resolution failure is reported as curl error (6), then reconciled:
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(6) Error",
+          Status = "DownloadFailed"
+      }
   ]
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
   1
@@ -84,7 +92,11 @@ HTTP 401 (no credentials) is reported as 401 Unauthorized, then reconciled:
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(22) Error - 401 Unauthorized",
+          Status = "DownloadFailed"
+      }
   ]
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
   1
@@ -101,7 +113,11 @@ HTTP 404 (missing file) is reported as 404 Not Found, then reconciled:
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(22) Error - 404 Not Found",
+          Status = "DownloadFailed"
+      }
   ]
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.Status?'" | grep -c "Status=\"$EXP_STATUS\""
   1
