@@ -9,7 +9,7 @@
 
 AFC_SCRIPTS_DIR="${TESTDIR}/../scripts"
 AFC_SERVER_PORT=8443
-AFC_DUT_CA=/usr/share/ca-certificates/afc/afc_ca.pem
+AFC_DUT_CA=/usr/share/ca-certificates/afc/ca-certificate.crt
 AFC_DUT_CA_BACKUP=/tmp/afc_ca.pem.cram-bak
 AFC_DUT_CA_TMP=/tmp/afc-ca.crt
 

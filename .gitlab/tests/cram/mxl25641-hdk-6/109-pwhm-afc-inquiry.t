@@ -13,7 +13,7 @@ Power is set only after location is installed, because AFC.Enable is
 rejected unless PowerType is already StandardPower.
 
 CABundle stays Device.Security.CABundle.3. That object resolves to
-/usr/share/ca-certificates/afc/afc_ca.pem. The test backs that file up,
+/usr/share/ca-certificates/afc/ca-certificate.crt. The test backs that file up,
 installs the test CA under the same name, and restores the original
 when it finishes. afcd verifies this CA; curl -k does not, so a
 successful curl -k does not mean afcd can complete the handshake.
@@ -105,7 +105,7 @@ be empty).
   $ R logger -t cram "Configure certs, location required for AFC"
 
   $ afc_ca_install "$afc_tmp/afc-ca.crt"
-  $ R "openssl x509 -in /usr/share/ca-certificates/afc/afc_ca.pem -noout -subject" | grep -o 'AFC Cram CA'
+  $ R "openssl x509 -in /usr/share/ca-certificates/afc/ca-certificate.crt -noout -subject" | grep -o 'AFC Cram CA'
   AFC Cram CA
   $ C "${TESTDIR}/../scripts/afc/location-gps.xml" "root@${TARGET_LAN_IP}:/tmp/afc-gps.xml" 2>/dev/null
   $ C "${TESTDIR}/../scripts/afc/location-barometer.xml" "root@${TARGET_LAN_IP}:/tmp/afc-barometer.xml" 2>/dev/null
