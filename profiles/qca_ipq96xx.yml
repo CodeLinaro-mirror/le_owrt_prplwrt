@@ -13,7 +13,7 @@ For platform status, support information, and issue reporting, see:
 feeds:
   - name: feed_qca
     uri: https://gitlab.com/prpl-foundation/prplOS/feed-qca.git
-    revision: latest-24.10/ath14.0@d4ac9cd211f35bdeaf508b5fa2f7d037a4ccc15d
+    revision: latest-24.10/ath14.0@e9df63bc316f79a50749ac1dd23caeeba51168be
 
 packages:
   - ipq96xx
