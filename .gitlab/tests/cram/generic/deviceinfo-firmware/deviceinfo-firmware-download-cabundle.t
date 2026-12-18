@@ -57,7 +57,11 @@ Perform download where the server has an unknown certificate, this should fail
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(60) Error",
+          Status = "DownloadFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
@@ -85,7 +89,11 @@ Perform download without CABundle set should fail
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(60) Error",
+          Status = "DownloadFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
@@ -106,7 +114,11 @@ Perform download without CABundle set should fail
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(60) Error",
+          Status = "DownloadFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
@@ -126,7 +138,11 @@ Perform download via TLS
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "swupdate failed to upgrade",
+          Status = "InstallationFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
@@ -147,7 +163,11 @@ Verify that enabling a certificate in TLS mode doesn't fail
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "swupdate failed to upgrade",
+          Status = "InstallationFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
@@ -175,7 +195,11 @@ Perform download via TLS - will fail as server is in mTLS mode
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "(5?) Error", (glob)
+          Status = "DownloadFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
@@ -196,7 +220,11 @@ Perform download via mTLS
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "swupdate failed to upgrade",
+          Status = "InstallationFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
@@ -226,7 +254,7 @@ Perform download via mTLS with a certificate without a PrivateKeyURI
 
   $ R "ba-cli 'DeviceInfo.FirmwareImage.$IMG.BootFailureLog?'"
   *DeviceInfo.FirmwareImage.*.BootFailureLog? (glob)
-  DeviceInfo.FirmwareImage.*.BootFailureLog="" (glob)
+  DeviceInfo.FirmwareImage.*.BootFailureLog="swupdate failed to upgrade" (glob)
 
 Set legacy CACertificate to an invalid value to demonstrate that parameters take precendence
 
@@ -241,7 +269,11 @@ Perform download via mTLS with non-PrivateKeyURI certificate on the Default to d
   ERROR: call (null) failed with status 1 - unknown error
   DeviceInfo.FirmwareImage.*.Download() returned (glob)
   [
-      ""
+      "",
+      {
+          BootFailureLog = "swupdate failed to upgrade",
+          Status = "InstallationFailed"
+      }
   ]
 
   $ R 'logread' |  grep 'deviceinfo-manager.*Download' | tail -n 1 | awk -F'Download | - \\(' '{print $2}'
