@@ -97,3 +97,69 @@ barometer_check_live() (
     echo "Repeated pressure and temperature: $first"
     return 1
 )
+
+# _barometer_pressure DM_PATH ENTRY_PREFIX : check for a matching SenML
+# pressure element and print its value (or the mismatch on stderr).
+_barometer_pressure() (
+    entry=$(dm_decoded_value "$1" | xml_entry "$2[^>]*>[^<]*</senml>") || {
+        printf '%s\n' "$entry" >&2
+        return 1
+    }
+
+    printf '%s\n' "$entry" | senml_value pressure
+)
+
+# barometer_check_dm IIO_PATH MODE : verify Barometer and Location.2 pressure
+# against sysfs within 30 Pa. Source lib/dm.sh first.
+barometer_check_dm() (
+    data=Device.X_PRPLWARE-COM_Barometer.Data
+    location=Device.DeviceInfo.Location.2.DataObject
+    pressure='<senml[^>]* n="pressure"[^>]* u="Pa"'
+
+    # After fixture cleanup, allow automatic discovery or a configured
+    # path to the same IIO device found through the board's I2C driver.
+    R "
+        . /etc/environment || exit 1
+        [ -n \"\$BAROMETER_IIO_PATH\" ] || exit 0
+
+        configured=\$(readlink -f \"\$BAROMETER_IIO_PATH\") || exit 1
+        sensor=\$(readlink -f '$1') || exit 1
+        [ \"\$configured\" = \"\$sensor\" ]
+    " || {
+        echo "Expected BAROMETER_IIO_PATH to be empty or resolve to $1"
+        return 1
+    }
+
+    # Discard any cached fixture reading.
+    svc_restart tr181-barometer || return 1
+
+    # Until registration, ba-cli can return a diagnostic instead of JSON.
+    R "ubus -t 20 wait_for Device.X_PRPLWARE-COM_Barometer" || return 1
+
+    dm_wait_for_value "$data" "$pressure" || return 1
+
+    # Location may publish a neighbouring sample. Compare both entries
+    # with the same fresh IIO reading using the sensor accuracy in Pa.
+    dm_wait_for_value "$location" "$pressure" || return 1
+
+    pa=$(_barometer_pressure "$data" "$pressure") || return 1
+    location_pa=$(_barometer_pressure "$location" "$pressure") || return 1
+    sample=$(barometer_sample "$@") || return 1
+
+    printf '%s\n' "$sample" |
+        awk -v pa="$pa" -v loc="$location_pa" '
+            function matches(value, reference, delta) {
+                if (value !~ /^[0-9]+([.][0-9]+)?$/) return 0
+
+                # Preserve the six decimal places left after kPa to Pa.
+                delta = sprintf("%.6f", value - reference) + 0
+                return delta >= -30 && delta <= 30
+            }
+
+            {
+                printf "Barometer %s Pa, Location.2 %s Pa, sysfs %s kPa\n", pa, loc, $1
+
+                if (!matches(pa, 1000 * $1) || !matches(loc, 1000 * $1)) exit 1
+            }
+        '
+)
