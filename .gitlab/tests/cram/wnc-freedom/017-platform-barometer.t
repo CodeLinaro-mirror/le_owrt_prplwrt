@@ -15,3 +15,14 @@ samples because successive readings can quantize to the same value.
   $ barometer_check_live "$iio" processed
   [0-9]+([.][0-9]+)? [0-9]+([.][0-9]+)? (re)
   [0-9]+([.][0-9]+)? [0-9]+([.][0-9]+)? (re)
+
+Both Barometer and Location.2 must report pressure within 30 Pa of a fresh
+IIO sample.
+
+  $ . "$TESTDIR/../lib/dm.sh"
+
+  $ barometer_check_dm "$iio" processed
+  tr181-barometer restarted
+  Device.X_PRPLWARE-COM_Barometer.Data matched * (glob)
+  Device.DeviceInfo.Location.2.DataObject matched * (glob)
+  Barometer [0-9]+([.][0-9]+)? Pa, Location.2 [0-9]+([.][0-9]+)? Pa, sysfs [0-9]+([.][0-9]+)? kPa (re)
