@@ -8,10 +8,10 @@ description: Build image for MediaTek / Arcadyan Mozart board
 feeds:
   - name: feed_mediatek
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-mediatek
-    revision: 3329ff8bf4a4f749faeecb8cdd026e7c8b50c2d4
+    revision: prplware-v5.3.0@3329ff8bf4a4f749faeecb8cdd026e7c8b50c2d4
   - name: feed_wifi_mediatek_mt76
     uri: https://gitlab.com/prpl-foundation/prplos/feeds/feed-wifi-mediatek-mt76
-    revision: mtk-vendor-patch@e98286c12dda2bc5c8da5d7317efedbd751e5e58
+    revision: prplware-v5.3.0@e98286c12dda2bc5c8da5d7317efedbd751e5e58
 
 packages:
   - mediatek
